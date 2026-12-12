@@ -1709,12 +1709,15 @@ const VTO = (() => {
     mctx.globalCompositeOperation = "source-over";
     mctx.clearRect(0, 0, mask.width, mask.height);
     // one soft brush dab: overlapping radial gradients = seamless feathering
+    // wide, Gaussian-like falloff so every edge of the shade melts into the skin
     const dab = (c, r, a) => {
       if (a <= 0.002 || r < 1) return;
+      r *= 1.35; a *= 0.8;
       box[0] = Math.min(box[0], c.x - r); box[1] = Math.min(box[1], c.y - r); box[2] = Math.max(box[2], c.x + r); box[3] = Math.max(box[3], c.y + r);
       const g = mctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
-      g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.4, `rgba(0,0,0,${a*0.75})`);
-      g.addColorStop(0.75, `rgba(0,0,0,${a*0.25})`); g.addColorStop(1, "rgba(0,0,0,0)");
+      g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.25, `rgba(0,0,0,${a*0.85})`);
+      g.addColorStop(0.5, `rgba(0,0,0,${a*0.45})`); g.addColorStop(0.75, `rgba(0,0,0,${a*0.13})`);
+      g.addColorStop(1, "rgba(0,0,0,0)");
       mctx.fillStyle = g; mctx.beginPath(); mctx.arc(c.x, c.y, r, 0, Math.PI*2); mctx.fill();
     };
     const stroke = (a0, b0, steps, r0, r1, al0, al1) => {   // a row of dabs from a0 to b0
@@ -1742,29 +1745,31 @@ const VTO = (() => {
         const wgt = sstep(0, 0.4, u) * (1 - 0.35*sstep(0.88, 1, u));
         dab(spline(mid, s), Math.max(2, t*0.64*(0.75 + 0.25*wgt)), 0.26*wgt);
       }
-      // 2) upper cheek: a soft fan from the under-eye down to the apple of the cheek
-      const apex = mix(cheeks[e], bot[4], 0.15);
+      // 2) upper cheek: a short, soft fan just below the under-eye (stops well above the cheek apple)
+      const apex = mix(cheeks[e], bot[4], 0.55);
       for (let ku = 0; ku <= 10; ku++){
-        const u = 0.15 + 0.85*ku/10, s = u*(n - 1), b = spline(bot, s), t = tAt(s);
-        const side = sstep(0.15, 0.5, u);
-        for (let kv = 1; kv <= 6; kv++){
-          const v = kv/6;
-          dab(mix(b, apex, v), t*(0.85 - 0.3*v) + w*0.06, 0.22*side*(1 - 0.5*v));
+        const u = 0.2 + 0.8*ku/10, s = u*(n - 1), b = spline(bot, s), t = tAt(s);
+        const side = sstep(0.2, 0.55, u);
+        for (let kv = 1; kv <= 4; kv++){
+          const v = kv/4;
+          dab(mix(b, apex, v), t*(0.75 - 0.3*v) + w*0.05, 0.17*side*(1 - 0.6*v));
         }
       }
-      // 3) nose: inner corner across to the bridge, and down the side of the nose
+      // 3) side of the nose next to the inner corner (never the middle of the nose)
       const inner = mix(r1[n-1], r2[n-1], 0.5), sideTop = r3[n-1];
-      stroke(inner, mix(bridge[1], bridge[2], 0.4), 8, w*0.24, w*0.18, 0.26, 0.2);
-      stroke(sideTop, mix(bridge[3], apex, 0.4), 10, w*0.26, w*0.2, 0.24, 0.12);
+      const sideLow = mix(bridge[3], cheeks[e], 0.5);
+      stroke(inner, mix(inner, mix(bridge[1], bridge[2], 0.4), 0.45), 5, w*0.2, w*0.16, 0.22, 0.12);
+      stroke(sideTop, mix(sideTop, sideLow, 0.6), 7, w*0.22, w*0.16, 0.2, 0.06);
       if (DEBUG_DOTS){
         [[lid,"#fff"],[r1,"#ff0"],[r2,"#f80"],[r3,"#f00"]].forEach(([pts, c]) => { ctx.fillStyle = c; pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fill(); }); });
       }
     });
-    // nose bridge: a light stripe from between the eyes toward the tip
+    // keep the middle of the nose clean: a soft-edged erase along the bridge
+    mctx.globalCompositeOperation = "destination-out";
     for (let k = 0, steps = 16; k <= steps; k++){
-      const u = k/steps;
-      dab(spline(bridge, u*(bridge.length - 1)), W*(0.22 - 0.05*u), 0.22*(1 - 0.45*sstep(0.6, 1, u)));
+      dab(spline(bridge, (k/steps)*(bridge.length - 1)), W*0.17, 1);
     }
+    mctx.globalCompositeOperation = "source-over";
     if (DEBUG_DOTS){ ctx.fillStyle = "#0ff"; ext.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); }); }
     // keep the eyes themselves clean (plus a hair of margin at the lash line)
     mctx.globalCompositeOperation = "destination-out";

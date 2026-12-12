@@ -1541,7 +1541,7 @@ const VTO = (() => {
   const det = document.createElement("canvas"), dctx = det.getContext("2d");   // downscaled frame for detection
   let skipped = true;
   let lm = null, loading = null, stream = null, raf = 0, mode = "camera", photo = null, lastT = -1;
-  let result = null, smooth = [null, null], showFx = true, intensity = 0.55, isOpen = false, run = 0;
+  let result = null, smooth = [null, null, null], showFx = true, intensity = 0.55, isOpen = false, run = 0;
 
   async function loadModel(){
     if (lm) return lm;
@@ -1582,7 +1582,7 @@ const VTO = (() => {
   }
   function close(){
     isOpen = false; run++; stop(); root.classList.remove("open"); document.body.style.overflow = "";
-    result = null; photo = null; smooth = [null, null]; hint(null);
+    result = null; photo = null; smooth = [null, null, null]; hint(null);
   }
   function stop(){
     cancelAnimationFrame(raf);
@@ -1591,7 +1591,7 @@ const VTO = (() => {
   }
   async function camera(){
     const my = ++run;
-    stop(); mode = "camera"; photo = null; result = null; smooth = [null, null]; panel(); hint(null);
+    stop(); mode = "camera"; photo = null; result = null; smooth = [null, null, null]; panel(); hint(null);
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ status(t("vto_insecure")); return; }
     status(t("vto_loading"), true);
     try { await loadModel(); if (my !== run) return; await runMode("VIDEO"); } catch (e) { if (my === run) status(t("vto_fail"), false, true); return; }
@@ -1642,7 +1642,7 @@ const VTO = (() => {
     const img = new Image();
     img.onload = () => {
       if (my !== run) return;
-      photo = img; smooth = [null, null];
+      photo = img; smooth = [null, null, null];
       try { result = lm.detect(img); } catch (e) { result = null; }
       status(null); redraw();
       if (!(result && result.faceLandmarks && result.faceLandmarks.length)) status(t("vto_noface_photo"), false, true);
@@ -1650,12 +1650,12 @@ const VTO = (() => {
     img.src = URL.createObjectURL(file);
     await new Promise(r => { img.addEventListener("load", r, {once:true}); img.addEventListener("error", r, {once:true}); });
   }
-  function redraw(){ if (mode === "photo" && photo){ smooth = [null, null]; draw(photo, photo.naturalWidth, photo.naturalHeight, false, "contain"); } }
+  function redraw(){ if (mode === "photo" && photo){ smooth = [null, null, null]; draw(photo, photo.naturalWidth, photo.naturalHeight, false, "contain"); } }
 
   function fit(){
     const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-    if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; mask.width = w; mask.height = h; smooth = [null, null]; }
+    if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; mask.width = w; mask.height = h; smooth = [null, null, null]; }
     return [w, h];
   }
   function draw(src, sw, sh, mirror, how){
@@ -1701,47 +1701,80 @@ const VTO = (() => {
     return {x: c(p0.x, p1.x, p2.x, p3.x), y: c(p0.y, p1.y, p2.y, p3.y)};
   }
   const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a)/(b - a))); return t*t*(3 - 2*t); };
+  // midline of the nose (between the eyes -> toward the tip) and the apple of each cheek
+  const BRIDGE = [168, 6, 197, 195], CHEEK = [50, 280];
   function paint(face, P, cw){
     const ch = ctx.canvas.height, col = shadeById(S.shade).c;
     const box = [Infinity, Infinity, -Infinity, -Infinity];   // only touch the pixels around the eyes
     mctx.globalCompositeOperation = "source-over";
     mctx.clearRect(0, 0, mask.width, mask.height);
-    RINGS.forEach((R, e) => {
+    // one soft brush dab: overlapping radial gradients = seamless feathering
+    const dab = (c, r, a) => {
+      if (a <= 0.002 || r < 1) return;
+      box[0] = Math.min(box[0], c.x - r); box[1] = Math.min(box[1], c.y - r); box[2] = Math.max(box[2], c.x + r); box[3] = Math.max(box[3], c.y + r);
+      const g = mctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
+      g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.4, `rgba(0,0,0,${a*0.75})`);
+      g.addColorStop(0.75, `rgba(0,0,0,${a*0.25})`); g.addColorStop(1, "rgba(0,0,0,0)");
+      mctx.fillStyle = g; mctx.beginPath(); mctx.arc(c.x, c.y, r, 0, Math.PI*2); mctx.fill();
+    };
+    const stroke = (a0, b0, steps, r0, r1, al0, al1) => {   // a row of dabs from a0 to b0
+      for (let k = 0; k <= steps; k++){ const v = k/steps; dab(mix(a0, b0, v), r0 + (r1 - r0)*v, al0 + (al1 - al0)*v); }
+    };
+    const eyes = RINGS.map((R, e) => {
       const n = R.lid.length, raw = [...R.lid, ...R.r1, ...R.r2, ...R.r3].map(P);
       const w = Math.hypot(raw[0].x - raw[n-1].x, raw[0].y - raw[n-1].y) || 1;
       const all = stabilise(e, raw, w);
-      const lid = all.slice(0, n), r1 = all.slice(n, 2*n), r2 = all.slice(2*n, 3*n), r3 = all.slice(3*n);
-      // band from just under the lashes down into the under-eye hollow
-      // (reaches down to the top of the cheek: real dark circles sit lower than the lash line)
+      return {e, n, w, lid: all.slice(0, n), r1: all.slice(n, 2*n), r2: all.slice(2*n, 3*n), r3: all.slice(3*n)};
+    });
+    const W = (eyes[0].w + eyes[1].w)/2;
+    const ext = stabilise(2, [...BRIDGE, ...CHEEK].map(P), W);
+    const bridge = ext.slice(0, BRIDGE.length), cheeks = ext.slice(BRIDGE.length);
+    eyes.forEach(({e, n, w, lid, r1, r2, r3}) => {
+      // 1) under-eye: band from just under the lashes into the hollow (strongest)
       const top = lid.map((p, i) => mix(p, r1[i], 0.3));
       const bot = r2.map((p, i) => mix(p, r3[i], 0.85));
       const mid = top.map((p, i) => mix(p, bot[i], 0.48));
       const thick = top.map((p, i) => Math.hypot(bot[i].x - p.x, bot[i].y - p.y));
-      // soft brush dabs along the curve: overlapping radial gradients = seamless feathering
-      const steps = 28;
-      for (let k = 0; k <= steps; k++){
-        const u = k/steps, s = u*(n - 1), c = spline(mid, s);
-        const j = Math.min(Math.floor(s), n - 2), f = s - j, t = thick[j]*(1 - f) + thick[j+1]*f;
+      const tAt = s => { const j = Math.min(Math.floor(s), n - 2), f = s - j; return thick[j]*(1 - f) + thick[j+1]*f; };
+      for (let k = 0, steps = 28; k <= steps; k++){
+        const u = k/steps, s = u*(n - 1), t = tAt(s);
         // fades out toward the outer corner, strongest at the inner corner (tear trough)
         const wgt = sstep(0, 0.4, u) * (1 - 0.35*sstep(0.88, 1, u));
-        const r = Math.max(2, t*0.64*(0.75 + 0.25*wgt)), a = 0.26*wgt;
-        if (a <= 0.001) continue;
-        box[0] = Math.min(box[0], c.x - r); box[1] = Math.min(box[1], c.y - r); box[2] = Math.max(box[2], c.x + r); box[3] = Math.max(box[3], c.y + r);
-        const g = mctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
-        g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.4, `rgba(0,0,0,${a*0.75})`);
-        g.addColorStop(0.75, `rgba(0,0,0,${a*0.25})`); g.addColorStop(1, "rgba(0,0,0,0)");
-        mctx.fillStyle = g; mctx.beginPath(); mctx.arc(c.x, c.y, r, 0, Math.PI*2); mctx.fill();
+        dab(spline(mid, s), Math.max(2, t*0.64*(0.75 + 0.25*wgt)), 0.26*wgt);
       }
-      // keep the eye itself clean (plus a hair of margin at the lash line)
-      mctx.globalCompositeOperation = "destination-out";
-      mctx.fillStyle = "#000"; mctx.strokeStyle = "#000"; mctx.lineJoin = "round"; mctx.lineWidth = Math.max(1, w*0.04);
-      mctx.beginPath(); OPEN[e].map(P).forEach((p, i) => i ? mctx.lineTo(p.x, p.y) : mctx.moveTo(p.x, p.y));
-      mctx.closePath(); mctx.fill(); mctx.stroke();
-      mctx.globalCompositeOperation = "source-over";
+      // 2) upper cheek: a soft fan from the under-eye down to the apple of the cheek
+      const apex = mix(cheeks[e], bot[4], 0.15);
+      for (let ku = 0; ku <= 10; ku++){
+        const u = 0.15 + 0.85*ku/10, s = u*(n - 1), b = spline(bot, s), t = tAt(s);
+        const side = sstep(0.15, 0.5, u);
+        for (let kv = 1; kv <= 6; kv++){
+          const v = kv/6;
+          dab(mix(b, apex, v), t*(0.85 - 0.3*v) + w*0.06, 0.22*side*(1 - 0.5*v));
+        }
+      }
+      // 3) nose: inner corner across to the bridge, and down the side of the nose
+      const inner = mix(r1[n-1], r2[n-1], 0.5), sideTop = r3[n-1];
+      stroke(inner, mix(bridge[1], bridge[2], 0.4), 8, w*0.24, w*0.18, 0.26, 0.2);
+      stroke(sideTop, mix(bridge[3], apex, 0.4), 10, w*0.26, w*0.2, 0.24, 0.12);
       if (DEBUG_DOTS){
         [[lid,"#fff"],[r1,"#ff0"],[r2,"#f80"],[r3,"#f00"]].forEach(([pts, c]) => { ctx.fillStyle = c; pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fill(); }); });
       }
     });
+    // nose bridge: a light stripe from between the eyes toward the tip
+    for (let k = 0, steps = 16; k <= steps; k++){
+      const u = k/steps;
+      dab(spline(bridge, u*(bridge.length - 1)), W*(0.22 - 0.05*u), 0.22*(1 - 0.45*sstep(0.6, 1, u)));
+    }
+    if (DEBUG_DOTS){ ctx.fillStyle = "#0ff"; ext.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); }); }
+    // keep the eyes themselves clean (plus a hair of margin at the lash line)
+    mctx.globalCompositeOperation = "destination-out";
+    mctx.fillStyle = "#000"; mctx.strokeStyle = "#000"; mctx.lineJoin = "round";
+    eyes.forEach(({e, w}) => {
+      mctx.lineWidth = Math.max(1, w*0.04);
+      mctx.beginPath(); OPEN[e].map(P).forEach((p, i) => i ? mctx.lineTo(p.x, p.y) : mctx.moveTo(p.x, p.y));
+      mctx.closePath(); mctx.fill(); mctx.stroke();
+    });
+    mctx.globalCompositeOperation = "source-over";
     if (!(box[2] > box[0])) return;
     const bx = Math.max(0, Math.floor(box[0]) - 2), by = Math.max(0, Math.floor(box[1]) - 2);
     const bw = Math.min(mask.width, Math.ceil(box[2]) + 2) - bx, bh = Math.min(mask.height, Math.ceil(box[3]) + 2) - by;

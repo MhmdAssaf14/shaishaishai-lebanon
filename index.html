@@ -3,11 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Security policy: what this page may load and where it may send data.
+     Scripts: this site, plus the try-on library from one exact folder (same version as MP in app.js: change both together).
+     If you add analytics or a shop server on another address, add its host here (script-src / connect-src). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow"><!-- preview build: remove at official launch -->
 
-<title>shaishaishai Lebanon</title>
-<meta name="description" content="shaishaishai Lebanon: the official exclusive distributor of the Korean sun-aging skincare brand. Love the sun. Keep your shade.">
+<title>Visage Cosmetics: official shaishaishai distributor, Lebanon</title>
+<meta name="description" content="Visage Cosmetics is the official exclusive distributor of shaishaishai, the Korean skincare brand, in Lebanon. Find your BANANA PDRN eye cream shade.">
 <meta name="theme-color" content="#F6F7F1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- SITE URL (DECISION: replace https://mhmdassaf14.github.io/shaishaishai-lebanon with the real domain at launch) -->
+<link rel="canonical" href="https://mhmdassaf14.github.io/shaishaishai-lebanon/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Visage Cosmetics">
+<meta property="og:title" content="Visage Cosmetics · Love the sun. Keep your shade.">
+<meta property="og:description" content="Official exclusive distributor of shaishaishai in Lebanon. The Korean eye cream that cares first and conceals second. Try all seven shades live with your camera.">
+<meta property="og:url" content="https://mhmdassaf14.github.io/shaishaishai-lebanon/">
+<meta property="og:image" content="https://mhmdassaf14.github.io/shaishaishai-lebanon/assets/banana-model-yellow.jpg">
+<meta property="og:image:alt" content="Model holding a tube of BANANA PDRN Conceal Eye Cream, with five shades dotted under her eye">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:width" content="2000">
+<meta property="og:image:height" content="1125">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Visage Cosmetics · Love the sun. Keep your shade.">
+<meta name="twitter:description" content="Official exclusive distributor of shaishaishai in Lebanon. The Korean eye cream that cares first and conceals second. Try all seven shades live.">
+<meta name="twitter:image" content="https://mhmdassaf14.github.io/shaishaishai-lebanon/assets/banana-model-yellow.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Visage Cosmetics",
+  "url": "https://mhmdassaf14.github.io/shaishaishai-lebanon/",
+  "image": "https://mhmdassaf14.github.io/shaishaishai-lebanon/assets/banana-model-yellow.jpg",
+  "description": "Visage Cosmetics is the official exclusive distributor of the Korean skincare brand shaishaishai in Lebanon.",
+  "areaServed": {"@type": "Country", "name": "Lebanon"},
+  "currenciesAccepted": "USD",
+  "paymentAccepted": "Cash, Whish",
+  "brand": {"@type": "Brand", "name": "shaishaishai"}
+}
+</script>
+<script src="config.js?v=2026-12-22d"></script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +51,7 @@
 <link rel="preload" as="image" href="assets/banana-model-yellow.jpg">
 <style>
 /* =========================================================
-   shaishaishai Lebanon · design prototype v0.1
+   Visage Cosmetics · official shaishaishai distributor in Lebanon
    Concept: "Bil Fay — in the shade" (بالفيّ)
    ========================================================= */
 :root{
@@ -106,9 +142,11 @@ main,header,footer,.util{position:relative; z-index:1}
 .hdr{position:sticky; top:0; z-index:40; background:var(--bg); transition:background-color 700ms var(--ease-inout), box-shadow 200ms}
 .hdr.scrolled{box-shadow:0 1px 0 var(--line)}
 .hdr-in{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:64px}
-.logo{height:17px; width:auto; transition:filter 500ms}
-@media (min-width:960px){.logo{height:21px}}
-html.is-dark .logo{filter:invert(1)}
+.wordmark{font-weight:400; font-size:19px; letter-spacing:-.03em; line-height:1; white-space:nowrap; color:var(--fg); transition:color 500ms}
+.wordmark b{font-weight:700}
+@media (min-width:960px){.wordmark{font-size:22px}}
+.brand{text-decoration:none; display:inline-flex; align-items:center; min-height:44px}
+.sheet .wordmark{color:var(--ink)}
 .nav{display:none; gap:28px; font-size:15px; font-weight:500}
 .nav a{text-decoration:none; position:relative; padding-block:6px}
 .nav a::after{content:""; position:absolute; inset-inline-start:0; bottom:0; height:1.5px; width:100%; background:currentColor; transform:scaleX(0); transform-origin:var(--origin, left); transition:transform 220ms var(--ease-out)}
@@ -202,6 +240,7 @@ html.is-dark .logo{filter:invert(1)}
 .ch-media img{width:100%; height:100%; object-fit:cover}
 .ch-copy h2{margin-bottom:16px}
 .ch-copy .lede{margin-bottom:28px}
+.ch-note{font-size:13px; color:var(--fg-muted); line-height:1.45; max-width:46ch; margin-top:14px}
 .minis{display:grid; gap:10px}
 .mini{display:grid; grid-template-columns:76px 1fr auto; gap:14px; align-items:center; padding:10px; padding-inline-end:12px; background:var(--card, rgba(255,255,255,.55))}
 html.is-dark .mini{--card:rgba(255,255,255,.08)}
@@ -209,6 +248,7 @@ html.is-dark .mini{--card:rgba(255,255,255,.08)}
 .mini-img img{width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply}
 .mini h3{font-size:15px; line-height:1.3; font-family:var(--f-latin); letter-spacing:0; font-weight:600}
 .mini p{font-size:13px; color:var(--fg-muted)}
+.mini .st-l{margin-bottom:2px}
 .mini .price{font-weight:600; font-size:15px}
 .add{width:44px; height:44px; border-radius:50%; background:var(--fg); color:var(--bg); display:grid; place-items:center; transition:transform 120ms var(--ease-out)}
 .add:active{transform:scale(.92)}
@@ -242,6 +282,7 @@ html.is-dark .mini{--card:rgba(255,255,255,.08)}
 
 /* ---------- sun index ---------- */
 .sun-grid{display:grid; gap:40px}
+.hero-grid > *, .shade-grid > *, .ch-grid > *, .sun-grid > *, .verify-grid > *, .help-grid > *, .story-cols > *, .two > *{min-width:0}
 @media (min-width:960px){.sun-grid{grid-template-columns:5fr 6fr; gap:72px; align-items:center}}
 .uv-big{display:flex; align-items:flex-end; gap:16px; margin:22px 0 10px}
 .uv-big .num{font-size:clamp(6rem, 4rem + 9vw, 11rem); font-weight:600; line-height:.82; letter-spacing:-.05em}
@@ -249,6 +290,7 @@ html.is-dark .mini{--card:rgba(255,255,255,.08)}
 .uv-lvl i{width:9px; height:9px; border-radius:50%; background:currentColor}
 .uv-adv{font-size:clamp(1.1rem, 1rem + .4vw, 1.35rem); font-weight:500; margin-bottom:8px; max-width:30ch}
 .uv-meta{font-size:14px; color:var(--fg-muted)}
+.uv-note{font-size:14px; line-height:1.45; max-width:44ch; margin-top:22px; padding:12px 14px; border-radius:12px; background:rgba(22,23,20,.05)}
 .arc{width:100%; height:auto; direction:ltr}
 .arc text{font-family:var(--f-latin); font-size:12px; fill:var(--fg-muted)}
 .sun-routine{margin-top:22px; padding-top:22px; border-top:1px solid var(--line)}
@@ -257,14 +299,20 @@ html.is-dark .mini{--card:rgba(255,255,255,.08)}
 /* ---------- routines ---------- */
 .routines{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(280px, 82%); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-inline:var(--pad-x); scrollbar-width:none; margin-inline:calc(var(--pad-x) * -1); padding-inline:var(--pad-x); padding-bottom:6px}
 .routines::-webkit-scrollbar{display:none}
-@media (min-width:960px){.routines{grid-auto-flow:row; grid-template-columns:repeat(3,1fr); overflow:visible; margin:0; padding:0; gap:22px}}
+@media (min-width:960px){.routines{grid-auto-flow:row; grid-template-columns:repeat(2,1fr); overflow:visible; margin:0; padding:0; gap:22px}}
+@media (min-width:1240px){.routines{grid-template-columns:repeat(4,1fr); gap:18px}}
 .routine{scroll-snap-align:start; display:flex; flex-direction:column; background:rgba(255,255,255,.6)}
 .routine-media{aspect-ratio:16/11; overflow:hidden}
 .routine-media img{width:100%; height:100%; object-fit:cover}
 .routine-body{padding:20px; display:flex; flex-direction:column; gap:10px; flex:1}
-.routine-body ul{margin:0; padding:0; list-style:none; font-size:14px; color:var(--fg-muted)}
-.routine-body li{display:flex; gap:8px; align-items:center}
-.routine-body li::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--c, var(--fg))}
+.routine-when{font-size:13px; font-weight:600; letter-spacing:.02em}
+.routine-steps{margin:6px 0 2px; padding:0; list-style:none; display:grid; gap:14px}
+.routine-steps li{display:grid; grid-template-columns:26px 1fr; gap:12px; align-items:start}
+.st-n{width:26px; height:26px; border-radius:50%; box-shadow:inset 0 0 0 1.5px var(--fg); display:grid; place-items:center; font-size:13px; font-weight:600}
+.st-l{display:block; font-size:11.5px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; color:var(--fg-muted)}
+.routine-steps b{display:block; font-size:14.5px; font-weight:600; line-height:1.3}
+.routine-steps small{display:block; font-size:13.5px; color:var(--fg-muted); line-height:1.45; margin-top:3px}
+.routine-note{font-size:13px; color:var(--fg-muted); line-height:1.45; border-top:1px solid var(--line); padding-top:12px}
 .routine-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:auto; padding-top:10px}
 .was{color:var(--fg-muted); text-decoration:line-through; font-size:14px; margin-inline-start:8px}
 .routine .price{font-size:20px; font-weight:600}
@@ -292,11 +340,78 @@ html.is-dark .mini{--card:rgba(255,255,255,.08)}
 .vresult dl{display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:8px 0 0; font-size:14px}
 .vresult dt{color:var(--muted)}
 .vresult dd{margin:0; font-weight:500}
+/* product details sheet */
+.card-link{text-align:start; letter-spacing:inherit; line-height:inherit; font-weight:inherit}
+.card-link:hover{text-decoration:underline; text-underline-offset:3px}
+.card-media[data-action], .mini-img[data-action]{cursor:pointer}
+.pd-media{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--tint)}
+.pd-media img{width:100%; height:100%; object-fit:cover; mix-blend-mode:multiply}
+.pd-name{font-family:var(--f-latin); font-size:20px; letter-spacing:-.01em; line-height:1.25}
+.pd-desc{color:var(--muted); margin-top:6px; font-size:15px}
+.pd-swatches{margin:18px 0 10px; gap:12px}
+.pd-swatches{max-width:none}
+.pd-shade{font-size:14.5px}
+.pd-facts{margin:18px 0 0; border-top:1px solid var(--line)}
+.pd-facts > div{display:grid; grid-template-columns:112px 1fr; gap:12px; padding:13px 0; border-bottom:1px solid var(--line)}
+.pd-facts dt{font-size:13px; font-weight:600; color:var(--muted); padding-top:1px}
+.pd-facts dd{margin:0; font-size:14.5px; line-height:1.5}
+.pd-chips{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
+.pd-chips li{padding:4px 10px; border-radius:999px; background:rgba(22,23,20,.06); font-size:13px}
+.pd-price{text-align:center; margin:0}
+/* price not confirmed yet: label + "Notify me" */
+.price--soon{font-weight:500; font-size:13.5px; color:var(--fg-muted); white-space:nowrap}
+.mini .price--soon, .card .price--soon{font-weight:500; font-size:13px}
+.routine .price--soon{font-size:14px; font-weight:500}
+.card-foot--soon{flex-direction:column; align-items:stretch; gap:10px}
+.card-foot--soon .btn{width:100%; padding-inline:12px}
+.routine-foot{flex-wrap:wrap}
+.add--notify{background:transparent; color:var(--fg); box-shadow:inset 0 0 0 1.5px var(--fg); text-decoration:none}
+.add--notify svg{width:20px; height:20px}
+/* WhatsApp checkout (preview mode) */
+.co-note{display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--muted); line-height:1.45}
+.co-note svg{width:18px; height:18px; flex:none; margin-top:1px}
+.sent-mark{width:96px; height:96px; border-radius:50%; background:var(--sun); display:grid; place-items:center; margin:0 auto 20px}
+.sent-mark svg{width:40px; height:40px}
+.toast button[hidden]{display:none}
+/* live shop: tracking, sold out, checkout extras, consent */
+[hidden]{display:none !important}
+.trk{margin-top:40px; padding-top:28px; border-top:1px solid var(--line)}
+.trk h3{font-size:20px; letter-spacing:-.01em; margin-bottom:6px}
+.tform{display:grid; grid-template-columns:1fr 1fr auto; gap:10px; align-items:end; margin-top:16px}
+@media (max-width:560px){ .tform{grid-template-columns:1fr} }
+.tresult{display:none; margin-top:16px; padding:18px; border-radius:16px; background:var(--surface-2, #EEEFE7)}
+.tresult.on{display:block}
+.tresult.ok{background:var(--sun)}
+.tresult.bad{background:#FBE9E7}
+.t-head{display:flex; justify-content:space-between; gap:12px; align-items:center; margin-bottom:12px}
+.t-status{font-weight:600; font-size:14px; background:var(--ink); color:var(--surface); padding:3px 10px; border-radius:999px}
+.t-steps{list-style:none; margin:0 0 12px; padding:0; display:grid; gap:8px}
+.t-steps li{display:flex; justify-content:space-between; gap:10px; color:var(--muted); font-size:15px}
+.t-steps li span::before{content:""; display:inline-block; width:9px; height:9px; border-radius:50%; border:1.5px solid currentColor; margin-inline-end:10px; vertical-align:1px}
+.t-steps li.done{color:var(--ink)}
+.t-steps li.done span::before{background:var(--ink); border-color:var(--ink)}
+.t-steps small{font-size:13px}
+.done-items{list-style:none; margin:14px 0 0; padding:0; text-align:start; font-size:14.5px}
+.done-items li{display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--line)}
+.done-items li.tot{font-weight:600; border-bottom:0}
+.soldout{font-size:12.5px; font-weight:600; color:var(--muted); white-space:nowrap; align-self:center}
+.btn[disabled]{opacity:.5; cursor:not-allowed}
+.hp{position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden}
+.co-agree{font-size:13px; color:var(--muted); margin-top:4px}
+.co-agree a{color:var(--ink)}
+.co-err{display:none; padding:12px 14px; border-radius:12px; background:#FBE9E7; color:var(--ink); font-size:14px; gap:10px; flex-direction:column; align-items:flex-start}
+.co-err.on{display:flex}
+#cfTs{min-height:65px}
+.consent{position:fixed; z-index:110; inset-inline:16px; bottom:calc(16px + env(safe-area-inset-bottom)); margin-inline:auto; max-width:560px;
+  background:var(--ink); color:var(--surface); border-radius:16px; padding:14px 16px; display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:14px}
+.consent a{color:inherit}
+.consent div{display:flex; gap:8px}
+.consent .btn--ghost{color:var(--surface); border-color:rgba(246,247,241,.4)}
 
 /* ---------- korea proof ---------- */
-.stats{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-block:36px; border-top:1px solid var(--line)}
+.stats{display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:18px; margin-block:36px; border-top:1px solid var(--line)}
 .stat{padding-top:18px}
-.stat .num{display:block; font-size:clamp(2.4rem, 1.6rem + 3vw, 4.4rem); font-weight:600; letter-spacing:-.04em; line-height:1}
+.stat .num{display:block; font-size:clamp(2.2rem, 1.5rem + 2.4vw, 3.8rem); font-weight:600; letter-spacing:-.04em; line-height:1; margin-bottom:6px}
 .stat span{font-size:14px; color:var(--fg-muted)}
 .two{display:grid; gap:28px}
 @media (min-width:760px){.two{grid-template-columns:1fr 1fr; gap:48px}}
@@ -337,7 +452,8 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 .ftr a:hover{color:#fff}
 .ftr ul{list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px; font-size:15px}
 .ftr h3{font-size:14px; color:rgba(246,247,241,.6); font-weight:500; font-family:inherit}
-.bigmark{width:100%; height:auto; filter:invert(1); opacity:.95; margin-bottom:28px}
+.bigword{font-weight:400; font-size:9vw; letter-spacing:-.045em; line-height:1.05; white-space:nowrap; color:var(--surface); opacity:.95; margin:0 0 20px; padding-bottom:.1em}
+.bigword b{font-weight:700}
 .ftr-base{display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; font-size:13px; color:rgba(246,247,241,.6); border-top:1px solid rgba(246,247,241,.14); padding-top:20px}
 .proto{display:inline-flex; gap:8px; align-items:center}
 .proto::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--banana-2)}
@@ -490,6 +606,112 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
   .sheet,.toast,.scrim{transition-duration:150ms}
   body{transition-duration:0ms}
 }
+
+/* ============ shop interface (22 Dec): words on every button, readable cards, a real product page ============ */
+/* seven shades in one row, also on a small phone */
+.swatches{display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:clamp(4px, 1.3vw, 14px); max-width:520px}
+.sw{min-width:0; gap:7px; font-size:clamp(10.5px, 2.85vw, 13px)}
+.sw b{width:100%; max-width:58px; height:auto; aspect-ratio:1}
+.sw[aria-checked="true"] b{box-shadow:0 0 0 2px var(--bg), 0 0 0 4px var(--fg)}
+.mini-dots{flex-wrap:wrap}
+.mini-dots button{width:20px; height:20px}
+.shade-buy{display:contents}
+/* compact product rows */
+.mini{grid-template-columns:76px minmax(0, 1fr); align-items:start; padding:12px}
+.mini h3{font-size:15.5px}
+.mini p{font-size:14px; line-height:1.45}
+.mini-buy{display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex-wrap:wrap; margin-top:10px}
+.pill{display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 16px; border-radius:999px; font-size:14px; font-weight:600; box-shadow:inset 0 0 0 1.5px var(--fg); color:var(--fg); text-decoration:none; white-space:nowrap; transition:transform 120ms var(--ease-out)}
+.pill:active{transform:scale(.97)}
+.pill--solid{background:var(--fg); color:var(--bg)}
+/* product cards */
+.shop-count{font-size:15px; color:var(--fg-muted); margin-top:8px}
+.card{gap:14px}
+.card-body{display:flex; flex-direction:column; gap:8px; flex:1; min-width:0}
+.card-kind{font-size:12px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--fg-muted); display:flex; align-items:center; gap:8px}
+.card-kind::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--dot, var(--fg)); flex:none}
+.card h3{font-size:16.5px; line-height:1.3}
+.card .desc{font-size:14.5px; line-height:1.5}
+.card-shade{font-size:13.5px; color:var(--fg-muted)}
+.card-price{margin-top:auto; padding-top:4px}
+.card .price{font-size:18px}
+.card .price--soon, .mini .price--soon{font-size:14px}
+.card-actions{display:grid; gap:2px}
+.card-actions .btn{width:100%}
+.textlink--sm{font-size:14px; min-height:40px; justify-content:center}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr; gap:0}
+  .card{display:grid; grid-template-columns:112px minmax(0, 1fr); gap:14px; padding-block:20px; border-bottom:1px solid var(--line)}
+  .card:first-child{padding-top:4px}
+  .card:last-child{border-bottom:0}
+  .card-media{aspect-ratio:1}
+  .card .badge{font-size:10.5px; padding:4px 7px; top:6px; inset-inline-start:6px}
+  .card-actions{grid-template-columns:auto auto; justify-content:start; align-items:center; gap:14px}
+  .card-actions .btn{width:auto}
+}
+/* routines, notes: a size people can read */
+.st-l{font-size:12px}
+.routine-steps small{font-size:14.5px}
+.routine-note{font-size:13.5px}
+/* product page */
+.pd-gallery{display:grid; gap:10px}
+.pd-media--photo img{mix-blend-mode:normal}
+.pd-media--swatch img{object-position:0% 60%}
+.card-kind span{text-transform:none; letter-spacing:.02em}
+@media (min-width:760px){.handle{display:none}}
+.pd-thumbs{display:flex; gap:8px}
+.pd-thumb{width:64px; height:64px; overflow:hidden; background:var(--tint); border-radius:8px; box-shadow:inset 0 0 0 1px rgba(22,23,20,.12)}
+.pd-thumb img{width:100%; height:100%; object-fit:cover}
+.pd-thumb[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+.pd-info{margin-top:18px; display:grid; gap:0}
+.pd-name{font-size:22px; margin-top:8px}
+.pd-desc{font-size:16px}
+.pd-price{text-align:start; margin:14px 0 0}
+.pd-price .price{font-size:22px; font-weight:600}
+.pd-price .price--soon{font-size:15px}
+.pd-facts dd{font-size:15px}
+@media (min-width:960px){
+  .sheet--wide{inset:0; margin:auto; width:min(1040px, 94vw); height:min(780px, 90vh); max-height:none; border-radius:22px; overflow:hidden; transform:translate3d(0, 22px, 0) scale(.985); opacity:0; transition:transform 300ms var(--ease-sheet), opacity 200ms var(--ease-out)}
+  .sheet--wide.open{transform:none; opacity:1}
+  .sheet--wide .sheet-hd{padding:16px 30px}
+  .sheet--wide .sheet-bd{display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.05fr); gap:36px; padding:26px 30px; align-items:start}
+  .sheet--wide .pd-gallery{position:sticky; top:0}
+  .sheet--wide .pd-media{aspect-ratio:1}
+  .sheet--wide .pd-info{margin-top:0}
+  .sheet--wide .sheet-ft{display:flex; justify-content:flex-end; gap:12px; padding:16px 30px}
+  .sheet--wide .sheet-ft .btn--block{width:auto; min-width:260px}
+}
+/* ============ buttons (22 Dec, v2): big enough to press, clear feedback, same family everywhere ============ */
+button, .btn, .pill, .chip, .sw, .textlink, .card-media, .mini-img{-webkit-tap-highlight-color:transparent; touch-action:manipulation}
+.btn{letter-spacing:.005em; transition:transform 140ms var(--ease-out), background-color 180ms, color 180ms, box-shadow 180ms}
+.btn:not(.btn--ghost){box-shadow:0 8px 18px -12px rgba(22,23,20,.55)}
+.btn--sm{min-height:48px; padding:0 20px; font-size:15px}
+.btn:active, .pill:active, .chip:active{transform:scale(.96)}
+.pill{min-height:44px; padding:0 18px; font-size:14.5px; transition:transform 140ms var(--ease-out), background-color 180ms, color 180ms}
+.chip{min-height:44px; padding:0 18px; font-size:15px; transition:transform 140ms var(--ease-out), background-color 150ms, color 150ms, border-color 150ms}
+.textlink--sm{min-height:44px}
+.btn:focus-visible, .pill:focus-visible, .chip:focus-visible{outline:2.5px solid var(--fg); outline-offset:3px; border-radius:999px}
+@media (hover:hover) and (pointer:fine){
+  .btn:not(.btn--ghost):hover{opacity:1; transform:translateY(-1px); box-shadow:0 12px 22px -12px rgba(22,23,20,.6)}
+  .pill:hover{background:var(--fg); color:var(--bg)}
+  .chip:hover{border-color:var(--fg)}
+}
+/* shade dots on the card: easy to see and to hit (44px touch area each) */
+.mini-dots{gap:5px}
+.mini-dots button{width:26px; height:26px; flex:none}
+.mini-dots button::after{inset:-9px}
+/* card buttons: two equal buttons, side by side when they fit, stacked when the card is narrow */
+.card-actions{display:grid; grid-template-columns:repeat(auto-fit, minmax(118px, 1fr)); gap:8px; margin-top:2px}
+.card-actions .btn{width:100%; padding:0 14px}
+@media (max-width:560px){ .card-actions{grid-template-columns:1fr; gap:8px} .card-actions .btn{width:100%} }
+/* footer links and the toast button: full-size touch targets, same look */
+.ftr ul{gap:0}
+.ftr ul a{display:inline-flex; align-items:center; min-height:44px}
+.toast button{min-height:44px; padding:0 18px}
+/* three routines: one row from tablet width */
+@media (min-width:960px){ .routines{grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px} }
+/* five products: one row on a wide screen */
+@media (min-width:1180px){ .grid{grid-template-columns:repeat(5, minmax(0,1fr)); gap:40px 18px} }
 </style>
 </head>
 <body>
@@ -498,11 +720,10 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 <div class="sunwarm" aria-hidden="true"></div>
 
 <!-- utility row -->
-<div class="util" role="region" aria-label="Store information">
+<div class="util" role="region" aria-label="Shop information">
   <ul>
-    <li data-i18n="util1">Official exclusive distributor in Lebanon</li>
-    <li data-i18n="util2">Cash on delivery, all over Lebanon</li>
-    <li data-i18n="util3">Free delivery over $50</li>
+    <li data-i18n="util1">Official shaishaishai distributor in Lebanon</li>
+    <li data-i18n="util3">Free delivery from $50</li>
   </ul>
 </div>
 
@@ -511,20 +732,20 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
   <div class="wrap hdr-in">
     <div class="hdr-start">
       <button class="iconbtn menu-btn" data-action="open-menu" aria-label="Menu" data-i18n-aria="menu">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 8h16M4 16h16"/></svg>
       </button>
-      <a href="#top" class="brand" aria-label="shaishaishai Lebanon, home"><img class="logo" src="assets/logo.png" alt="shaishaishai" width="1200" height="168"></a>
+      <a href="#top" class="brand" aria-label="Visage Cosmetics, home"><span class="wordmark"><b>Visage</b> Cosmetics</span></a>
     </div>
     <nav class="nav" aria-label="Main">
       <a href="#shop" data-i18n="nav_shop">Shop</a>
       <a href="#shade" data-i18n="nav_shade">Find your shade</a>
       <a href="#sun" data-i18n="nav_sun">Sun Index</a>
-      <a href="#story" data-i18n="nav_story">Our story</a>
+      <a href="#story" data-i18n="nav_story">Brand story</a>
       <a href="#verify" data-i18n="nav_verify">Verify</a>
     </nav>
     <div class="hdr-end">
       <button class="iconbtn" id="bagBtn" data-action="open-cart" aria-label="Bag" data-i18n-aria="bag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
         <span class="count num" id="bagCount">0</span>
       </button>
     </div>
@@ -540,25 +761,25 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
       <div>
         <p class="clock" id="clock"><i></i><span>Beirut</span></p>
         <h1 data-i18n-html="hero_h1">Love the sun.<br>Keep your shade.</h1>
-        <p class="lede" data-i18n="hero_sub">The viral Korean eye cream that cares first and conceals second. Five shades, made for Mediterranean skin.</p>
+        <p class="lede" data-i18n="hero_sub">The original Korean banana eye cream, by shaishaishai. It cares first and conceals second. Seven shades, from fair to medium-deep skin.</p>
         <div class="cta-row">
           <a class="btn" href="#shade" data-i18n="cta_shade">Find my shade</a>
-          <a class="btn btn--ghost" href="#shop" data-i18n="cta_shop">Shop bestsellers</a>
+          <a class="btn btn--ghost" href="#shop" data-i18n="cta_shop">Shop all products</a>
         </div>
       </div>
       <div class="hero-media">
-        <img src="assets/banana-model-yellow.jpg" alt="Model applying BANANA PDRN Conceal Eye Cream under the eye" data-i18n-alt="hero_alt" width="2000" height="1125" fetchpriority="high">
+        <img src="assets/banana-model-yellow.jpg" alt="Model holding a tube of BANANA PDRN Conceal Eye Cream, with five shades dotted under her eye" data-i18n-alt="hero_alt" width="2000" height="1125" fetchpriority="high">
         <div class="slats" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div>
-        <div class="hero-tag"><span>BANANA PDRN</span><i aria-hidden="true"><b style="background:#F2D7BF"></b><b style="background:#E9C49E"></b><b style="background:#D4A276"></b><b style="background:#B07A4F"></b><b style="background:#7E4F32"></b></i></div>
+        <div class="hero-tag"><span>BANANA PDRN</span><i aria-hidden="true"><b style="background:#F2D7BF"></b><b style="background:#E9C49E"></b><b style="background:#DFB48A"></b><b style="background:#D4A276"></b><b style="background:#C38E62"></b><b style="background:#B07A4F"></b><b style="background:#7E4F32"></b></i></div>
       </div>
     </div>
 
     <div class="trust">
       <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span data-i18n="t1">Official exclusive distributor</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16l-1.5 10h-13L4 9z"/><path d="M8 9l4-5 4 5"/></svg><span data-i18n="t2">In every Olive Young in Korea</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4l2.4 5 5.3.6-4 3.6 1.1 5.3L12 15.8 7.2 18.5l1.1-5.3-4-3.6 5.3-.6L12 4z"/></svg><span data-i18n="t3">4.3★ from 1,500+ reviews on Hwahae, Korea</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.4"/></svg><span data-i18n="t4">Pay cash on delivery</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span data-i18n="t1">Exclusive shaishaishai distributor</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 9h16l-1.5 10h-13L4 9z"/><path d="M8 9l4-5 4 5"/></svg><span data-i18n="t2">Sold at Olive Young across Korea</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 4l2.4 5 5.3.6-4 3.6 1.1 5.3L12 15.8 7.2 18.5l1.1-5.3-4-3.6 5.3-.6L12 4z"/></svg><span data-i18n="t3">900,000+ banana eye creams sold since 2021</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.4"/></svg><span data-i18n="t4">Cash on delivery or Whish</span></li>
       </ul>
     </div>
   </div>
@@ -567,23 +788,25 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 <!-- shade finder -->
 <section class="sec" id="shade" data-tint="banana">
   <div class="wrap shade-grid">
-    <div class="shade-media rv">
-      <img src="assets/banana-swatch-model.jpg" alt="BANANA PDRN Conceal Eye Cream swatched under the eye" data-i18n-alt="shade_alt" width="1000" height="600" loading="lazy">
-      <div class="disc" id="disc" aria-hidden="true"></div>
+    <div class="shade-fig rv">
+      <div class="shade-media">
+        <img src="assets/banana-swatch-model.jpg" alt="BANANA PDRN Conceal Eye Cream swatched under the eye" data-i18n-alt="shade_alt" width="1000" height="600" loading="lazy">
+        <div class="disc" id="disc" aria-hidden="true"></div>
+      </div>
     </div>
     <div class="shade-copy rv">
       <p class="line-name" style="--dot:var(--banana-2)">BANANA PDRN · Conceal Eye Cream</p>
-      <h2 data-i18n="sh_h2">Five shades. One is yours.</h2>
-      <p class="lede" data-i18n="sh_p">Mostly eye cream, with a touch of tint. Banana extract and plant PDRN care for the under-eye while it brightens dark circles.</p>
-      <div class="swatches" role="radiogroup" aria-label="Shade" id="swatches"></div>
+      <h2 data-i18n="sh_h2">Seven shades. One is yours.</h2>
+      <p class="lede" data-i18n="sh_p">Mostly eye cream, with a touch of tint. A moisturising base with Banana PDRN, and a tint that covers the look of dark circles.</p>
+      <div class="swatches" role="radiogroup" aria-label="Shade" data-i18n-aria="al_shade" id="swatches"></div>
       <div class="shade-pick">
         <p id="shadeDesc"></p>
         <span class="price num" dir="ltr" id="shadePrice"></span>
-        <button class="btn" data-action="add" data-id="banana-eye" data-from-shade="1" id="shadeAdd"></button>
+        <span class="shade-buy" id="shadeBuy"></span>
       </div>
-      <button class="btn btn--tryon" data-action="open-vto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8.5A1.5 1.5 0 015.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5v-9z"/><circle cx="12" cy="12.8" r="3.6"/></svg><span data-i18n="vto_btn">Try it on</span></button>
-      <button class="textlink" data-action="open-quiz"><span data-i18n="quiz_cta">Or answer 3 quick questions</span><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      <p class="note" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5"/></svg><span data-i18n="swap">Not your shade? We swap it free within 14 days.</span></p>
+      <button class="btn btn--tryon" data-action="open-vto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 8.5A1.5 1.5 0 015.5 7h2.2l1.4-2h5.8l1.4 2h2.2A1.5 1.5 0 0120 8.5v9a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5v-9z"/><circle cx="12" cy="12.8" r="3.6"/></svg><span data-i18n="vto_btn">Try it on</span></button>
+      <button class="textlink" data-action="open-quiz"><span data-i18n="quiz_cta">Or answer three quick questions</span><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      <p class="note" style="margin-top:10px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5"/></svg><span data-i18n="swap">Not your shade? We swap it free within 14 days.</span></p>
     </div>
   </div>
 </section>
@@ -595,8 +818,8 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 <section class="sec" id="shop" data-tint="surface">
   <div class="wrap">
     <div class="sec-head">
-      <h2 data-i18n="shop_h">Shop the collection</h2>
-      <div class="chips" role="group" aria-label="Filter" id="chips"></div>
+      <div><h2 data-i18n="shop_h">Shop shaishaishai</h2><p class="shop-count" id="shopCount" aria-live="polite"></p></div>
+      <div class="chips" role="group" aria-label="Filter products" data-i18n-aria="al_filter" id="chips"></div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
@@ -607,12 +830,14 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
   <div class="wrap sun-grid">
     <div>
       <h2 data-i18n="sun_h">Sun Index</h2>
-      <p class="lede" style="margin-top:14px" data-i18n="sun_p">Live UV across Lebanon, and what your skin needs for it.</p>
-      <div class="chips" role="group" aria-label="City" id="cities" style="margin-top:22px"></div>
-      <div class="uv-big"><span class="num" id="uvNum">–</span></div>
-      <span class="uv-lvl" id="uvLvl"><i></i><span></span></span>
+      <p class="lede" style="margin-top:14px" data-i18n="sun_p">Live UV across Lebanon, and skin care to go with it.</p>
+      <div class="chips" role="group" aria-label="Choose a city" data-i18n-aria="al_city" id="cities" style="margin-top:22px"></div>
+      <p class="vh" id="uvSr"></p>
+      <div class="uv-big" aria-hidden="true"><span class="num" id="uvNum">–</span></div>
+      <span class="uv-lvl" id="uvLvl" aria-hidden="true"><i></i><span></span></span>
       <p class="uv-adv" id="uvAdv"></p>
       <p class="uv-meta" id="uvMeta"></p>
+      <p class="uv-meta" id="uvExtra" hidden></p>
     </div>
     <div>
       <svg class="arc" viewBox="0 0 400 230" role="img" aria-labelledby="arcTitle">
@@ -625,11 +850,12 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
         <text x="20" y="224" text-anchor="middle" id="arcRise">--:--</text>
         <text x="380" y="224" text-anchor="middle" id="arcSet">--:--</text>
       </svg>
+      <p class="uv-note" data-i18n="sun_note">Skin care, not sun protection: none of these products contains SPF. Wear sunscreen, cover up and seek shade.</p>
       <div class="sun-routine">
-        <p class="label" data-i18n="sun_routine">Today's routine for this UV</p>
+        <p class="label" id="sunRoutineLabel" data-i18n="sun_routine">Skin care to pair with today's UV</p>
         <div class="minis" id="sunMinis"></div>
         <div class="cta-row">
-          <button class="btn btn--sm" data-action="add-sun-routine" data-i18n="add_all">Add all three</button>
+          <button class="btn btn--sm" data-action="add-sun-routine" data-i18n="add_all">Add all to bag</button>
           <button class="btn btn--sm btn--ghost" data-action="share-sun" data-i18n="share_sun">Download today's card</button>
         </div>
       </div>
@@ -640,7 +866,7 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 <!-- routines -->
 <section class="sec" id="routines" data-tint="surface">
   <div class="wrap">
-    <div class="sec-head"><h2 data-i18n="rt_h">Ready routines</h2><p class="muted" style="max-width:36ch" data-i18n="rt_p">Three products that work together, at a better price than buying them one by one.</p></div>
+    <div class="sec-head"><h2 data-i18n="rt_h">Ready-made routines</h2><p class="muted" style="max-width:36ch" data-i18n="rt_p">Products that work together. Each routine shows what to use, when and how.</p></div>
     <div class="routines" id="routinesList"></div>
   </div>
 </section>
@@ -666,7 +892,8 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
         </div>
         <button class="btn" style="align-self:flex-end" data-i18n="vf_btn">Check</button>
       </form>
-      <button class="textlink" data-action="demo-code" data-i18n="vf_demo">Try a demo code</button>
+      <p class="note" data-preview style="margin-bottom:4px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 1.8"/></svg><span data-i18n="vf_soon">Checks go live with our first shipment. Until then, try the demo code.</span></p>
+      <button class="textlink" data-preview data-action="demo-code" data-i18n="vf_demo">Try the demo code</button>
       <div class="vresult" id="vresult" role="status" aria-live="polite"></div>
     </div>
   </div>
@@ -677,9 +904,8 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
   <div class="wrap">
     <h2 data-i18n="kr_h" style="max-width:18ch">What Korea already knows.</h2>
     <div class="stats">
-      <div class="stat"><span class="num">4.34</span><span data-i18n="kr_s1">average rating on Hwahae</span></div>
-      <div class="stat"><span class="num">1,565</span><span data-i18n="kr_s2">reviews in Korea</span></div>
-      <div class="stat"><span class="num">52</span><span data-i18n="kr_s3">products rated</span></div>
+      <div class="stat"><span class="num">900,000+</span><span data-i18n="kr_s1">banana conceal eye creams sold since 2021</span></div>
+      <div class="stat"><span class="num">2022</span><span data-i18n="kr_s3">the year it reached Olive Young stores across Korea</span></div>
     </div>
     <div class="two">
       <div>
@@ -687,40 +913,40 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
         <ul class="list" style="--c:var(--papaya)">
           <li data-i18n="kr_l1">Hydrating, absorbs fast, fresh finish</li>
           <li data-i18n="kr_l2">Natural-looking coverage under the eyes</li>
-          <li data-i18n="kr_l3">Gentle, even on sensitive skin</li>
-          <li data-i18n="kr_l4">Sits well under makeup</li>
+          <li data-i18n="kr_l3">Comfortable on the skin for most reviewers</li>
+          <li data-i18n="kr_l4">Makeup sits well on top</li>
         </ul>
       </div>
       <div>
         <h3 data-i18n="kr_know">Good to know, honestly</h3>
         <ul class="list" style="--c:var(--banana-2)">
-          <li data-i18n="kr_k1">Banana Conceal is sheer-to-light coverage. It cares first, conceals second.</li>
-          <li data-i18n="kr_k2">Liposome Repair has a noticeable fresh scent.</li>
-          <li data-i18n="kr_k3">Very dry skin may want a richer night layer on top.</li>
+          <li data-i18n="kr_k1">BANANA PDRN gives light, buildable coverage. It cares first, conceals second.</li>
+          <li data-i18n="kr_k2">It has no SPF, so it goes on after your sunscreen.</li>
+          <li data-i18n="kr_k3">The tint can transfer to pillows, so cleanse before bed.</li>
         </ul>
       </div>
     </div>
-    <p class="muted" style="margin-top:36px; font-size:14px" data-i18n="kr_src">Source: Hwahae brand page, Korea's beauty review app. Lebanese reviews open with our first orders.</p>
+    <p class="muted" style="margin-top:36px; font-size:14px" data-i18n="kr_src">Sales figures: shaishaishai's own shipment data, to October 2026. Review themes: Hwahae and the brand's Korean store.</p>
   </div>
 </section>
 
 <!-- story -->
 <section class="sec" id="story" data-tint="surface">
   <div class="wrap">
-    <div class="story-media rv"><img src="assets/banana-model.jpg" alt="Model with BANANA PDRN Conceal Eye Cream" data-i18n-alt="story_alt" width="1200" height="628" loading="lazy"></div>
+    <div class="story-media rv"><img src="assets/banana-model.jpg" alt="Model holding the BANANA PDRN tube against her cheek, five shade dots under her eye" data-i18n-alt="story_alt" width="1200" height="628" loading="lazy"></div>
     <div class="story-cols">
       <div>
         <p class="label muted" style="margin-bottom:14px">Summerphilia</p>
         <h2 data-i18n="st_h">Born in Korea. At home in the Lebanese sun.</h2>
       </div>
       <div style="display:grid; gap:18px">
-        <p data-i18n="st_p1">shaishaishai was founded in Korea in 2021 on one idea: love summer without paying for it with your skin. Its formulas target aging from light and heat, and are made by Kolmar Korea.</p>
-        <p data-i18n="st_p2">Few places live under the sun like Lebanon does. So we brought the brand here, officially and exclusively, with every box traceable from Seoul to your door.</p>
+        <p data-i18n="st_p1">shaishaishai was founded in Seoul in 2020 on one idea: love summer without paying for it with your skin. Its formulas target ageing from light and heat, and every product is made in Korea.</p>
+        <p data-i18n="st_p2">Few places live under the sun like Lebanon does. So Visage Cosmetics brought the brand here, officially and exclusively, with every box traceable from Seoul to your door.</p>
       </div>
       <ul class="facts">
-        <li><b class="num">2021</b><span data-i18n="f1">Founded in Korea</span></li>
-        <li><b>Olive Young</b><span data-i18n="f2">Sold nationwide in Korea</span></li>
-        <li><b>Kolmar Korea</b><span data-i18n="f3">Manufacturing partner</span></li>
+        <li><b class="num">2020</b><span data-i18n="f1">Founded in Seoul</span></li>
+        <li><b>Olive Young</b><span data-i18n="f2">Sold across Korea</span></li>
+        <li><b>Made in Korea</b><span data-i18n="f3">Every product</span></li>
       </ul>
     </div>
   </div>
@@ -732,8 +958,20 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
     <div>
       <h2 data-i18n="dl_h">Delivered across Lebanon.</h2>
       <ul class="eta" id="etaList"></ul>
-      <a class="btn" id="waHelp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1L4 20z"/></svg><span data-i18n="wa_ask">Ask us on WhatsApp</span></a>
-      <p class="muted" style="font-size:14px; margin-top:12px" data-i18n="wa_hours">Mon–Sat, 10:00–19:00. Outside hours we reply by 10am.</p>
+      <a class="btn" id="waHelp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1L4 20z"/></svg><span data-i18n="wa_ask">Ask us on WhatsApp</span></a>
+      <p class="muted" style="font-size:14px; margin-top:12px" data-i18n="wa_hours">Mon–Sat, 10:00–19:00. After hours, we reply by 10:00.</p>
+      <div class="trk" id="track" data-live hidden>
+        <h3 data-i18n="trk_h">Track your order</h3>
+        <p class="muted" data-i18n="trk_p">Enter your order number and the phone number you used.</p>
+        <form class="tform" id="tform" novalidate>
+          <div class="field"><label for="t_ref" data-i18n="trk_ref">Order number</label>
+            <input class="input" id="t_ref" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SL-XXXXXX" dir="ltr"></div>
+          <div class="field"><label for="t_phone" data-i18n="trk_phone">Phone</label>
+            <input class="input" id="t_phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 123 456" dir="ltr"></div>
+          <button class="btn" data-i18n="trk_btn">Track</button>
+        </form>
+        <div class="tresult" id="tresult" role="status" aria-live="polite"></div>
+      </div>
     </div>
     <div>
       <h2 class="vh" data-i18n="faq_h">Questions</h2>
@@ -746,34 +984,37 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 
 <footer class="ftr" data-tint="surface">
   <div class="wrap">
-    <img class="bigmark" src="assets/logo.png" alt="" width="1200" height="168" loading="lazy">
+    <p class="bigword" id="bigword" aria-hidden="true"><b>Visage</b> Cosmetics</p>
     <div class="ftr-grid">
       <div>
-        <p style="font-size:20px; max-width:26ch" data-i18n="ft_tag">A healthy anti-aging life under the sun.</p>
-        <p style="margin-top:12px; color:rgba(246,247,241,.6); font-size:14px" data-i18n="ft_dist">Official exclusive distributor of shaishaishai in Lebanon.</p>
+        <p style="font-size:20px; max-width:26ch" data-i18n="ft_dist">Visage Cosmetics is the official exclusive distributor of shaishaishai in Lebanon.</p>
+        <p style="margin-top:12px; color:rgba(246,247,241,.6); font-size:14px"><span data-i18n="ft_brand">shaishaishai:</span> <q data-i18n="ft_tag">A Healthy Anti-Aging Life Under the Sun.</q></p>
       </div>
       <div>
         <h3 data-i18n="ft_shop">Shop</h3>
         <ul>
           <li><a href="#shade" data-i18n="nav_shade">Find your shade</a></li>
           <li><a href="#shop" data-i18n="ft_all">All products</a></li>
-          <li><a href="#routines" data-i18n="rt_h">Ready routines</a></li>
+          <li><a href="#routines" data-i18n="rt_h">Ready-made routines</a></li>
           <li><a href="#sun" data-i18n="nav_sun">Sun Index</a></li>
         </ul>
       </div>
       <div>
         <h3 data-i18n="ft_help">Help</h3>
         <ul>
-          <li><a href="#verify" data-i18n="nav_verify">Verify</a></li>
-          <li><a href="#help" data-i18n="ft_del">Delivery &amp; cash on delivery</a></li>
-          <li><a href="#help" data-i18n="ft_ret">Returns &amp; shade swap</a></li>
-          <li><a href="#story" data-i18n="nav_story">Our story</a></li>
+          <li><a href="#verify" data-i18n="nav_verify_long">Verify a product</a></li>
+          <li><a href="#help" data-i18n="ft_del">Delivery &amp; payment</a></li>
+          <li><a href="#help" data-legal-href="returns.html" data-i18n="ft_ret">Returns &amp; shade swap</a></li>
+          <li data-live hidden><a href="#track" data-i18n="trk_h">Track your order</a></li>
+          <li data-legal hidden><a href="terms.html" data-i18n="terms">Terms of sale</a></li>
+          <li data-legal hidden><a href="privacy.html" data-i18n="privacy">Privacy policy</a></li>
+          <li><a href="#story" data-i18n="nav_story">Brand story</a></li>
         </ul>
       </div>
     </div>
     <div class="ftr-base">
-      <span>© <span class="num" id="year"></span> shaishaishai Lebanon</span>
-      <span class="proto" data-i18n="proto">Design prototype: orders are not processed</span>
+      <span>© <span class="num" id="year"></span> Visage Cosmetics</span>
+      <span class="proto" data-preview data-i18n="proto">Preview site · opening soon</span>
     </div>
   </div>
 </footer>
@@ -783,20 +1024,27 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 
 <aside class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
   <div class="handle" aria-hidden="true"></div>
-  <div class="sheet-hd"><h2 id="cartTitle"></h2><button class="iconbtn" data-action="close-sheet" aria-label="Close" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-hd"><h2 id="cartTitle"></h2><button class="iconbtn" data-action="close-sheet" aria-label="Close bag" data-i18n-aria="close_bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheet-bd" id="cartBody"></div>
   <div class="sheet-ft" id="cartFoot"></div>
 </aside>
 
 <aside class="sheet" id="quizSheet" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
   <div class="handle" aria-hidden="true"></div>
-  <div class="sheet-hd"><h2 id="quizTitle" data-i18n="quiz_title">Find your shade</h2><button class="iconbtn" data-action="close-sheet" aria-label="Close" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-hd"><h2 id="quizTitle" data-i18n="quiz_title">Find your shade</h2><button class="iconbtn" data-action="close-sheet" aria-label="Close shade finder" data-i18n-aria="close_quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheet-bd" id="quizBody"></div>
+</aside>
+
+<aside class="sheet sheet--wide" id="prodSheet" role="dialog" aria-modal="true" aria-labelledby="prodTitle">
+  <div class="handle" aria-hidden="true"></div>
+  <div class="sheet-hd"><h2 id="prodTitle" data-i18n="pd_title">Product details</h2><button class="iconbtn" data-action="close-sheet" aria-label="Close product details" data-i18n-aria="close_product"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-bd" id="prodBody"></div>
+  <div class="sheet-ft" id="prodFoot"></div>
 </aside>
 
 <aside class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="handle" aria-hidden="true"></div>
-  <div class="sheet-hd"><img class="logo" src="assets/logo.png" alt="shaishaishai" style="filter:none"><button class="iconbtn" data-action="close-sheet" aria-label="Close" data-i18n-aria="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="sheet-hd"><span class="wordmark"><b>Visage</b> Cosmetics</span><button class="iconbtn" data-action="close-sheet" aria-label="Close menu" data-i18n-aria="close_menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="sheet-bd">
     <ul class="menu-list" id="menuList"></ul>
   </div>
@@ -805,11 +1053,11 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
 <!-- virtual try-on -->
 <div class="vto" id="vto" role="dialog" aria-modal="true" aria-labelledby="vtoTitle">
   <div class="vto-stage">
-    <canvas id="vtoCanvas" aria-label="Live camera preview with the shade applied under the eyes"></canvas>
+    <canvas id="vtoCanvas" role="img" aria-label="Preview of the shade under your eyes" data-i18n-aria="vto_canvas"></canvas>
     <video id="vtoVideo" playsinline muted></video>
     <div class="vto-top">
       <span class="vto-pill" id="vtoPill"><i></i><span></span></span>
-      <button class="iconbtn" data-action="close-vto" aria-label="Close try-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="iconbtn" data-action="close-vto" aria-label="Close try-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="vto-hint" id="vtoHint" hidden><span id="vtoHintTxt"></span></div>
     <button class="vto-compare" id="vtoCompare" data-i18n="vto_compare">Hold to compare</button>
@@ -820,1108 +1068,23 @@ details p{padding-bottom:20px; color:var(--fg-muted); max-width:62ch}
       <p class="line-name" style="--dot:var(--banana-2); margin-bottom:8px">BANANA PDRN · Conceal Eye Cream</p>
       <h2 id="vtoTitle" data-i18n="vto_title">Try your shade, live</h2>
     </div>
-    <div class="swatches" role="radiogroup" aria-label="Shade" id="vtoShades"></div>
+    <div class="swatches" role="radiogroup" aria-label="Shade in the try-on" data-i18n-aria="al_shade_vto" id="vtoShades"></div>
     <label class="vto-row"><span data-i18n="vto_intensity">Coverage</span><input type="range" id="vtoRange" min="0" max="100" value="55"></label>
     <div class="vto-actions">
-      <button class="btn" id="vtoAdd" data-action="add" data-id="banana-eye" data-from-shade="1"></button>
-      <button class="btn btn--ghost" data-action="vto-save" aria-label="Save photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
+      <span class="shade-buy" id="vtoBuy"></span>
+      <button class="btn btn--ghost" data-action="vto-save" aria-label="Save photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
     </div>
     <div class="vto-links">
       <button class="textlink" id="vtoModeBtn" data-action="vto-mode"></button>
-      <button class="textlink" data-action="open-quiz-from-vto" data-i18n="vto_quiz">Answer 3 questions instead</button>
+      <button class="textlink" data-action="open-quiz-from-vto" data-i18n="vto_quiz">Answer three questions instead</button>
     </div>
     <input type="file" id="vtoFile" accept="image/*" hidden>
-    <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="vto_privacy">Runs on your device. Your camera feed is never uploaded or saved.</span></p>
+    <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="5" y="10" width="14" height="10" rx="1.5"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span data-i18n="vto_privacy">Runs on your device. Your camera and photos are never uploaded.</span></p>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
 
-<script>
-(() => {
-"use strict";
-
-/* ============ CONFIG (replace before launch) ============ */
-const WHATSAPP = "96100000000";       // TODO: official WhatsApp Business number, digits only
-const FREE_DELIVERY = 50;             // USD threshold
-const DELIVERY_FEE = 4;               // USD under threshold
-// Prices are placeholders in USD: set the Lebanese retail price list.
-
-/* ============ DATA ============ */
-const LINES = {
-  banana:{tint:"#FBF5D9", dot:"#F4C842"},
-  aloe:{tint:"#E9F0EA", dot:"#9FB5A4"},
-  lipo:{tint:"#E3ECE9", dot:"#108474"},
-  caf:{tint:"#FCEBD3", dot:"#EB8E0D"},
-  milky:{tint:"#F6ECEE", dot:"#E8A0AE"},
-  papaya:{tint:"#E6F2EA", dot:"#7FB98F"}
-};
-const SHADES = [
-  {id:"cream",   name:"Cream",   c:"#F2D7BF", ink:"#161714"},
-  {id:"vanilla", name:"Vanilla", c:"#E9C49E", ink:"#161714"},
-  {id:"latte",   name:"Latte",   c:"#D4A276", ink:"#161714"},
-  {id:"caramel", name:"Caramel", c:"#B07A4F", ink:"#FFFFFF"},
-  {id:"toffee",  name:"Toffee",  c:"#7E4F32", ink:"#FFFFFF"}
-];
-const P = {
-  "banana-eye":     {name:"BANANA PDRN Conceal Eye Cream", line:"banana", cat:"eye", size:"15g", price:21.99, img:"banana-shades.jpg", img2:"banana-swatch-model.jpg", shades:true, badge:"viral"},
-  "aloe-ampoule":   {name:"ALOE PDRN Cooling Repair Ampoule", line:"aloe", cat:"cool", size:"50ml", price:24, img:"aloe-ampoule.jpg", img2:"aloe-ampoule-splash.jpg"},
-  "aloe-mud":       {name:"ALOE PDRN Cooling Mud Mask", line:"aloe", cat:"cool", size:"100ml", price:32, img:"aloe-mudmask-jar.jpg", img2:"aloe-mudmask.jpg"},
-  "liposome":       {name:"LIPOSOME REPAIR Milky Cream", line:"lipo", cat:"repair", size:"50ml", price:32, img:"liposome-cream.jpg", img2:"liposome-model.jpg", badge:"top"},
-  "caf-booster":    {name:"CAFFEINE SHOT Toning Booster", line:"caf", cat:"wake", size:"200ml", price:28.5, img:"caffeine-booster.jpg", img2:"caffeine-cups.jpg"},
-  "caf-serum":      {name:"CAFFEINE SHOT Blemish Toning Serum", line:"caf", cat:"wake", size:"30ml", price:27, img:"caffeine-serum.jpg", img2:"caffeine-model.jpg"},
-  "milky-serum":    {name:"REPAIR MILKY Urea Glow Bubble Serum", line:"milky", cat:"repair", size:"", price:30, img:"milky-bubble-serum.jpg", badge:"new"},
-  "milky-pad":      {name:"REPAIR MILKY Skin Peel Pad", line:"milky", cat:"repair", size:"", price:31.5, img:"repair-milky-pad.jpg"},
-  "papaya":         {name:"GREEN PAPAYA Pore Deep Cleansing Balm", line:"papaya", cat:"cleanse", size:"85ml", price:31.5, img:"papaya-balm.jpg"}
-};
-const BUNDLES = {
-  "rt-beach": {items:["banana-eye","aloe-ampoule","aloe-mud"], price:69, img:"aloe-banner.jpg", line:"aloe"},
-  "rt-office":{items:["caf-booster","caf-serum","banana-eye"], price:68, img:"caffeine-cups.jpg", line:"caf"},
-  "rt-night": {items:["papaya","liposome","milky-serum"], price:79, img:"liposome-banner.jpg", line:"lipo"}
-};
-const CHAPTERS = [
-  {key:"aloe",  line:"aloe",  img:"aloe-ampoule-splash.jpg", items:["aloe-ampoule","aloe-mud"]},
-  {key:"lipo",  line:"lipo",  img:"liposome-model.jpg", wide:true, items:["liposome"], dark:true, flip:true},
-  {key:"caf",   line:"caf",   img:"caffeine-booster.jpg", items:["caf-booster","caf-serum"]},
-  {key:"milky", line:"milky", img:"milky-bubble-serum.jpg", items:["milky-serum","milky-pad"], flip:true},
-  {key:"papaya",line:"papaya",img:"papaya-balm.jpg", items:["papaya"]}
-];
-const CITIES = [
-  {id:"beirut", lat:33.8938, lon:35.5018},
-  {id:"tripoli",lat:34.4367, lon:35.8497},
-  {id:"saida",  lat:33.5571, lon:35.3729},
-  {id:"zahle",  lat:33.8463, lon:35.9020},
-  {id:"faraya", lat:34.0130, lon:35.8250}
-];
-const GOVS = [
-  {id:"beirut", eta:"eta_next"},{id:"mount", eta:"eta_12"},{id:"north", eta:"eta_23"},{id:"akkar", eta:"eta_23"},
-  {id:"beqaa", eta:"eta_23"},{id:"baalbek", eta:"eta_23"},{id:"south", eta:"eta_23"},{id:"nabatieh", eta:"eta_23"}
-];
-const DEMO_CODES = {
-  "LB-7K2Q-0425":{p:"BANANA PDRN Conceal Eye Cream · Latte", batch:"BP2510-L", date:"2026-11"},
-  "LB-3M8X-1102":{p:"LIPOSOME REPAIR Milky Cream", batch:"LR2509-A", date:"2026-11"}
-};
-
-/* ============ COPY: EN / AR ============ */
-const T = {
-en:{
-  util1:"Official exclusive distributor in Lebanon", util2:"Pay cash on delivery or with Whish", util3:"Free delivery over $50",
-  menu:"Menu", bag:"Bag", close:"Close",
-  nav_shop:"Shop", nav_shade:"Find your shade", nav_sun:"Sun Index", nav_story:"Our story", nav_verify:"Verify",
-  hero_h1:"Love the sun.<br>Keep your shade.",
-  hero_sub:"The viral Korean eye cream that cares first and conceals second. Five shades, made for Mediterranean skin.",
-  hero_alt:"Model applying BANANA PDRN Conceal Eye Cream under the eye",
-  cta_shade:"Find my shade", cta_shop:"Shop bestsellers",
-  clock_day:"Beirut · {t} · sun at {a}°", clock_night:"Beirut · {t} · the sun is down",
-  t1:"Official exclusive distributor", t2:"In every Olive Young in Korea", t3:"4.3★ from 1,500+ reviews on Hwahae, Korea", t4:"Pay cash or with Whish",
-  sh_h2:"Five shades. One is yours.",
-  sh_p:"Mostly eye cream, with a touch of tint. Banana extract and plant PDRN care for the under-eye while it brightens dark circles.",
-  shade_alt:"BANANA PDRN Conceal Eye Cream swatched under the eye",
-  s_cream:"Very fair skin, rosy or neutral", s_vanilla:"Fair to light skin, warm or neutral", s_latte:"Light-medium olive skin",
-  s_caramel:"Medium to tan skin, golden", s_toffee:"Tan to deep skin",
-  add_shade:"Add {s} to bag", quiz_cta:"Or answer 3 quick questions", swap:"Not your shade? We swap it free within 14 days.",
-  ch_aloe_h:"Cool down after a day under the sun.", ch_aloe_p:"Plant PDRN from Jeju aloe, made for heat-stressed skin. In August, its place is the fridge.",
-  ch_lipo_h:"Night repair. 72‑hour hydration.", ch_lipo_p:"The brand's top-rated cream on Hwahae. Fine liposomes carry moisture into the skin while you sleep.",
-  ch_caf_h:"Your morning coffee, for skin.", ch_caf_p:"Caffeine and niacinamide wake up dull, tired skin. Pairs well with a fenjan.",
-  ch_milky_h:"Milky glow, smoother texture.", ch_milky_p:"Urea and gentle exfoliation for rough, uneven skin. Bubbles included.",
-  ch_papaya_h:"Melt it all off.", ch_papaya_p:"A sherbet-textured balm that melts away sunscreen, makeup and blackheads.",
-  d_banana_eye:"Eye cream + light concealer in one step. 5 shades.", d_aloe_ampoule:"Cooling repair ampoule with Jeju aloe PDRN.",
-  d_aloe_mud:"Cooling mud mask for pores and heat-flushed skin.", d_liposome:"72-hour hydration cream with fine liposomes.",
-  d_caf_booster:"Caffeine toner that wakes up dull skin.", d_caf_serum:"Niacinamide + caffeine serum for blemishes.",
-  d_milky_serum:"Urea bubble serum for a milky glow.", d_milky_pad:"Gentle peel pads for smoother texture.",
-  d_papaya:"Sherbet balm that melts SPF and makeup.",
-  b_viral:"Viral in 2025", b_top:"Top rated in Korea", b_new:"New",
-  shop_h:"Shop the collection", f_all:"All", f_eye:"Eye", f_cool:"Cooling", f_repair:"Repair", f_wake:"Wake-up", f_cleanse:"Cleanse",
-  add:"Add", add_to_bag:"Add to bag",
-  sun_h:"Sun Index", sun_p:"Live UV across Lebanon, and what your skin needs for it.",
-  c_beirut:"Beirut", c_tripoli:"Tripoli", c_saida:"Saida", c_zahle:"Zahle", c_faraya:"Faraya",
-  uv0:"Low", uv1:"Moderate", uv2:"High", uv3:"Very high", uv4:"Extreme",
-  adv0:"Low UV. A good moment for repair.", adv1:"Moderate. SPF on, eyes bright, go.", adv2:"High. Stay in the shade between 11:00 and 16:00.",
-  adv3:"Very high. SPF every two hours, cool down tonight.", adv4:"Extreme. Stay bil fay.",
-  uv_meta_live:"Peak today {m} · live from Open-Meteo · {t}", uv_meta_est:"Estimated from the sun's position (offline) · {t}",
-  reapply:"Reapply SPF by {t}.", night_note:"No reapplying tonight.",
-  sun_routine:"Today's routine for this UV", add_all:"Add all three", share_sun:"Download today's card",
-  sun_card:"UV {u} in {c} today.", sun_card2:"I'm in the shade.",
-  rt_h:"Ready routines", rt_p:"Three products that work together, at a better price than buying them one by one.",
-  rt_beach:"Beach Day, Batroun", rt_beach_d:"Cool down, repair, look rested at sunset.",
-  rt_office:"Office in August", rt_office_d:"Wake up dull skin, hide the late night.",
-  rt_night:"Night Repair", rt_night_d:"Melt, treat, seal. Then sleep.",
-  add_routine:"Add routine", separately:"separately",
-  vf_h:"Is it the real thing?", vf_p:"Every box we import carries a numbered seal. Scan the QR on the box or type the code here.",
-  vf_label:"Seal code", vf_btn:"Check", vf_demo:"Try a demo code",
-  vf_ok:"Genuine. Imported by the official distributor in Lebanon.", vf_prod:"Product", vf_batch:"Batch", vf_imp:"Imported",
-  vf_bad:"We don't recognise this code.", vf_bad2:"Tell us where you bought it and we'll take it from there.", vf_report:"Report on WhatsApp",
-  vf_empty:"Type the code printed under the QR seal.",
-  kr_h:"What Korea already knows.", kr_s1:"average rating on Hwahae", kr_s2:"reviews in Korea", kr_s3:"products rated",
-  kr_love:"What people love", kr_l1:"Hydrating, absorbs fast, fresh finish", kr_l2:"Natural-looking coverage under the eyes", kr_l3:"Gentle, even on sensitive skin", kr_l4:"Sits well under makeup",
-  kr_know:"Good to know, honestly", kr_k1:"Banana Conceal is sheer-to-light coverage. It cares first, conceals second.", kr_k2:"Liposome Repair has a noticeable fresh scent.", kr_k3:"Very dry skin may want a richer night layer on top.",
-  kr_src:"Source: Hwahae brand page, Korea's beauty review app. Lebanese reviews open with our first orders.",
-  story_alt:"Model with BANANA PDRN Conceal Eye Cream",
-  st_h:"Born in Korea. At home in the Lebanese sun.",
-  st_p1:"shaishaishai was founded in Korea in 2021 on one idea: love summer without paying for it with your skin. Its formulas target aging from light and heat, and are made by Kolmar Korea.",
-  st_p2:"Few places live under the sun like Lebanon does. So we brought the brand here, officially and exclusively, with every box traceable from Seoul to your door.",
-  f1:"Founded in Korea", f2:"Sold nationwide in Korea", f3:"Manufacturing partner",
-  dl_h:"Delivered across Lebanon.", eta_next:"Next day", eta_12:"1–2 days", eta_23:"2–3 days",
-  g_beirut:"Beirut", g_mount:"Mount Lebanon", g_north:"North", g_akkar:"Akkar", g_beqaa:"Beqaa", g_baalbek:"Baalbek-Hermel", g_south:"South", g_nabatieh:"Nabatieh",
-  eta_other:"Other governorates",
-  wa_ask:"Ask us on WhatsApp", wa_hours:"Mon–Sat, 10:00–19:00. Outside hours we reply by 10am.",
-  faq_h:"Questions",
-  q1:"How do I know it's authentic?", a1:"Every unit carries our numbered QR seal. Scan it or enter the code in Verify. If a code doesn't check out, tell us where you bought it.",
-  q2:"How can I pay?", a2:"Two ways: cash in USD to the courier when your order arrives (exact change helps), or Whish Pay from your Whish wallet. We confirm every order on WhatsApp before it leaves.",
-  q3:"How long does delivery take?", a3:"Beirut next day, Mount Lebanon 1–2 days, other governorates 2–3 days. Free over $50, otherwise $4.",
-  q4:"What if the shade isn't right?", a4:"Swap your Banana Conceal shade for free within 14 days, even if you've opened it.",
-  q5:"Can I return a product?", a5:"Unopened products can be returned within 14 days. Message us on WhatsApp and we'll arrange pickup.",
-  ft_tag:"A healthy anti-aging life under the sun.", ft_dist:"Official exclusive distributor of shaishaishai in Lebanon.",
-  ft_shop:"Shop", ft_all:"All products", ft_help:"Help", ft_del:"Delivery & payment", ft_ret:"Returns & shade swap",
-  proto:"Design prototype: orders are not processed",
-  bag_title:"Your bag", empty:"Your bag is empty. The sun isn't.", empty_cta:"Find my shade",
-  meter_left:"{n} away from free delivery", meter_ok:"Free delivery unlocked",
-  subtotal:"Subtotal", delivery:"Delivery", free:"Free", total:"Total", remove:"Remove",
-  checkout:"Checkout · cash or Whish", wa_order:"Order on WhatsApp", shade_l:"Shade",
-  co_title:"Delivery details", back:"Back",
-  l_name:"Full name", l_phone:"Phone (WhatsApp)", l_gov:"Governorate", l_area:"Area / town", l_street:"Street & building", l_floor:"Floor", l_land:"Nearby landmark (optional)",
-  choose:"Choose…", l_pay:"Payment",
-  pay_cod:"Cash on delivery", pay_cod_d:"Pay the courier in USD cash when it arrives.", pay_whish:"Whish Pay", pay_whish_d:"Pay from your Whish wallet. We send you the payment request.", accepts:"We accept",
-  place:"Place order · {t}",
-  e_name:"Enter your full name.", e_phone:"Enter a Lebanese number, e.g. 03 123 456.", e_gov:"Choose a governorate.", e_area:"Tell us your area or town.", e_street:"Add the street and building.",
-  done_h:"Order received", done_p:"We'll confirm on WhatsApp before dispatch. Pay the courier in cash on arrival.", done_p_whish:"We'll send your Whish payment request on WhatsApp. Your order ships once it's paid.", done_eta:"Expected delivery: {e}", done_ref:"Order {r}",
-  done_wa:"Confirm on WhatsApp", done_proto:"This is a design prototype: no real order was placed.", keep:"Keep browsing",
-  added:"Added to bag", view_bag:"View bag", routine_added:"Routine added to bag",
-  quiz_title:"Find your shade", q_of:"Question {i} of 3",
-  qa1:"Which is closest to your skin?", qa2:"Which jewellery flatters you more?", qa3:"What do you mostly see under your eyes?",
-  o_vfair:"Very fair", o_fair:"Fair", o_medium:"Medium olive", o_tan:"Tan", o_deep:"Deep",
-  o_gold:"Gold", o_silver:"Silver", o_both:"Both look good",
-  o_blue:"Blue or purple shadows", o_brown:"Brown shadows", o_tired:"Not much, just tired",
-  r_is:"Your shade is", r_blue:"Its peachy base cancels blue-purple shadows.", r_brown:"It brightens brown shadows without turning grey.", r_tired:"It gives a fresh, rested look.",
-  r_between:"Between two? {s} is the lighter option, for extra brightening.",
-  r_card:"Download my shade card", r_again:"Start again", card_find:"Find yours · shaishaishai Lebanon",
-  im:"I'm {s}.",
-  vto_btn:"Try it on", vto_title:"Try your shade, live", vto_intensity:"Coverage", vto_compare:"Hold to compare",
-  vto_loading:"Loading the try-on…", vto_cam:"Starting your camera…", vto_noface:"Center your face, in good light",
-  vto_denied:"Camera access is blocked. Allow it in your browser settings, or try with a photo.",
-  vto_nocam:"We couldn't find a camera. Try with a photo instead.", vto_insecure:"The live camera needs a secure (https) connection. Try with a photo instead.",
-  vto_fail:"Couldn't load the try-on. Check your connection and try again.", vto_noface_photo:"We couldn't find a face in this photo. Try a front-facing selfie in good light.",
-  vto_upload:"Use a photo instead", vto_camera:"Use my camera", vto_quiz:"Answer 3 questions instead", vto_retry:"Try again",
-  vto_privacy:"Runs on your device. Your camera feed is never uploaded or saved.", vto_live:"Try {s} live",
-  wa_msg_order:"Hello shaishaishai Lebanon, I'd like to order:", wa_msg_total:"Total", wa_msg_verify:"Hello, this seal code didn't verify: {c}. I bought it from: ",
-  wa_msg_help:"Hello shaishaishai Lebanon, I have a question:", wa_msg_confirm:"Hello, confirming my order {r}."
-}
-};
-
-/* ============ STATE + STORAGE ============ */
-const store = {
-  get(k, d){ try{ const v = localStorage.getItem("sss_lb_"+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem("sss_lb_"+k, JSON.stringify(v)); }catch(e){} }
-};
-const S = {
-  lang: "en",
-  cart: store.get("cart", []),
-  shade: store.get("shade", "latte"),
-  filter: "all",
-  city: "beirut",
-  uv: {},          // cityId -> {now, max, live}
-  quiz: {step:0, a:[]},
-  view: "bag",
-  order: null
-};
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const t = (k, v={}) => {
-  let s = (T[S.lang] && T[S.lang][k]) ?? T.en[k] ?? k;
-  for (const [a,b] of Object.entries(v)) s = s.replaceAll("{"+a+"}", b);
-  return s;
-};
-const money = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const shadeById = id => SHADES.find(s => s.id === id) || SHADES[2];
-// Payment marks. Put the official Whish logo at assets/payments/whish.svg (from the Whish merchant kit);
-// until it exists, a plain text badge is shown instead.
-const CASH_MARK = `<span class="paymark" title="Cash"><svg viewBox="0 0 40 24" aria-hidden="true"><rect x="1" y="4" width="38" height="16" rx="2.5" fill="#1F6F43"/><rect x="4" y="7" width="32" height="10" rx="1.5" fill="none" stroke="#E7FCC6" stroke-width="1"/><circle cx="20" cy="12" r="3.6" fill="#E7FCC6"/><path d="M20 9.8v4.4M18.9 10.9h1.8a.9.9 0 010 1.8h-1.4a.9.9 0 000 1.8h1.8" stroke="#1F6F43" stroke-width=".8" fill="none"/></svg></span>`;
-const WHISH_MARK = `<span class="paymark" title="Whish"><img src="assets/payments/whish.svg" alt="Whish" onerror="this.parentNode.classList.add('paymark--text'); this.remove()"></span>`;
-const ICON_PLUS ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>';
-
-/* ============ SUN MATH (Beirut solar position, no API) ============ */
-const BEIRUT = {lat:33.8938, lon:35.5018};
-function solar(date, lat, lon){
-  const r = Math.PI/180;
-  const n = date.getTime()/86400000 + 2440587.5 - 2451545.0;
-  const L = (280.46 + 0.9856474*n) % 360;
-  const g = ((357.528 + 0.9856003*n) % 360) * r;
-  const lam = (L + 1.915*Math.sin(g) + 0.020*Math.sin(2*g)) * r;
-  const eps = (23.439 - 0.0000004*n) * r;
-  const ra = Math.atan2(Math.cos(eps)*Math.sin(lam), Math.cos(lam)) / r;
-  const dec = Math.asin(Math.sin(eps)*Math.sin(lam));
-  const gmst = ((18.697374558 + 24.06570982441908*n) % 24 + 24) % 24;
-  const ha = (((gmst*15 + lon - ra) % 360) + 540) % 360 - 180;
-  const H = ha*r, la = lat*r;
-  const alt = Math.asin(Math.sin(la)*Math.sin(dec) + Math.cos(la)*Math.cos(dec)*Math.cos(H)) / r;
-  const az = (Math.atan2(-Math.sin(H), Math.tan(dec)*Math.cos(la) - Math.sin(la)*Math.cos(H)) / r + 360) % 360;
-  return {alt, az};
-}
-const fmtTime = d => new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Beirut", hour:"2-digit", minute:"2-digit"}).format(d);
-const beirutDay = d => new Intl.DateTimeFormat("en-CA", {timeZone:"Asia/Beirut", year:"numeric", month:"2-digit", day:"2-digit"}).format(d);
-function sunTimes(now, lat=BEIRUT.lat, lon=BEIRUT.lon){
-  const today = beirutDay(now); let rise=null, set=null;
-  let prev = solar(new Date(now - 26*3600e3), lat, lon).alt;
-  for (let m = -26*60 + 5; m <= 26*60; m += 5){
-    const d = new Date(+now + m*60e3), a = solar(d, lat, lon).alt;
-    if (beirutDay(d) === today){
-      if (prev < -0.833 && a >= -0.833) rise = d;
-      if (prev >= -0.833 && a < -0.833) set = d;
-    }
-    prev = a;
-  }
-  return {rise, set};
-}
-function paintSun(){
-  const now = new Date(), {alt, az} = solar(now, BEIRUT.lat, BEIRUT.lon), root = document.documentElement.style;
-  const up = alt > 0, k = Math.max(0, Math.min(1, alt/70));
-  root.setProperty("--slat-angle", (90 + (az - 180) * 0.4).toFixed(1) + "deg");
-  root.setProperty("--slat-gap", Math.round(56 + (1-k) * 90) + "px");
-  root.setProperty("--slat-w", Math.round(22 + (1-k) * 36) + "px");
-  root.setProperty("--slat-a", up ? (0.035 + 0.045*k).toFixed(3) : "0.018");
-  root.setProperty("--warm", (up && alt < 15) ? (1 - alt/15).toFixed(2) : "0");
-  const c = $("#clock");
-  c.classList.toggle("night", !up);
-  c.querySelector("span").textContent = up ? t("clock_day", {t:fmtTime(now), a:Math.round(alt)}) : t("clock_night", {t:fmtTime(now)});
-}
-function drift(){
-  if (reduced) return;
-  let ticking = false;
-  addEventListener("scroll", () => {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      const max = document.documentElement.scrollHeight - innerHeight || 1;
-      document.documentElement.style.setProperty("--drift", (-(scrollY / max) * innerHeight * 0.03).toFixed(1) + "px");
-      $(".hdr").classList.toggle("scrolled", scrollY > 8);
-      ticking = false;
-    });
-  }, {passive:true});
-}
-
-/* ============ LINE DRENCH ============ */
-const TINT = {surface:"#F6F7F1", surface2:"#ECEEE6", banana:"#FBF5D9"};
-function drench(){
-  const io = new IntersectionObserver(es => {
-    es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const tint = e.target.dataset.tint, dark = e.target.dataset.dark === "1";
-      const bg = TINT[tint] || (LINES[tint] && (dark ? "#0A332D" : LINES[tint].tint)) || TINT.surface;
-      const r = document.documentElement;
-      r.style.setProperty("--bg", bg);
-      r.style.setProperty("--fg", dark ? "#F3F6F2" : "#161714");
-      r.style.setProperty("--fg-muted", dark ? "rgba(243,246,242,.72)" : "#4A4C45");
-      r.style.setProperty("--line", dark ? "rgba(243,246,242,.16)" : "rgba(22,23,20,.12)");
-      r.classList.toggle("is-dark", dark);
-      $('meta[name="theme-color"]').setAttribute("content", bg);
-    });
-  }, {rootMargin:"-48% 0px -48% 0px"});
-  $$("[data-tint]").forEach(s => io.observe(s));
-}
-function reveals(){
-  const els = $$(".rv");
-  if (!("IntersectionObserver" in window)) { els.forEach(e => e.classList.add("in")); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} }), {rootMargin:"0px 0px -10% 0px"});
-  els.forEach(e => io.observe(e));
-}
-
-/* ============ RENDER: SHADE FINDER ============ */
-function renderShade(animate){
-  const sh = shadeById(S.shade);
-  $("#swatches").innerHTML = SHADES.map(s =>
-    `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
-  $("#shadeDesc").innerHTML = `<strong>${sh.name}</strong> · ${esc(t("s_"+sh.id))}`;
-  $("#shadePrice").textContent = money(P["banana-eye"].price);
-  $("#shadeAdd").textContent = t("add_shade", {s:sh.name});
-  const d = $("#disc");
-  d.style.background = sh.c; d.style.color = sh.ink;
-  d.innerHTML = `<span>${sh.name}<small>BANANA PDRN</small></span>`;
-  if (animate && !reduced) d.animate([{clipPath:"circle(0% at 50% 50%)"},{clipPath:"circle(50% at 50% 50%)"}], {duration:380, easing:"cubic-bezier(.23,1,.32,1)"});
-}
-
-/* ============ RENDER: CHAPTERS / SHOP ============ */
-function mini(id){
-  const p = P[id];
-  return `<div class="mini" style="--tint:${LINES[p.line].tint}">
-    <div class="mini-img"><img src="assets/${p.img}" alt="" loading="lazy" width="200" height="200"></div>
-    <div><h3>${p.name}</h3><p>${esc(t("d_"+id.replace(/-/g,"_")))}</p><span class="price num" dir="ltr">${money(p.price)}</span></div>
-    <button class="add" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_to_bag"))}: ${esc(p.name)}">${ICON_PLUS}</button>
-  </div>`;
-}
-function renderChapters(){
-  $("#chapters").innerHTML = CHAPTERS.map(c => `
-    <section class="chapter${c.flip?" flip":""}" id="line-${c.key}" data-tint="${c.line}" ${c.dark?'data-dark="1"':''}>
-      <div class="wrap ch-grid">
-        <div class="ch-media rv${c.wide?" wide":""}" style="--tint:${LINES[c.line].tint}"><img src="assets/${c.img}" alt="${esc(P[c.items[0]].name)}" loading="lazy" width="1000" height="1000"></div>
-        <div class="ch-copy rv">
-          <p class="line-name" style="--dot:${LINES[c.line].dot}">${P[c.items[0]].name.split(" ").slice(0, c.key==="caf"||c.key==="milky"||c.key==="papaya"||c.key==="aloe"?2:2).join(" ")}</p>
-          <h2>${esc(t("ch_"+c.key+"_h"))}</h2>
-          <p class="lede">${esc(t("ch_"+c.key+"_p"))}</p>
-          <div class="minis">${c.items.map(mini).join("")}</div>
-        </div>
-      </div>
-    </section>`).join("");
-}
-function renderShop(){
-  const cats = ["all","eye","cool","repair","wake","cleanse"];
-  $("#chips").innerHTML = cats.map(c => `<button class="chip" data-action="filter" data-f="${c}" aria-pressed="${S.filter===c}">${esc(t("f_"+c))}</button>`).join("");
-  const ids = Object.keys(P).filter(id => S.filter==="all" || P[id].cat===S.filter);
-  $("#grid").innerHTML = ids.map(id => {
-    const p = P[id];
-    const dots = p.shades ? `<div class="mini-dots" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(s=>`<button role="radio" aria-checked="${s.id===S.shade}" aria-label="${s.name}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"></button>`).join("")}</div>` : "";
-    return `<article class="card">
-      <div class="card-media" style="--tint:${LINES[p.line].tint}">
-        <img src="assets/${p.img}" alt="${esc(p.name)}" loading="lazy" width="1000" height="1000">
-        ${p.img2?`<img src="assets/${p.img2}" alt="" loading="lazy" aria-hidden="true">`:""}
-        ${p.badge?`<span class="badge">${esc(t("b_"+p.badge))}</span>`:""}
-      </div>
-      <h3>${p.name}</h3>
-      <p class="desc">${esc(t("d_"+id.replace(/-/g,"_")))}</p>
-      ${dots}
-      <div class="card-foot">
-        <span><span class="price num" dir="ltr">${money(p.price)}</span>${p.size?`<span class="size" dir="ltr">${p.size}</span>`:""}</span>
-        <button class="btn btn--sm" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''}>${esc(t("add"))}</button>
-      </div>
-    </article>`;
-  }).join("");
-}
-
-/* ============ RENDER: ROUTINES ============ */
-function renderRoutines(){
-  $("#routinesList").innerHTML = Object.entries(BUNDLES).map(([id, b]) => {
-    const sum = b.items.reduce((a, i) => a + P[i].price, 0);
-    const key = id.replace("rt-","rt_");
-    return `<article class="routine">
-      <div class="routine-media"><img src="assets/${b.img}" alt="" loading="lazy"></div>
-      <div class="routine-body">
-        <h3>${esc(t(key))}</h3>
-        <p class="muted" style="font-size:15px">${esc(t(key+"_d"))}</p>
-        <ul>${b.items.map(i => `<li style="--c:${LINES[P[i].line].dot}">${P[i].name}${P[i].shades?` · ${shadeById(S.shade).name}`:""}</li>`).join("")}</ul>
-        <div class="routine-foot">
-          <span><span class="price num" dir="ltr">${money(b.price)}</span><span class="was num" dir="ltr">${money(sum)}</span></span>
-          <button class="btn btn--sm" data-action="add-bundle" data-id="${id}">${esc(t("add_routine"))}</button>
-        </div>
-      </div>
-    </article>`;
-  }).join("");
-}
-
-/* ============ SUN INDEX ============ */
-const uvLevel = u => u < 3 ? 0 : u < 6 ? 1 : u < 8 ? 2 : u < 11 ? 3 : 4;
-const UV_COLORS = [["#E6F2EA","#1F6F43"],["#FBF5D9","#7A5B00"],["#FCEBD3","#8A4B00"],["#FBE3DC","#9B2C12"],["#F3E1F0","#6B1F63"]];
-const UV_ROUTINE = [["papaya","liposome","milky-serum"],["caf-booster","banana-eye","aloe-ampoule"],["aloe-ampoule","banana-eye","aloe-mud"],["aloe-ampoule","banana-eye","aloe-mud"],["aloe-ampoule","aloe-mud","liposome"]];
-function estUV(city, d=new Date()){
-  const a = solar(d, city.lat, city.lon).alt;
-  return a <= 0 ? 0 : Math.round(12.5 * Math.pow(Math.sin(a*Math.PI/180), 2.4) * 10) / 10;
-}
-async function fetchUV(){
-  const lat = CITIES.map(c=>c.lat).join(","), lon = CITIES.map(c=>c.lon).join(",");
-  try{
-    const ctl = new AbortController(); setTimeout(() => ctl.abort(), 6000);
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=uv_index&timezone=Asia%2FBeirut&forecast_days=1`, {signal:ctl.signal});
-    if (!r.ok) throw 0;
-    let data = await r.json(); if (!Array.isArray(data)) data = [data];
-    const hourKey = beirutDay(new Date()) + "T" + fmtTime(new Date()).slice(0,2) + ":00";
-    data.forEach((d, i) => {
-      const idx = d.hourly.time.indexOf(hourKey), arr = d.hourly.uv_index.filter(v => v != null);
-      if (idx < 0) return;
-      S.uv[CITIES[i].id] = {now: d.hourly.uv_index[idx] ?? 0, max: Math.max(0, ...arr), live: true};
-    });
-  }catch(e){}
-  renderSun();
-}
-function renderSun(){
-  const city = CITIES.find(c => c.id === S.city);
-  $("#cities").innerHTML = CITIES.map(c => `<button class="chip" data-action="city" data-c="${c.id}" aria-pressed="${c.id===S.city}">${esc(t("c_"+c.id))}</button>`).join("");
-  const data = S.uv[city.id] || {now: estUV(city), max: null, live: false};
-  const u = Math.round(data.now), lvl = uvLevel(data.now), now = new Date();
-  $("#uvNum").textContent = u;
-  const L = $("#uvLvl"); L.style.background = UV_COLORS[lvl][0]; L.style.color = UV_COLORS[lvl][1];
-  L.querySelector("span").textContent = t("uv"+lvl);
-  const {rise, set} = sunTimes(now, city.lat, city.lon);
-  const reapply = (u >= 3 && set && now < set) ? t("reapply", {t: fmtTime(new Date(Math.min(+now + 2*3600e3, +set)))}) : t("night_note");
-  $("#uvAdv").textContent = t("adv"+lvl) + " " + reapply;
-  $("#uvMeta").textContent = data.live ? t("uv_meta_live", {m: Math.round(data.max), t: fmtTime(now)}) : t("uv_meta_est", {t: fmtTime(now)});
-  // arc
-  if (rise && set){
-    $("#arcRise").textContent = fmtTime(rise); $("#arcSet").textContent = fmtTime(set);
-    const p = Math.max(0, Math.min(1, (now - rise) / (set - rise)));
-    const x = (1-p)*(1-p)*20 + 2*(1-p)*p*200 + p*p*380, y = (1-p)*(1-p)*200 + 2*(1-p)*p*(-40) + p*p*200;
-    const sun = $("#arcSun"), halo = $("#arcHalo"), up = now > rise && now < set;
-    [sun, halo].forEach(c => { c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); });
-    sun.setAttribute("fill", up ? "#F4C842" : "#9AA3B5"); halo.setAttribute("fill", up ? "#F4C842" : "#9AA3B5");
-    const done = $("#arcDone"), len = done.getTotalLength();
-    done.style.strokeDasharray = len; done.style.strokeDashoffset = len * (1 - p);
-  }
-  $("#arcTitle").textContent = t("sun_h") + " · " + t("c_"+city.id);
-  $("#sunMinis").innerHTML = UV_ROUTINE[lvl].map(mini).join("");
-}
-
-/* ============ CART ============ */
-const cartKey = (id, shade) => id + (shade ? ":" + shade : "");
-function priceOf(item){ return (P[item.id] || BUNDLES[item.id]).price; }
-function cartTotals(){
-  const sub = S.cart.reduce((a, i) => a + priceOf(i) * i.qty, 0);
-  const del = sub === 0 || sub >= FREE_DELIVERY ? 0 : DELIVERY_FEE;
-  return {sub, del, tot: sub + del, n: S.cart.reduce((a, i) => a + i.qty, 0)};
-}
-function saveCart(){ store.set("cart", S.cart); updateCount(); }
-function updateCount(bump){
-  const {n} = cartTotals(), c = $("#bagCount");
-  c.textContent = n; c.classList.toggle("on", n > 0);
-  if (bump){ c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
-}
-function addItem(id, shade, qty=1){
-  const key = cartKey(id, shade), ex = S.cart.find(i => cartKey(i.id, i.shade) === key);
-  if (ex) ex.qty += qty; else S.cart.push({id, shade: shade || null, qty});
-  saveCart();
-}
-function itemName(i){
-  if (BUNDLES[i.id]) return t(i.id.replace("rt-","rt_"));
-  return P[i.id].name;
-}
-function itemImg(i){ return BUNDLES[i.id] ? BUNDLES[i.id].img : P[i.id].img; }
-function itemLine(i){ return BUNDLES[i.id] ? BUNDLES[i.id].line : P[i.id].line; }
-function renderCart(){
-  const body = $("#cartBody"), foot = $("#cartFoot"), {sub, del, tot} = cartTotals();
-  if (S.view === "done") return renderDone();
-  if (S.view === "checkout") return renderCheckout();
-  $("#cartTitle").textContent = t("bag_title");
-  if (!S.cart.length){
-    body.innerHTML = `<div class="empty"><b></b><p>${esc(t("empty"))}</p></div>`;
-    foot.innerHTML = `<a class="btn btn--block" href="#shade" data-action="close-sheet">${esc(t("empty_cta"))}</a>`;
-    return;
-  }
-  const pct = Math.min(100, sub / FREE_DELIVERY * 100);
-  body.innerHTML = `
-    <div class="meter"><p>${sub >= FREE_DELIVERY ? esc(t("meter_ok")) : esc(t("meter_left", {n: money(Math.round((FREE_DELIVERY - sub)*100)/100)}))}</p>
-      <div class="track" style="--p:${pct}%"><b></b><i></i></div></div>
-    ${S.cart.map((i, n) => `<div class="line-item">
-      <div class="mini-img" style="--tint:${LINES[itemLine(i)].tint}; background:var(--tint)"><img src="assets/${itemImg(i)}" alt="" style="mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover"></div>
-      <div><h3>${esc(itemName(i))}</h3>${i.shade?`<p>${esc(t("shade_l"))}: ${shadeById(i.shade).name}</p>`:""}
-        <div class="qty"><button data-action="qty" data-n="${n}" data-d="-1" aria-label="−">−</button><span class="num">${i.qty}</span><button data-action="qty" data-n="${n}" data-d="1" aria-label="+">+</button></div>
-        <div><button class="rm" data-action="rm" data-n="${n}">${esc(t("remove"))}</button></div></div>
-      <span class="price num" dir="ltr" style="font-weight:600">${money(priceOf(i) * i.qty)}</span>
-    </div>`).join("")}`;
-  foot.innerHTML = `
-    <div class="sum"><div><span>${esc(t("subtotal"))}</span><span class="num" dir="ltr">${money(sub)}</span></div>
-      <div><span>${esc(t("delivery"))}</span><span class="num" dir="ltr">${del ? money(del) : esc(t("free"))}</span></div>
-      <div class="tot"><span>${esc(t("total"))}</span><span class="num" dir="ltr">${money(tot)}</span></div></div>
-    <button class="btn btn--block" data-action="checkout">${esc(t("checkout"))}</button>
-    <a class="btn btn--block btn--ghost" target="_blank" rel="noopener" href="${waOrderLink()}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1L4 20z"/></svg>${esc(t("wa_order"))}</a>
-    <p class="accepts">${esc(t("accepts"))} ${CASH_MARK} ${WHISH_MARK}</p>`;
-}
-function waLink(text){ return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; }
-function waOrderLink(){
-  const {tot} = cartTotals();
-  const lines = S.cart.map(i => `• ${i.qty} × ${itemName(i)}${i.shade?` (${shadeById(i.shade).name})`:""}`).join("\n");
-  return waLink(`${t("wa_msg_order")}\n${lines}\n${t("wa_msg_total")}: ${money(tot)}`);
-}
-function renderCheckout(){
-  $("#cartTitle").textContent = t("co_title");
-  const {tot} = cartTotals();
-  const f = S.form || {};
-  $("#cartBody").innerHTML = `
-    <form class="form" id="coForm" novalidate>
-      ${fld("name","l_name","text","name",f.name)}
-      ${fld("phone","l_phone","tel","tel",f.phone,'dir="ltr" inputmode="tel" placeholder="+961 3 123 456"')}
-      <div class="field"><label for="f_gov">${esc(t("l_gov"))}</label>
-        <select class="input select" id="f_gov" name="gov"><option value="">${esc(t("choose"))}</option>${GOVS.map(g => `<option value="${g.id}" ${f.gov===g.id?"selected":""}>${esc(t("g_"+g.id))}</option>`).join("")}</select>
-        <span class="err" id="e_gov">${esc(t("e_gov"))}</span></div>
-      ${fld("area","l_area","text","address-level2",f.area)}
-      ${fld("street","l_street","text","address-line1",f.street)}
-      <div class="row">${fld("floor","l_floor","text","address-line2",f.floor,"",true)}${fld("land","l_land","text","off",f.land,"",true)}</div>
-      <fieldset class="pay" style="border:0; padding:0; margin:0"><legend class="label" style="margin-bottom:8px">${esc(t("l_pay"))}</legend>
-        <label><input type="radio" name="pay" value="cod" ${f.pay !== "whish" ? "checked" : ""}><span class="pay-txt"><b>${esc(t("pay_cod"))}</b><small>${esc(t("pay_cod_d"))}</small></span>${CASH_MARK}</label>
-        <label><input type="radio" name="pay" value="whish" ${f.pay === "whish" ? "checked" : ""}><span class="pay-txt"><b>${esc(t("pay_whish"))}</b><small>${esc(t("pay_whish_d"))}</small></span>${WHISH_MARK}</label>
-      </fieldset>
-    </form>`;
-  $("#cartFoot").innerHTML = `
-    <button class="btn btn--block" data-action="place">${esc(t("place", {t: money(tot)}))}</button>
-    <button class="btn btn--block btn--ghost" data-action="back">${esc(t("back"))}</button>`;
-}
-function fld(id, label, type, ac, val="", extra="", optional=false){
-  return `<div class="field"><label for="f_${id}">${esc(t(label))}</label>
-    <input class="input" id="f_${id}" name="${id}" type="${type}" autocomplete="${ac}" value="${esc(val||"")}" ${extra}>
-    ${optional ? "" : `<span class="err" id="e_${id}">${esc(t("e_"+id))}</span>`}</div>`;
-}
-function placeOrder(){
-  const form = $("#coForm"), fd = Object.fromEntries(new FormData(form)); S.form = fd;
-  const phone = (fd.phone || "").replace(/[^\d]/g, "").replace(/^00/, "").replace(/^961/, "").replace(/^0(?=\d{7})/, "");
-  const checks = {
-    name: (fd.name || "").trim().length >= 3,
-    phone: /^(3\d{6}|7[01689]\d{6}|81\d{6}|[1-9]\d{6})$/.test(phone),
-    gov: !!fd.gov, area: (fd.area || "").trim().length >= 2, street: (fd.street || "").trim().length >= 3
-  };
-  let first = null;
-  for (const [k, ok] of Object.entries(checks)){
-    const inp = $("#f_"+k), er = $("#e_"+k);
-    inp.setAttribute("aria-invalid", !ok); if (er){ er.classList.toggle("on", !ok); inp.setAttribute("aria-describedby", "e_"+k); }
-    if (!ok && !first) first = inp;
-  }
-  if (first){ first.focus(); return; }
-  const gov = GOVS.find(g => g.id === fd.gov);
-  S.order = {ref: "LB-" + Date.now().toString(36).toUpperCase().slice(-6), eta: t(gov.eta), tot: cartTotals().tot, pay: fd.pay};
-  S.cart = []; saveCart(); S.view = "done"; renderCart();
-}
-function renderDone(){
-  $("#cartTitle").textContent = t("done_h");
-  $("#cartBody").innerHTML = `<div class="done">
-      <svg class="ring" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#E7FCC6"/><circle id="doneRing" cx="48" cy="48" r="30" fill="none" stroke="#161714" stroke-width="3" stroke-dasharray="189" stroke-dashoffset="189" transform="rotate(-90 48 48)" stroke-linecap="round"/><circle cx="48" cy="48" r="8" fill="#161714"/></svg>
-      <h3>${esc(t("done_h"))}</h3>
-      <p><strong>${esc(t("done_ref", {r: S.order.ref}))}</strong></p>
-      <p>${esc(t(S.order.pay === "whish" ? "done_p_whish" : "done_p"))}</p>
-      <p>${esc(t("done_eta", {e: S.order.eta}))}</p>
-      <p class="proto-note">${esc(t("done_proto"))}</p></div>`;
-  $("#cartFoot").innerHTML = `
-    <a class="btn btn--block" target="_blank" rel="noopener" href="${waLink(t("wa_msg_confirm", {r: S.order.ref}))}">${esc(t("done_wa"))}</a>
-    <button class="btn btn--block btn--ghost" data-action="close-sheet">${esc(t("keep"))}</button>`;
-  const ring = $("#doneRing");
-  if (!reduced) ring.animate([{strokeDashoffset:189},{strokeDashoffset:0}], {duration:700, easing:"cubic-bezier(.23,1,.32,1)", fill:"forwards"});
-  else ring.style.strokeDashoffset = 0;
-}
-
-/* ============ SHEETS ============ */
-let openSheet = null, lastFocus = null;
-function open(id){
-  if (openSheet) close(true);
-  lastFocus = document.activeElement;
-  openSheet = $("#"+id); openSheet.classList.add("open"); $("#scrim").classList.add("on");
-  document.body.style.overflow = "hidden";
-  setTimeout(() => { const f = openSheet && openSheet.querySelector("button, a, input"); f && f.focus({preventScroll:true}); }, 60);
-}
-function close(silent){
-  if (!openSheet) return;
-  openSheet.classList.remove("open"); openSheet.style.transform = "";
-  $("#scrim").classList.remove("on"); document.body.style.overflow = "";
-  if (openSheet.id === "cartSheet" && S.view === "done"){ S.view = "bag"; }
-  openSheet = null;
-  if (!silent && lastFocus) lastFocus.focus({preventScroll:true});
-}
-function dragSheets(){
-  $$(".sheet .handle").forEach(h => {
-    let y0 = 0, dy = 0, t0 = 0, sheet = h.closest(".sheet");
-    h.addEventListener("pointerdown", e => { y0 = e.clientY; t0 = performance.now(); dy = 0; sheet.classList.add("dragging"); h.setPointerCapture(e.pointerId); });
-    h.addEventListener("pointermove", e => {
-      if (!sheet.classList.contains("dragging")) return;
-      dy = e.clientY - y0; const d = dy < 0 ? dy * 0.2 : dy;
-      sheet.style.transform = `translate3d(0,${d}px,0)`;
-    });
-    const end = () => {
-      if (!sheet.classList.contains("dragging")) return;
-      sheet.classList.remove("dragging");
-      const v = dy / (performance.now() - t0);
-      if (dy > 120 || v > 0.5) close(); else sheet.style.transform = "";
-    };
-    h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
-  });
-}
-
-/* ============ FEEDBACK: fly + toast ============ */
-let toastTimer;
-function toast(msg){
-  $("#toastMsg").textContent = msg; $("#toast").classList.add("on");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.remove("on"), 3200);
-}
-function fly(from, color){
-  if (reduced || !from) { updateCount(true); return; }
-  const a = from.getBoundingClientRect(), b = $("#bagBtn").getBoundingClientRect();
-  const dot = document.createElement("div"); dot.className = "fly"; dot.style.background = color;
-  const x0 = a.left + a.width/2 - 9, y0 = a.top + a.height/2 - 9, dx = b.left + b.width/2 - 9 - x0, dy = b.top + b.height/2 - 9 - y0;
-  dot.style.left = x0 + "px"; dot.style.top = y0 + "px"; document.body.appendChild(dot);
-  dot.animate([
-    {transform:"translate(0,0) scale(1)"},
-    {transform:`translate(${dx*0.55}px, ${Math.min(dy*0.55, 0) - 110}px) scale(1.15)`, offset:.5},
-    {transform:`translate(${dx}px, ${dy}px) scale(.45)`}
-  ], {duration:560, easing:"cubic-bezier(.32,.72,0,1)"}).onfinish = () => { dot.remove(); updateCount(true); };
-}
-
-/* ============ QUIZ ============ */
-function renderQuiz(){
-  const q = S.quiz, b = $("#quizBody");
-  const prog = `<div class="q-progress">${[0,1,2].map(i => `<i class="${i <= q.step ? "on" : ""}"></i>`).join("")}</div>`;
-  const opts = [
-    [["vfair","#F2D7BF"],["fair","#E9C49E"],["medium","#D4A276"],["tan","#B07A4F"],["deep","#7E4F32"]],
-    [["gold","#D9B45A"],["silver","#C9CDD2"],["both","linear-gradient(90deg,#D9B45A 50%,#C9CDD2 50%)"]],
-    [["blue","#8C8FBF"],["brown","#8A6A55"],["tired","#E7FCC6"]]
-  ];
-  if (q.step < 3){
-    b.innerHTML = `${prog}<p class="q-step">${esc(t("q_of", {i: q.step+1}))}</p><h3 class="q-title">${esc(t("qa"+(q.step+1)))}</h3>
-      <div class="q-opts">${opts[q.step].map(([k, c], i) => `<button class="q-opt" data-action="qa" data-v="${i}" style="--c:${c}"><b style="background:${c}"></b>${esc(t("o_"+k))}</button>`).join("")}</div>`;
-    return;
-  }
-  const [depth, tone, eye] = q.a;
-  const sh = SHADES[depth];
-  const tip = [t("r_blue"), t("r_brown"), t("r_tired")][eye];
-  const between = (tone === 1 && depth > 0) ? `<p class="result-tip muted">${esc(t("r_between", {s: SHADES[depth-1].name}))}</p>` : "";
-  b.innerHTML = `${prog}<p class="q-step">${esc(t("r_is"))}</p>
-    <div class="result-card"><div class="big" style="--c:${sh.c}; color:${sh.ink}"><div><strong>${esc(t("im", {s: sh.name}))}</strong><span>BANANA PDRN</span></div></div><div class="wm">shaishaishai · Lebanon</div></div>
-    <p class="result-tip"><strong>${sh.name}.</strong> ${esc(tip)}</p>${between}
-    <div style="display:grid; gap:10px; margin-top:16px">
-      <button class="btn btn--block" data-action="add" data-id="banana-eye" data-shade="${sh.id}">${esc(t("add_shade", {s: sh.name}))} · <span class="num" dir="ltr">${money(P["banana-eye"].price)}</span></button>
-      <button class="btn btn--block btn--ghost" data-action="quiz-to-vto">${esc(t("vto_live", {s: sh.name}))}</button>
-      <button class="btn btn--block btn--ghost" data-action="shade-card" data-shade="${sh.id}">${esc(t("r_card"))}</button>
-      <button class="textlink" data-action="quiz-reset" style="justify-self:center">${esc(t("r_again"))}</button>
-    </div>`;
-  S.shade = sh.id; store.set("shade", S.shade); renderShade(false); renderShop(); renderRoutines();
-}
-
-/* ============ SHARE CARDS (canvas, no external images → never tainted) ============ */
-function download(canvas, name){
-  try{
-    const a = document.createElement("a"); a.download = name; a.href = canvas.toDataURL("image/png"); a.click();
-  }catch(e){}
-}
-function cardBase(bg){
-  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
-  const x = c.getContext("2d"); x.fillStyle = bg; x.fillRect(0,0,1080,1920);
-  // shutter shadow
-  x.save(); x.translate(540, 700); x.rotate(-0.35);
-  for (let i = -14; i < 14; i++){ x.fillStyle = "rgba(22,23,20,.045)"; x.fillRect(-1400, i*86, 2800, 40); }
-  x.restore();
-  return [c, x];
-}
-const fontL = (w, s) => `${w} ${s}px "Schibsted Grotesk", system-ui, sans-serif`;
-const fontA = (w, s) => `${w} ${s}px "Noto Kufi Arabic", "Noto Sans Arabic", system-ui, sans-serif`;
-async function shadeCard(id){
-  await document.fonts.ready;
-  const sh = shadeById(id), [c, x] = cardBase("#FBF5D9"), ar = S.lang === "ar";
-  x.fillStyle = sh.c; x.beginPath(); x.arc(540, 820, 380, 0, Math.PI*2); x.fill();
-  x.fillStyle = sh.ink; x.textAlign = "center"; x.direction = ar ? "rtl" : "ltr";
-  x.font = ar ? fontA(700, 104) : fontL(600, 132); x.fillText(t("im", {s: sh.name}), 540, 860);
-  x.font = fontL(600, 38); x.fillText("BANANA PDRN", 540, 940);
-  x.fillStyle = "#161714"; x.font = ar ? fontA(600, 46) : fontL(500, 46); x.fillText(t("card_find"), 540, 1460);
-  x.font = fontL(600, 64); x.direction = "ltr"; x.fillText("shaishaishai", 540, 1720);
-  download(c, `shaishaishai-${sh.id}.png`);
-}
-async function sunCard(){
-  await document.fonts.ready;
-  const city = CITIES.find(c => c.id === S.city), d = S.uv[city.id] || {now: estUV(city)}, u = Math.round(d.now), lvl = uvLevel(d.now);
-  const [c, x] = cardBase(UV_COLORS[lvl][0]), ar = S.lang === "ar";
-  x.fillStyle = "#F4C842"; x.beginPath(); x.arc(840, 360, 120, 0, Math.PI*2); x.fill();
-  x.fillStyle = "#161714"; x.textAlign = "center"; x.direction = ar ? "rtl" : "ltr";
-  x.font = fontL(600, 520); x.fillText(String(u), 540, 1080);
-  x.font = ar ? fontA(700, 64) : fontL(600, 70); x.fillText(t("sun_card", {u, c: t("c_"+city.id)}), 540, 1300);
-  x.fillText(t("sun_card2"), 540, 1400);
-  x.font = fontL(500, 40); x.fillStyle = "#4A4C45"; x.fillText(fmtTime(new Date()) + " · " + t("uv"+lvl), 540, 1500);
-  x.fillStyle = "#161714"; x.font = fontL(600, 64); x.direction = "ltr"; x.fillText("shaishaishai", 540, 1720);
-  download(c, `sun-index-${city.id}.png`);
-}
-
-/* ============ VERIFY ============ */
-function verify(code){
-  const c = code.trim().toUpperCase().replace(/\s+/g, ""), out = $("#vresult"), ring = $("#sealRing");
-  out.className = "vresult on";
-  if (!c){ out.innerHTML = `<span>${esc(t("vf_empty"))}</span>`; return; }
-  const hit = DEMO_CODES[c];
-  if (hit){
-    out.classList.add("ok");
-    out.innerHTML = `<strong>${esc(t("vf_ok"))}</strong><dl><dt>${esc(t("vf_prod"))}</dt><dd>${esc(hit.p)}</dd><dt>${esc(t("vf_batch"))}</dt><dd dir="ltr">${hit.batch}</dd><dt>${esc(t("vf_imp"))}</dt><dd dir="ltr">${hit.date}</dd></dl><span class="proto-note" style="margin-top:10px">${esc(t("proto"))}</span>`;
-    if (!reduced) ring.animate([{strokeDashoffset:402},{strokeDashoffset:0}], {duration:800, easing:"cubic-bezier(.23,1,.32,1)", fill:"forwards"});
-    else ring.style.strokeDashoffset = 0;
-  } else {
-    out.classList.add("bad"); ring.getAnimations().forEach(a => a.cancel()); ring.style.strokeDashoffset = 402;
-    out.innerHTML = `<strong>${esc(t("vf_bad"))}</strong><span>${esc(t("vf_bad2"))}</span><a class="btn btn--sm" style="margin-top:10px; justify-self:start; width:max-content" target="_blank" rel="noopener" href="${waLink(t("wa_msg_verify", {c}))}">${esc(t("vf_report"))}</a>`;
-  }
-}
-
-/* ============ VIRTUAL TRY-ON (MediaPipe Face Landmarker, on-device) ============ */
-const DEBUG_VTO = new URLSearchParams(location.search).has("debug");
-const DEBUG_DOTS = new URLSearchParams(location.search).has("dots");
-const VTO = (() => {
-  const MP = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
-  const MODEL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
-  // lower-lid landmarks, inner corner -> outer corner (face-mesh topology)
-  const EYES = [[133,155,154,153,145,144,163,7,33], [362,382,381,380,374,373,390,249,263]];
-  const root = $("#vto"), canvas = $("#vtoCanvas"), ctx = canvas.getContext("2d"), video = $("#vtoVideo");
-  // full-resolution coverage mask, feathered with radial-gradient dabs (no canvas blur filter: missing on older Safari)
-  const mask = document.createElement("canvas"), mctx = mask.getContext("2d");
-  const perf = {detect: 0, draw: 0};
-  const det = document.createElement("canvas"), dctx = det.getContext("2d");   // downscaled frame for detection
-  let skipped = true;
-  let lm = null, loading = null, stream = null, raf = 0, mode = "camera", photo = null, lastT = -1;
-  let result = null, smooth = [null, null, null], showFx = true, intensity = 0.55, isOpen = false, run = 0;
-
-  async function loadModel(){
-    if (lm) return lm;
-    if (!loading) loading = (async () => {
-      const v = await import(MP + "/vision_bundle.mjs");
-      const files = await v.FilesetResolver.forVisionTasks(MP + "/wasm");
-      const make = delegate => v.FaceLandmarker.createFromOptions(files, {baseOptions:{modelAssetPath:MODEL, delegate}, runningMode:"VIDEO", numFaces:1});
-      try { lm = await make("GPU"); } catch (e) { lm = await make("CPU"); }
-      lm._mode = "VIDEO"; return lm;
-    })();
-    try { return await loading; } catch (e) { loading = null; throw e; }
-  }
-  async function runMode(m){ if (lm && lm._mode !== m){ await lm.setOptions({runningMode:m}); lm._mode = m; } }
-
-  function status(msg, busy, retry){
-    const s = $("#vtoStatus");
-    $("#vtoCompare").hidden = !!msg;
-    if (!msg){ s.hidden = true; return; }
-    s.hidden = false;
-    s.innerHTML = (busy ? '<i class="vto-sun" aria-hidden="true"></i>' : "") + `<p>${esc(msg)}</p>` +
-      (busy ? "" : `<div class="cta-row" style="justify-content:center">${retry ? `<button class="btn btn--sm" data-action="vto-camera">${esc(t("vto_retry"))}</button>` : ""}<button class="btn btn--sm ${retry ? "btn--ghost" : ""}" data-action="vto-pick">${esc(t("vto_upload"))}</button></div>`);
-  }
-  function hint(msg){ const h = $("#vtoHint"); h.hidden = !msg; if (msg) $("#vtoHintTxt").textContent = msg; }
-
-  function panel(){
-    const sh = shadeById(S.shade);
-    $("#vtoShades").innerHTML = SHADES.map(s => `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
-    const pill = $("#vtoPill"); pill.style.setProperty("--c", sh.c); pill.querySelector("span").textContent = sh.name;
-    $("#vtoAdd").textContent = `${t("add_shade", {s: sh.name})} · ${money(P["banana-eye"].price)}`;
-    $("#vtoModeBtn").textContent = mode === "camera" ? t("vto_upload") : t("vto_camera");
-    $("#vtoModeBtn").dataset.action = mode === "camera" ? "vto-pick" : "vto-camera";
-  }
-
-  async function open(){
-    isOpen = true; root.classList.add("open"); document.body.style.overflow = "hidden";
-    panel(); setTimeout(() => root.querySelector('[data-action="close-vto"]').focus({preventScroll:true}), 50);
-    await camera();
-  }
-  function close(){
-    isOpen = false; run++; stop(); root.classList.remove("open"); document.body.style.overflow = "";
-    result = null; photo = null; smooth = [null, null, null]; hint(null);
-  }
-  function stop(){
-    cancelAnimationFrame(raf);
-    if (stream){ stream.getTracks().forEach(tr => tr.stop()); stream = null; }
-    video.srcObject = null;
-  }
-  async function camera(){
-    const my = ++run;
-    stop(); mode = "camera"; photo = null; result = null; smooth = [null, null, null]; panel(); hint(null);
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ status(t("vto_insecure")); return; }
-    status(t("vto_loading"), true);
-    try { await loadModel(); if (my !== run) return; await runMode("VIDEO"); } catch (e) { if (my === run) status(t("vto_fail"), false, true); return; }
-    if (my !== run) return;
-    status(t("vto_cam"), true);
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:"user", width:{ideal:1280}, height:{ideal:960}}, audio:false});
-    } catch (e) {
-      if (my === run) status(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? t("vto_denied") : t("vto_nocam"), false, true);
-      return;
-    }
-    if (my !== run || !isOpen){ stream.getTracks().forEach(tr => tr.stop()); stream = null; return; }
-    video.srcObject = stream;
-    try { await video.play(); } catch (e) {}
-    status(null); loop();
-  }
-  function loop(){
-    cancelAnimationFrame(raf);
-    const tick = () => {
-      if (mode !== "camera" || !stream) return;
-      if (video.readyState >= 2 && video.videoWidth){
-        const t0 = performance.now();
-        // detect on a 640px copy (landmarks are normalised, so placement is unchanged);
-        // on slow devices skip every other frame so the video itself stays fluid
-        if (video.currentTime !== lastT && !(skipped === false && perf.detect > 22)){
-          lastT = video.currentTime;
-          const k = Math.min(1, 640 / video.videoWidth);
-          const dw = Math.round(video.videoWidth*k), dh = Math.round(video.videoHeight*k);
-          if (det.width !== dw || det.height !== dh){ det.width = dw; det.height = dh; }
-          dctx.drawImage(video, 0, 0, det.width, det.height);
-          try { result = lm.detectForVideo(det, t0); } catch (e) {}
-          perf.detect = perf.detect*0.9 + (performance.now() - t0)*0.1; skipped = false;
-        } else skipped = true;
-        const t1 = performance.now();
-        draw(video, video.videoWidth, video.videoHeight, true, "cover");
-        if (DEBUG_VTO) perf.draw = perf.draw*0.9 + (performance.now() - t1)*0.1;
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-  }
-  async function usePhoto(file){
-    if (!file) return;
-    const my = ++run;
-    stop(); mode = "photo"; panel(); hint(null); status(t("vto_loading"), true);
-    try { await loadModel(); if (my !== run) return; await runMode("IMAGE"); } catch (e) { if (my === run) status(t("vto_fail"), false, true); return; }
-    if (my !== run) return;
-    const img = new Image();
-    img.onload = () => {
-      if (my !== run) return;
-      photo = img; smooth = [null, null, null];
-      try { result = lm.detect(img); } catch (e) { result = null; }
-      status(null); redraw();
-      if (!(result && result.faceLandmarks && result.faceLandmarks.length)) status(t("vto_noface_photo"), false, true);
-    };
-    img.src = URL.createObjectURL(file);
-    await new Promise(r => { img.addEventListener("load", r, {once:true}); img.addEventListener("error", r, {once:true}); });
-  }
-  function redraw(){ if (mode === "photo" && photo){ smooth = [null, null, null]; draw(photo, photo.naturalWidth, photo.naturalHeight, false, "contain"); } }
-
-  function fit(){
-    const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
-    if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; mask.width = w; mask.height = h; smooth = [null, null, null]; }
-    return [w, h];
-  }
-  function draw(src, sw, sh, mirror, how){
-    const [cw, ch] = fit();
-    const sc = how === "contain" ? Math.min(cw/sw, ch/sh) : Math.max(cw/sw, ch/sh);
-    const dw = sw*sc, dh = sh*sc, dx = (cw-dw)/2, dy = (ch-dh)/2;
-    ctx.save();
-    ctx.fillStyle = "#0E0F0D"; ctx.fillRect(0, 0, cw, ch);
-    if (mirror){ ctx.translate(cw, 0); ctx.scale(-1, 1); }
-    ctx.drawImage(src, dx, dy, dw, dh);
-    const face = result && result.faceLandmarks && result.faceLandmarks[0];
-    if (face && showFx) paint(face, i => ({x: face[i].x*sw*sc + dx, y: face[i].y*sh*sc + dy}), cw);
-    ctx.restore();
-    if (mode === "camera") hint(face ? null : t("vto_noface"));
-  }
-  // Under-eye concealer, built from the face mesh's own rings below each eye:
-  // lid (lash line) -> r1 -> r2 -> r3 (top of cheek), smoothed and feathered.
-  const RINGS = [
-    {lid:[33,7,163,144,145,153,154,155,133],   r1:[130,25,110,24,23,22,26,112,243],   r2:[226,31,228,229,230,231,232,233,244], r3:[143,111,117,118,119,120,121,128,245]},
-    {lid:[263,249,390,373,374,380,381,382,362], r1:[359,255,339,254,253,252,256,341,463], r2:[446,261,448,449,450,451,452,453,464], r3:[372,340,346,347,348,349,350,357,465]}
-  ];
-  const mix = (a, b, f) => ({x: a.x + (b.x - a.x)*f, y: a.y + (b.y - a.y)*f});
-  // adaptive smoothing: tiny jitter is damped hard, real head movement passes through
-  function stabilise(e, pts, w){
-    const prev = smooth[e];
-    if (mode !== "camera" || !prev || prev.length !== pts.length){ smooth[e] = pts; return pts; }
-    const out = pts.map((p, i) => {
-      const q = prev[i], d = Math.hypot(p.x - q.x, p.y - q.y), a = Math.min(1, 0.12 + d/(w*0.05));
-      return {x: q.x + (p.x - q.x)*a, y: q.y + (p.y - q.y)*a};
-    });
-    smooth[e] = out; return out;
-  }
-  // eye openings, cut out of the mask so the shade never sits on the eye itself
-  const OPEN = [
-    [33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7],
-    [263,466,388,387,386,385,384,398,362,382,381,380,374,373,390,249]
-  ];
-  // smooth curve through the 9 control points (Catmull-Rom), s in [0, n-1]
-  function spline(pts, s){
-    const n = pts.length, i = Math.min(Math.floor(s), n - 2), f = s - i;
-    const p0 = pts[Math.max(i-1, 0)], p1 = pts[i], p2 = pts[i+1], p3 = pts[Math.min(i+2, n-1)];
-    const c = (a, b, c2, d) => 0.5*((2*b) + (-a + c2)*f + (2*a - 5*b + 4*c2 - d)*f*f + (-a + 3*b - 3*c2 + d)*f*f*f);
-    return {x: c(p0.x, p1.x, p2.x, p3.x), y: c(p0.y, p1.y, p2.y, p3.y)};
-  }
-  const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a)/(b - a))); return t*t*(3 - 2*t); };
-  // midline of the nose (between the eyes -> toward the tip) and the apple of each cheek
-  const BRIDGE = [168, 6, 197, 195], CHEEK = [50, 280];
-  function paint(face, P, cw){
-    const ch = ctx.canvas.height, col = shadeById(S.shade).c;
-    const box = [Infinity, Infinity, -Infinity, -Infinity];   // only touch the pixels around the eyes
-    mctx.globalCompositeOperation = "source-over";
-    mctx.clearRect(0, 0, mask.width, mask.height);
-    // one soft brush dab: overlapping radial gradients = seamless feathering
-    // wide, Gaussian-like falloff so every edge of the shade melts into the skin
-    const dab = (c, r, a) => {
-      if (a <= 0.002 || r < 1) return;
-      r *= 1.35; a *= 0.8;
-      box[0] = Math.min(box[0], c.x - r); box[1] = Math.min(box[1], c.y - r); box[2] = Math.max(box[2], c.x + r); box[3] = Math.max(box[3], c.y + r);
-      const g = mctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, r);
-      g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(0.25, `rgba(0,0,0,${a*0.85})`);
-      g.addColorStop(0.5, `rgba(0,0,0,${a*0.45})`); g.addColorStop(0.75, `rgba(0,0,0,${a*0.13})`);
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      mctx.fillStyle = g; mctx.beginPath(); mctx.arc(c.x, c.y, r, 0, Math.PI*2); mctx.fill();
-    };
-    const stroke = (a0, b0, steps, r0, r1, al0, al1) => {   // a row of dabs from a0 to b0
-      for (let k = 0; k <= steps; k++){ const v = k/steps; dab(mix(a0, b0, v), r0 + (r1 - r0)*v, al0 + (al1 - al0)*v); }
-    };
-    const eyes = RINGS.map((R, e) => {
-      const n = R.lid.length, raw = [...R.lid, ...R.r1, ...R.r2, ...R.r3].map(P);
-      const w = Math.hypot(raw[0].x - raw[n-1].x, raw[0].y - raw[n-1].y) || 1;
-      const all = stabilise(e, raw, w);
-      return {e, n, w, lid: all.slice(0, n), r1: all.slice(n, 2*n), r2: all.slice(2*n, 3*n), r3: all.slice(3*n)};
-    });
-    const W = (eyes[0].w + eyes[1].w)/2;
-    const ext = stabilise(2, [...BRIDGE, ...CHEEK].map(P), W);
-    const bridge = ext.slice(0, BRIDGE.length), cheeks = ext.slice(BRIDGE.length);
-    eyes.forEach(({e, n, w, lid, r1, r2, r3}) => {
-      // 1) under-eye: band from just under the lashes into the hollow (strongest)
-      const top = lid.map((p, i) => mix(p, r1[i], 0.3));
-      const bot = r2.map((p, i) => mix(p, r3[i], 0.85));
-      const mid = top.map((p, i) => mix(p, bot[i], 0.48));
-      const thick = top.map((p, i) => Math.hypot(bot[i].x - p.x, bot[i].y - p.y));
-      const tAt = s => { const j = Math.min(Math.floor(s), n - 2), f = s - j; return thick[j]*(1 - f) + thick[j+1]*f; };
-      for (let k = 0, steps = 28; k <= steps; k++){
-        const u = k/steps, s = u*(n - 1), t = tAt(s);
-        // fades out toward the outer corner, strongest at the inner corner (tear trough)
-        const wgt = sstep(0, 0.4, u) * (1 - 0.35*sstep(0.88, 1, u));
-        dab(spline(mid, s), Math.max(2, t*0.64*(0.75 + 0.25*wgt)), 0.26*wgt);
-      }
-      // 2) upper cheek: a short, soft fan just below the under-eye (stops well above the cheek apple)
-      const apex = mix(cheeks[e], bot[4], 0.55);
-      for (let ku = 0; ku <= 10; ku++){
-        const u = 0.2 + 0.8*ku/10, s = u*(n - 1), b = spline(bot, s), t = tAt(s);
-        const side = sstep(0.2, 0.55, u);
-        for (let kv = 1; kv <= 4; kv++){
-          const v = kv/4;
-          dab(mix(b, apex, v), t*(0.75 - 0.3*v) + w*0.05, 0.17*side*(1 - 0.6*v));
-        }
-      }
-      // 3) side of the nose next to the inner corner (never the middle of the nose)
-      const inner = mix(r1[n-1], r2[n-1], 0.5), sideTop = r3[n-1];
-      const sideLow = mix(bridge[3], cheeks[e], 0.5);
-      stroke(inner, mix(inner, mix(bridge[1], bridge[2], 0.4), 0.45), 5, w*0.2, w*0.16, 0.22, 0.12);
-      stroke(sideTop, mix(sideTop, sideLow, 0.6), 7, w*0.22, w*0.16, 0.2, 0.06);
-      if (DEBUG_DOTS){
-        [[lid,"#fff"],[r1,"#ff0"],[r2,"#f80"],[r3,"#f00"]].forEach(([pts, c]) => { ctx.fillStyle = c; pts.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, 7); ctx.fill(); }); });
-      }
-    });
-    // keep the middle of the nose clean: a soft-edged erase along the bridge
-    mctx.globalCompositeOperation = "destination-out";
-    for (let k = 0, steps = 16; k <= steps; k++){
-      dab(spline(bridge, (k/steps)*(bridge.length - 1)), W*0.17, 1);
-    }
-    mctx.globalCompositeOperation = "source-over";
-    if (DEBUG_DOTS){ ctx.fillStyle = "#0ff"; ext.forEach(p => { ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, 7); ctx.fill(); }); }
-    // keep the eyes themselves clean (plus a hair of margin at the lash line)
-    mctx.globalCompositeOperation = "destination-out";
-    mctx.fillStyle = "#000"; mctx.strokeStyle = "#000"; mctx.lineJoin = "round";
-    eyes.forEach(({e, w}) => {
-      mctx.lineWidth = Math.max(1, w*0.04);
-      mctx.beginPath(); OPEN[e].map(P).forEach((p, i) => i ? mctx.lineTo(p.x, p.y) : mctx.moveTo(p.x, p.y));
-      mctx.closePath(); mctx.fill(); mctx.stroke();
-    });
-    mctx.globalCompositeOperation = "source-over";
-    if (!(box[2] > box[0])) return;
-    const bx = Math.max(0, Math.floor(box[0]) - 2), by = Math.max(0, Math.floor(box[1]) - 2);
-    const bw = Math.min(mask.width, Math.ceil(box[2]) + 2) - bx, bh = Math.min(mask.height, Math.ceil(box[3]) + 2) - by;
-    if (bw <= 0 || bh <= 0) return;
-    const I = intensity, tint = c => { mctx.globalCompositeOperation = "source-in"; mctx.fillStyle = c; mctx.fillRect(bx, by, bw, bh); mctx.globalCompositeOperation = "source-over"; };
-    // 1) coverage: the shade's own colour evens out darkness (capped so skin texture shows through)
-    tint(col);
-    ctx.globalAlpha = 0.12 + 0.5*I;  ctx.drawImage(mask, bx, by, bw, bh, bx, by, bw, bh);
-    // 2) light: soft-light with the shade's brightness only (barely any hue) -
-    //    light shades lift the under-eye, deep shades deepen it, no orange cast
-    tint(lightOf(col));
-    ctx.globalCompositeOperation = "soft-light";
-    ctx.globalAlpha = 0.3 + 0.55*I;  ctx.drawImage(mask, bx, by, bw, bh, bx, by, bw, bh);
-    ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
-  }
-  function lightOf(hex){
-    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    const y = 0.2126*r + 0.7152*g + 0.0722*b, k = 0.2;   // keep 20% of the hue for warmth
-    return `rgb(${Math.round(y + (r - y)*k)},${Math.round(y + (g - y)*k)},${Math.round(y + (b - y)*k)})`;
-  }
-  async function save(){
-    const sh = shadeById(S.shade), out = document.createElement("canvas");
-    out.width = canvas.width; out.height = canvas.height;
-    const o = out.getContext("2d"); o.drawImage(canvas, 0, 0);
-    await document.fonts.ready;
-    const bar = Math.round(out.height*0.08);
-    o.fillStyle = "rgba(246,247,241,.94)"; o.fillRect(0, out.height-bar, out.width, bar);
-    o.fillStyle = sh.c; o.beginPath(); o.arc(bar*0.7, out.height-bar/2, bar*0.26, 0, Math.PI*2); o.fill();
-    o.fillStyle = "#161714"; o.textBaseline = "middle"; o.font = fontL(600, Math.round(bar*0.32));
-    o.fillText(`BANANA PDRN · ${sh.name}`, bar*1.2, out.height-bar/2);
-    o.textAlign = "right"; o.fillText("shaishaishai", out.width - bar*0.5, out.height-bar/2);
-    download(out, `shaishaishai-tryon-${sh.id}.png`);
-  }
-  // hold to compare
-  const cmp = $("#vtoCompare");
-  const off = e => { e.preventDefault(); showFx = false; redraw(); }, on = () => { showFx = true; redraw(); };
-  cmp.addEventListener("pointerdown", off); ["pointerup","pointerleave","pointercancel"].forEach(ev => cmp.addEventListener(ev, on));
-  $("#vtoRange").addEventListener("input", e => { intensity = e.target.value/100; redraw(); });
-  $("#vtoFile").addEventListener("change", e => { usePhoto(e.target.files[0]); e.target.value = ""; });
-  addEventListener("resize", () => isOpen && redraw());
-  const api = {open, close, camera, save, panel, redraw, usePhoto, pick: () => $("#vtoFile").click(), get isOpen(){ return isOpen; }};
-  if (DEBUG_VTO){ window.__vto = api; api.mask = mask; api.canvas = canvas; api.state = () => ({mode, showFx, run, photo: !!photo, faces: result && result.faceLandmarks ? result.faceLandmarks.length : -1, detectMs: +perf.detect.toFixed(1), drawMs: +perf.draw.toFixed(1)}); }
-  return api;
-})();
-
-/* ============ STATIC TEXT / LANGUAGE ============ */
-function renderStatic(){
-  $$("[data-i18n]").forEach(e => e.textContent = t(e.dataset.i18n));
-  $$("[data-i18n-html]").forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
-  $$("[data-i18n-alt]").forEach(e => e.alt = t(e.dataset.i18nAlt));
-  $$("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
-  $("#etaList").innerHTML = `<li><span>${esc(t("g_beirut"))}</span><b>${esc(t("eta_next"))}</b></li><li><span>${esc(t("g_mount"))}</span><b>${esc(t("eta_12"))}</b></li><li><span>${esc(t("eta_other"))}</span><b>${esc(t("eta_23"))}</b></li><li><span>${esc(t("delivery"))}</span><b dir="ltr" class="num">$${DELIVERY_FEE} · ${esc(t("free"))} &gt; $${FREE_DELIVERY}</b></li>`;
-  $("#faq").innerHTML = [1,2,3,4,5].map(i => `<details><summary>${esc(t("q"+i))}<i aria-hidden="true"></i></summary><p>${esc(t("a"+i))}</p></details>`).join("");
-  $("#waHelp").href = waLink(t("wa_msg_help"));
-  $("#menuList").innerHTML = [
-    ["#shade", "nav_shade", "#F4C842"], ["#shop", "nav_shop", "#161714"], ["#line-aloe", null, "#9FB5A4", "ALOE PDRN"], ["#line-lipo", null, "#0A332D", "LIPOSOME REPAIR"],
-    ["#line-caf", null, "#EB8E0D", "CAFFEINE SHOT"], ["#line-milky", null, "#E8A0AE", "REPAIR MILKY"], ["#line-papaya", null, "#7FB98F", "GREEN PAPAYA"],
-    ["#sun", "nav_sun", "#E7FCC6"], ["#verify", "nav_verify", "#161714"], ["#story", "nav_story", "#161714"]
-  ].map(([h, k, c, raw]) => `<li><a href="${h}" data-action="close-sheet" style="--c:${c}"><i></i>${raw ? raw : esc(t(k))}</a></li>`).join("");
-}
-function renderAll(){
-  renderStatic(); renderShade(false); renderChapters(); renderShop(); renderRoutines(); renderSun(); renderCart(); paintSun(); updateCount();
-  if (openSheet && openSheet.id === "quizSheet") renderQuiz();
-  drench(); reveals();
-}
-
-/* ============ EVENTS ============ */
-document.addEventListener("click", e => {
-  const el = e.target.closest("[data-action]"); if (!el) return;
-  const a = el.dataset.action;
-  switch (a){
-    case "open-vto": VTO.open(); break;
-    case "close-vto": VTO.close(); break;
-    case "vto-pick": VTO.pick(); break;
-    case "vto-camera": VTO.camera(); break;
-    case "quiz-to-vto": close(true); VTO.open(); break;
-    case "vto-save": VTO.save(); break;
-    case "open-quiz-from-vto": VTO.close(); S.quiz = {step:0, a:[]}; renderQuiz(); open("quizSheet"); break;
-    case "open-cart": if (VTO.isOpen) VTO.close(); S.view = S.view === "done" ? "bag" : S.view; renderCart(); open("cartSheet"); $("#toast").classList.remove("on"); break;
-    case "open-menu": open("menuSheet"); break;
-    case "open-quiz": S.quiz = {step:0, a:[]}; renderQuiz(); open("quizSheet"); break;
-    case "close-sheet": close(); break;
-    case "shade":
-      S.shade = el.dataset.shade; store.set("shade", S.shade);
-      renderShade(true); renderShop(); renderRoutines();
-      if (VTO.isOpen){ VTO.panel(); VTO.redraw(); const v = $(`#vtoShades [data-shade="${S.shade}"]`); v && v.focus({preventScroll:true}); }
-      { const b = $(`#swatches [data-shade="${S.shade}"]`); if (el.closest("#swatches") && b) b.focus({preventScroll:true}); }
-      break;
-    case "add": {
-      const id = el.dataset.id, p = P[id];
-      const shade = el.dataset.shade || (p.shades ? S.shade : null);
-      addItem(id, shade); fly(el, p.shades ? shadeById(shade).c : LINES[p.line].dot);
-      toast(`${t("added")} · ${p.name}${shade ? " · " + shadeById(shade).name : ""}`);
-      if (openSheet && openSheet.id === "quizSheet") close(true);
-      break; }
-    case "add-bundle": {
-      const id = el.dataset.id; addItem(id, BUNDLES[id].items.includes("banana-eye") ? S.shade : null);
-      fly(el, LINES[BUNDLES[id].line].dot); toast(t("routine_added")); break; }
-    case "add-sun-routine": {
-      const city = CITIES.find(c => c.id === S.city), d = S.uv[city.id] || {now: estUV(city)};
-      UV_ROUTINE[uvLevel(d.now)].forEach(id => addItem(id, P[id].shades ? S.shade : null));
-      fly(el, "#F4C842"); toast(t("routine_added")); break; }
-    case "filter": S.filter = el.dataset.f; renderShop(); break;
-    case "city": S.city = el.dataset.c; renderSun(); break;
-    case "qty": { const i = S.cart[+el.dataset.n]; i.qty += +el.dataset.d; if (i.qty < 1) S.cart.splice(+el.dataset.n, 1); saveCart(); renderCart(); break; }
-    case "rm": S.cart.splice(+el.dataset.n, 1); saveCart(); renderCart(); break;
-    case "checkout": S.view = "checkout"; renderCart(); setTimeout(() => $("#f_name").focus(), 40); break;
-    case "back": S.view = "bag"; renderCart(); break;
-    case "place": placeOrder(); break;
-    case "qa": S.quiz.a.push(+el.dataset.v); S.quiz.step++; renderQuiz(); break;
-    case "quiz-reset": S.quiz = {step:0, a:[]}; renderQuiz(); break;
-    case "shade-card": shadeCard(el.dataset.shade); break;
-    case "share-sun": sunCard(); break;
-    case "demo-code": $("#vcode").value = "LB-7K2Q-0425"; verify("LB-7K2Q-0425"); break;
-  }
-});
-$("#vform").addEventListener("submit", e => { e.preventDefault(); verify($("#vcode").value); });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape"){ if (VTO.isOpen) VTO.close(); else close(); }
-  // arrow keys inside the shade radiogroup
-  const sw = e.target.closest && e.target.closest("#swatches .sw");
-  if (sw && ["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key)){
-    e.preventDefault();
-    const i = SHADES.findIndex(s => s.id === S.shade), rtl = document.documentElement.dir === "rtl";
-    const fwd = e.key === "ArrowDown" || (e.key === "ArrowRight") !== rtl;
-    S.shade = SHADES[(i + (fwd ? 1 : -1) + SHADES.length) % SHADES.length].id; store.set("shade", S.shade);
-    renderShade(true); renderShop(); renderRoutines(); $(`#swatches [data-shade="${S.shade}"]`).focus();
-  }
-});
-// clear field errors as the user types
-document.addEventListener("input", e => {
-  if (e.target.matches(".input[aria-invalid='true']")){ e.target.setAttribute("aria-invalid", "false"); const er = $("#e_" + e.target.name); er && er.classList.remove("on"); }
-});
-
-/* ============ BOOT ============ */
-$("#year").textContent = new Date().getFullYear();
-renderAll();
-updateCount();
-drift(); dragSheets();
-setInterval(() => { paintSun(); renderSun(); }, 60e3);
-fetchUV();
-})();
-</script>
+<script src="app.js?v=2026-12-22d"></script>
 </body>
 </html>

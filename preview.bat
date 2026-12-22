@@ -1,10 +1,10 @@
 @echo off
-title shaishaishai Lebanon - preview
-rem Opens the shaishaishai Lebanon prototype on http://localhost:8765
+title Visage Cosmetics - site preview
+rem Opens the Visage Cosmetics site preview on http://localhost:8765
 rem (the live camera try-on needs localhost or https, not a double-clicked file)
 cd /d "%~dp0"
 echo.
-echo   shaishaishai Lebanon is starting...
+echo   The Visage Cosmetics site is starting...
 echo   The site will open in your browser in 2 seconds:
 echo   http://localhost:8765/index.html
 echo.

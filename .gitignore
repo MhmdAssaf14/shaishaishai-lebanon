@@ -1,0 +1,19 @@
+# Nothing private belongs in this repository: it is public and GitHub Pages publishes every file in it.
+.env
+.env.*
+!.env.example
+**/DEV_ADMIN*
+*.db
+*.db-*
+*.sqlite*
+*.bak
+*.zip
+*.csv
+*.log
+__pycache__/
+*.pyc
+server/
+shop-server/
+backups/
+_*.html
+_artifact/

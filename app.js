@@ -18,6 +18,8 @@ const FRAMED = (() => {
   try { return window.top.location.origin !== location.origin; } catch (e) { return true; }
 })();
 const SHOP = "Visage Cosmetics";         // the shop's own name; "shaishaishai" is the brand it distributes
+const BRAND = "shaishaishai";            // shown above every product name (search engines and shoppers look for the brand first, as on Sephora)
+const brandTag = () => `<span class="brand-tag">${BRAND}</span>`;
 const LEGAL = CFG.legalPages === true;   // privacy / terms / returns pages are published and can be linked
 // Defaults below are replaced by the live catalog (prices, fees, stock) when the back end is connected.
 let FREE_DELIVERY = 50;               // USD threshold
@@ -29,6 +31,9 @@ const LINES = {
   aloe:{tint:"#E9F0EA", dot:"#9FB5A4"},
   caf:{tint:"#FCEBD3", dot:"#EB8E0D"}
 };
+const LINE_NAME = {banana:"BANANA PDRN", aloe:"ALOE PDRN", caf:"CAFFEINE SHOT"};
+const LINE_ORDER = ["caf", "banana", "aloe"];                     // CAFFEINE SHOT first, everywhere
+const LINE_CAT = {caf:"wake", banana:"eye", aloe:"cool"};        // the shop filter that shows one line
 const SHADES = [
   {id:"cream",   name:"Cream",   c:"#F2D7BF", ink:"#161714"},
   {id:"vanilla", name:"Vanilla", c:"#E9C49E", ink:"#161714"},
@@ -48,6 +53,10 @@ const P = {
   "aloe-ampoule":   {name:"ALOE PDRN Cooling Repair Ampoule", ing:["Aloe leaf water 60%", "Aloe PDRN", "10 types of hyaluronic acid", "Collagen water", "Adenosine"], line:"aloe", cat:"cool", size:"50ml", price:null, img:"aloe-ampoule.jpg", img2:"aloe-ampoule-splash.jpg"},
   "aloe-mud":       {name:"ALOE PDRN Cooling Mud Mask", ing:["Kaolin and bentonite clay", "Aloe PDRN", "10 types of hyaluronic acid"], line:"aloe", cat:"cool", size:"100ml", price:null, img:"aloe-mudmask-jar.jpg", img2:"aloe-mudmask.jpg"}
 };
+// Every product has its own page, named after the product (tools/build-pages.js writes them from index.html):
+// "BANANA PDRN Conceal Eye Cream" -> banana-pdrn-conceal-eye-cream.html
+const slugOf = id => P[id].name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const pageOf = id => slugOf(id) + ".html";
 const BUNDLES = {
   "rt-sobhiye":{items:["caf-booster","aloe-ampoule","banana-eye"], steps:["tone","hydrate","eyes"], price:null, img:"caffeine-booster.jpg", line:"banana"},
   "rt-office": {items:["caf-booster","caf-serum","banana-eye"], steps:["tone","serum","eyes"], price:null, img:"caffeine-cups.jpg", line:"caf"},
@@ -85,7 +94,7 @@ en:{
   hero_alt:"Model holding a tube of BANANA PDRN Conceal Eye Cream, with five shades dotted under her eye",
   cta_shade:"Find my shade", cta_shop:"Shop all products",
   clock_day:"Beirut · {t} · sun {a}° high", clock_night:"Beirut · {t} · the sun is down",
-  t1:"Exclusive shaishaishai distributor", t2:"Sold at Olive Young across Korea", t3:"900,000+ banana eye creams sold since 2021", t4:"Cash on delivery or Whish",
+  t1:"Exclusive shaishaishai distributor", t2:"Sold at Olive Young in Korea and Sephora in Australia", t3:"900,000+ banana eye creams sold since 2021", t4:"Cash on delivery or Whish",
   sh_h2:"Seven shades. One is yours.",
   sh_p:"Mostly eye cream, with a touch of tint. A moisturising base with Banana PDRN, and a tint that covers the look of dark circles.",
   shade_alt:"BANANA PDRN Conceal Eye Cream swatched under the eye",
@@ -99,7 +108,17 @@ en:{
   d_aloe_mud:"Wash-off cooling clay mask for warm skin.",
   d_caf_booster:"Watery first-step caffeine toner for dull-looking skin.", d_caf_serum:"Serum with caffeine, niacinamide and a vitamin C derivative.",
   b_viral:"900,000+ sold",
-  shop_h:"Shop shaishaishai", f_all:"All", f_eye:"Eye", f_cool:"Cooling", f_wake:"Wake-up",
+  shop_h:"Shop shaishaishai", f_all:"All products", f_eye:"Eye", f_cool:"Cooling", f_wake:"Wake-up",
+  bs_kicker:"The official store in Lebanon",
+  bs_intro:"An anti-aging skincare brand from Seoul, made for life under the sun. As UV gets stronger and summers get hotter, shaishaishai makes care for skin aged by sun and heat.",
+  bs_f1:"Founded in Seoul, 2020", bs_f2:"Sold at Olive Young in Korea and Sephora in Australia", bs_f3:"In Lebanon only through Visage Cosmetics",
+  bs_lines:"Shop by line", bs_lines_al:"Show one line",
+  for_caf:"For dull, tired-looking skin", for_banana:"For the look of dark circles", for_aloe:"For skin that feels hot after a day outside",
+  crumbs:"Breadcrumb", home:"Home", pdp_rt:"Use it in a routine", pdp_rt_all:"See all routines", pdp_more:"More from shaishaishai",
+  pdp_verify:"How to check a product is genuine", shades_n:"{n} shades",
+  ft_discover:"Discover", ft_care:"Customer care", ft_contact:"Contact", ft_wa:"WhatsApp us", ft_faq:"Questions & answers",
+  ft_tryon:"Try a shade on live", ft_korea:"What Korea already knows",
+  ft_dist_short:"Official exclusive distributor of shaishaishai in Lebanon",
   shop_1:"1 product", shop_n:"{n} products", details:"View details", details_aria:"View details: {n}", k_banana_eye:"Tinted eye cream", k_aloe_ampoule:"Ampoule", k_aloe_mud:"Wash-off mask", k_caf_booster:"Toner", k_caf_serum:"Serum",
   add:"Add", add_to_bag:"Add to bag",
   sun_h:"Sun Index", sun_p:"Live UV across Lebanon, and skin care to go with it.",
@@ -250,6 +269,12 @@ const S = {
   idem: null,      // one key per checkout attempt, so a double tap can't create two orders
   coStart: 0
 };
+// Which page is this? index.html is the home page; a product page has <body data-product="…">.
+const PAGE_PRODUCT = (id => id && Object.prototype.hasOwnProperty.call(P, id) ? id : null)(document.body.dataset.product);
+const HOME = PAGE_PRODUCT ? "./" : "";   // prefix for links to sections of the home page
+// A product page link can name a shade (…/banana-pdrn-conceal-eye-cream.html?shade=caramel), to share one shade.
+{ const q = PAGE_PRODUCT && P[PAGE_PRODUCT].shades && new URLSearchParams(location.search).get("shade");
+  if (q && SHADES.some(s => s.id === q)) S.shade = q; }
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -412,7 +437,7 @@ function paintSun(){
   root.setProperty("--slat-w", Math.round(22 + (1-k) * 36) + "px");
   root.setProperty("--slat-a", up ? (0.035 + 0.045*k).toFixed(3) : "0.018");
   root.setProperty("--warm", (up && alt < 15) ? (1 - alt/15).toFixed(2) : "0");
-  const c = $("#clock");
+  const c = $("#clock"); if (!c) return;
   c.classList.toggle("night", !up);
   c.querySelector("span").textContent = up ? t("clock_day", {t:fmtTime(now), a:Math.round(alt)}) : t("clock_night", {t:fmtTime(now)});
 }
@@ -458,6 +483,7 @@ function reveals(){
 
 /* ============ RENDER: SHADE FINDER ============ */
 function renderShade(animate){
+  if (!$("#swatches")) return;
   const sh = shadeById(S.shade);
   $("#swatches").innerHTML = SHADES.map(s =>
     `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
@@ -480,15 +506,16 @@ function mini(id, label){
     ? `<span class="soldout">${esc(t("sold_out"))}</span>`
     : `<button class="pill pill--solid" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: p.name}))}">${esc(t("add_to_bag"))}</button>`;
   return `<div class="mini" style="--tint:${LINES[p.line].tint}">
-    <div class="mini-img" data-action="open-product" data-id="${id}"><img src="assets/${p.img}" alt="" loading="lazy" width="200" height="200"></div>
+    <a class="mini-img" href="${pageOf(id)}" tabindex="-1" aria-hidden="true"><img src="assets/${p.img}" alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="200" height="200"></a>
     <div class="mini-txt">${typeof label === "string" ? `<span class="st-l">${esc(t(label))}</span>` : ""}
-      <h3><button class="card-link" data-action="open-product" data-id="${id}">${p.name}</button></h3>
+      <h3><a class="card-link" href="${pageOf(id)}">${brandTag()}${p.name}</a></h3>
       <p>${esc(t("d_"+id.replace(/-/g,"_")))}</p>
       <div class="mini-buy">${priceTag(id)}${action}</div>
     </div>
   </div>`;
 }
 function renderChapters(){
+  if (!$("#chapters")) return;
   $("#chapters").innerHTML = CHAPTERS.map(c => `
     <section class="chapter${c.flip?" flip":""}" id="line-${c.key}" data-tint="${c.line}" ${c.dark?'data-dark="1"':''}>
       <div class="wrap ch-grid">
@@ -503,12 +530,24 @@ function renderChapters(){
       </div>
     </section>`).join("");
 }
+// The shaishaishai section of the shop: one tile per line (a tile shows that line only; pressing it again shows all),
+// then the product cards. Each card links to the product's own page.
 function renderShop(){
-  const cats = ["all","wake","eye","cool"];
-  $("#chips").innerHTML = cats.map(c => `<button class="chip" data-action="filter" data-f="${c}" aria-pressed="${S.filter===c}">${esc(t("f_"+c))}</button>`).join("");
+  if (!$("#grid")) return;
+  const count = cat => Object.keys(P).filter(id => P[id].cat === cat).length;
+  $("#lineTiles").innerHTML = LINE_ORDER.map(line => {
+    const cat = LINE_CAT[line], first = Object.keys(P).find(id => P[id].line === line), n = count(cat);
+    return `<button class="bs-line" data-action="filter" data-f="${S.filter === cat ? "all" : cat}" aria-pressed="${S.filter === cat}" style="--tint:${LINES[line].tint}; --dot:${LINES[line].dot}">
+      <span class="bs-line-img"><img src="assets/${P[first].img}" alt="" loading="lazy" width="600" height="600"></span>
+      <span class="bs-line-txt"><b>${LINE_NAME[line]}</b><span>${esc(t("for_" + line))}</span><small>${esc(t(n === 1 ? "shop_1" : "shop_n", {n}))}</small></span>
+    </button>`;
+  }).join("");
   const ids = Object.keys(P).filter(id => S.filter==="all" || P[id].cat===S.filter);
   $("#shopCount").textContent = t(ids.length === 1 ? "shop_1" : "shop_n", {n: ids.length});
-  $("#grid").innerHTML = ids.map(id => {
+  $("#chips").innerHTML = `<button class="chip" data-action="filter" data-f="all" aria-pressed="${S.filter === "all"}">${esc(t("f_all"))}</button>`;
+  $("#grid").innerHTML = ids.map(cardHTML).join("");
+}
+function cardHTML(id){
     const p = P[id], key = id.replace(/-/g, "_"), shade = p.shades ? S.shade : null;
     const dots = p.shades ? `<div class="mini-dots" role="radiogroup" aria-label="${esc(t("al_shade_card"))}">${SHADES.map(s=>`<button role="radio" aria-checked="${s.id===S.shade}" aria-label="${s.name}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"></button>`).join("")}</div>
       <p class="card-shade">${esc(t("shade_l"))}: <strong>${shadeById(S.shade).name}</strong></p>` : "";
@@ -519,77 +558,97 @@ function renderShop(){
       ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
       : `<button class="btn btn--sm" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: p.name}))}">${esc(t("add_to_bag"))}</button>`;
     return `<article class="card">
-      <div class="card-media" data-action="open-product" data-id="${id}" style="--tint:${LINES[p.line].tint}">
-        <img src="assets/${p.img}" alt="" loading="lazy" width="1000" height="1000">
-        ${p.img2?`<img src="assets/${p.img2}" alt="" loading="lazy" aria-hidden="true">`:""}
+      <a class="card-media" href="${pageOf(id)}" tabindex="-1" aria-hidden="true" style="--tint:${LINES[p.line].tint}">
+        <img src="assets/${p.img}" alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="1000" height="1000">
+        ${p.img2?`<img src="assets/${p.img2}" alt="" loading="lazy">`:""}
         ${p.badge?`<span class="badge">${esc(t("b_"+p.badge))}</span>`:""}
-      </div>
+      </a>
       <div class="card-body">
         <p class="card-kind" style="--dot:${LINES[p.line].dot}">${esc(t("k_"+key))}${p.size?` · <span dir="ltr">${esc(p.size)}</span>`:""}</p>
-        <h3><button class="card-link" data-action="open-product" data-id="${id}">${p.name}</button></h3>
+        <h3><a class="card-link" href="${pageOf(id)}">${brandTag()}${p.name}</a></h3>
         <p class="desc">${esc(t("d_"+key))}</p>
         ${dots}
         <p class="card-price">${priceTag(id)}</p>
-        <div class="card-actions">${buy}<button class="btn btn--sm btn--ghost" data-action="open-product" data-id="${id}" aria-label="${esc(t("details_aria", {n: p.name}))}">${esc(t("details"))}</button></div>
+        <div class="card-actions">${buy}<a class="btn btn--sm btn--ghost" href="${pageOf(id)}" aria-label="${esc(t("details_aria", {n: p.name}))}">${esc(t("details"))}</a></div>
       </div>
     </article>`;
-  }).join("");
 }
 
 /* ============ RENDER: ROUTINES ============ */
 /* ============ PRODUCT DETAILS ============ */
 // Optional facts per product, shown when present: pt_x (what it is), how_x (how to use), gtk_x (good to know); P[x].ing lists key ingredients.
-const LINE_NAME = {banana:"BANANA PDRN", aloe:"ALOE PDRN", caf:"CAFFEINE SHOT"};
-function renderProduct(id){
-  const p = Object.prototype.hasOwnProperty.call(P, id) ? P[id] : null; if (!p) return false;
-  const key = id.replace(/-/g, "_"), sh = shadeById(S.shade), shade = p.shades ? sh.id : null;
-  S.product = id;
+// Product page (e.g. banana-pdrn-conceal-eye-cream.html). The page arrives with the same content as plain HTML
+// (written by tools/build-pages.js, for search engines); this fills in the interactive version.
+function renderProductPage(){
+  const id = PAGE_PRODUCT; if (!id || !$("#pdTop")) return;
+  const p = P[id], key = id.replace(/-/g, "_"), sh = shadeById(S.shade), shade = p.shades ? sh.id : null;
   const row = (label, html) => `<div><dt>${esc(t(label))}</dt><dd>${html}</dd></div>`;
+  const lineHref = HOME + (p.line === "banana" ? "#shade" : "#line-" + p.line);
   // pictures: the pack shot first, then the second photo
   const pics = [p.img, p.img2].filter(Boolean);
   const shown = Math.min(S.pdPic || 0, pics.length - 1);
-  $("#prodBody").innerHTML = `
-    <div class="pd-gallery">
-      <div class="pd-media${shown ? " pd-media--photo" : ""}${shown && p.shades ? " pd-media--swatch" : ""}" style="--tint:${LINES[p.line].tint}"><img id="pdImg" src="assets/${pics[shown]}" alt="${esc(p.name)}" width="1000" height="1000">${p.badge ? `<span class="badge">${esc(t("b_"+p.badge))}</span>` : ""}</div>
-      ${pics.length > 1 ? `<div class="pd-thumbs">${pics.map((src, n) => `<button class="pd-thumb" data-action="pd-pic" data-n="${n}" aria-pressed="${n === shown}" aria-label="${esc(t("pd_pic", {n: n + 1}))}" style="--tint:${LINES[p.line].tint}"><img src="assets/${src}" alt="" width="120" height="120"></button>`).join("")}</div>` : ""}
-    </div>
-    <div class="pd-info">
-      <p class="card-kind" style="--dot:${LINES[p.line].dot}">${esc(t("k_"+key))}${p.size ? ` · <span dir="ltr">${esc(p.size)}</span>` : ""}</p>
-      <h3 class="pd-name">${p.name}</h3>
-      <p class="pd-desc">${esc(t("d_"+key))}</p>
-      <p class="pd-price">${priceTag(id)}</p>
-      ${p.shades ? `<div class="swatches pd-swatches" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(x => `<button class="sw" role="radio" aria-checked="${x.id===sh.id}" data-action="shade" data-shade="${x.id}" style="--c:${x.c}"><b></b><span>${x.name}</span></button>`).join("")}</div>
-        <p class="pd-shade"><strong>${sh.name}</strong> · ${esc(t("s_"+sh.id))}</p>` : ""}
-      <dl class="pd-facts">
-        ${has("pt_"+key) ? row("pd_what", esc(t("pt_"+key))) : ""}
-        ${p.ing && p.ing.length ? row("pd_ing", `<ul class="pd-chips">${p.ing.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) : ""}
-        ${has("how_"+key) ? row("pd_how", esc(t("how_"+key))) : ""}
-        ${has("gtk_"+key) ? row("pd_gtk", esc(t("gtk_"+key))) : ""}
-      </dl>
-    </div>`;
   // the eye cream's button always names the chosen shade (shadeCta); other products add or notify as usual
-  $("#prodFoot").innerHTML = (p.shades ? shadeCta(sh, "btn btn--block")
+  const buy = p.shades ? shadeCta(sh, "btn btn--block")
     : !priced(id)
     ? `<a class="btn btn--block" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(p.name))}" aria-label="${esc(t("notify_aria", {n: p.name}))}">${esc(t("notify_long"))}</a>`
     : isOut(id, shade)
     ? `<button class="btn btn--block" disabled>${esc(t("sold_out"))}</button>`
-    : `<button class="btn btn--block" data-action="add" data-id="${id}">${esc(t("add_to_bag"))} · <span class="num" dir="ltr">${money(p.price)}</span></button>`)
-    + (p.shades ? `<button class="btn btn--block btn--ghost" data-action="product-to-vto">${esc(t("vto_live", {s: sh.name}))}</button>` : "");
-  return true;
+    : `<button class="btn btn--block" data-action="add" data-id="${id}">${esc(t("add_to_bag"))} · <span class="num" dir="ltr">${money(p.price)}</span></button>`;
+  $("#pdTop").innerHTML = `
+    <nav class="crumbs" aria-label="${esc(t("crumbs"))}"><ol>
+      <li><a href="./">${esc(t("home"))}</a></li>
+      <li><a href="${HOME}#shop">${BRAND}</a></li>
+      <li><a href="${lineHref}">${LINE_NAME[p.line]}</a></li>
+      <li aria-current="page">${esc(p.name)}</li></ol></nav>
+    <div class="pdp">
+      <div class="pd-gallery">
+        <div class="pd-media${shown ? " pd-media--photo" : ""}${shown && p.shades ? " pd-media--swatch" : ""}" style="--tint:${LINES[p.line].tint}"><img id="pdImg" src="assets/${pics[shown]}" alt="${esc(BRAND + " " + p.name)}" width="1000" height="1000">${p.badge ? `<span class="badge">${esc(t("b_"+p.badge))}</span>` : ""}</div>
+        ${pics.length > 1 ? `<div class="pd-thumbs">${pics.map((src, n) => `<button class="pd-thumb" data-action="pd-pic" data-n="${n}" aria-pressed="${n === shown}" aria-label="${esc(t("pd_pic", {n: n + 1}))}" style="--tint:${LINES[p.line].tint}"><img src="assets/${src}" alt="" width="120" height="120"></button>`).join("")}</div>` : ""}
+      </div>
+      <div class="pdp-info">
+        <a class="pdp-brand" href="${HOME}#shop">${BRAND}</a>
+        <h1 class="pdp-name">${p.name}</h1>
+        <p class="card-kind" style="--dot:${LINES[p.line].dot}">${esc(t("k_"+key))}${p.size ? ` · <span dir="ltr">${esc(p.size)}</span>` : ""}${p.shades ? ` · <span>${esc(t("shades_n", {n: SHADES.length}))}</span>` : ""}</p>
+        <p class="pd-desc">${esc(t("d_"+key))}</p>
+        <p class="pd-price">${priceTag(id)}</p>
+        ${p.shades ? `<div class="swatches pd-swatches" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(x => `<button class="sw" role="radio" aria-checked="${x.id===sh.id}" data-action="shade" data-shade="${x.id}" style="--c:${x.c}"><b></b><span>${x.name}</span></button>`).join("")}</div>
+          <p class="pd-shade"><strong>${sh.name}</strong> · ${esc(t("s_"+sh.id))}</p>` : ""}
+        <div class="pdp-actions">${buy}${p.shades ? `<button class="btn btn--block btn--ghost" data-action="open-vto">${esc(t("vto_live", {s: sh.name}))}</button>
+          <button class="textlink" data-action="open-quiz">${esc(t("quiz_cta"))}</button>` : ""}</div>
+        <dl class="pd-facts">
+          ${has("pt_"+key) ? row("pd_what", esc(t("pt_"+key))) : ""}
+          ${p.ing && p.ing.length ? row("pd_ing", `<ul class="pd-chips">${p.ing.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`) : ""}
+          ${has("how_"+key) ? row("pd_how", esc(t("how_"+key))) : ""}
+          ${has("gtk_"+key) ? row("pd_gtk", esc(t("gtk_"+key))) : ""}
+        </dl>
+        <p class="pdp-verify"><a href="${HOME}#verify">${esc(t("pdp_verify"))}</a></p>
+      </div>
+    </div>`;
+  const rts = Object.keys(BUNDLES).filter(rid => BUNDLES[rid].items.includes(id));
+  if ($("#pdRt")) $("#pdRt").innerHTML = rts.length ? `
+    <div class="sec-head"><h2>${esc(t("pdp_rt"))}</h2><a class="textlink" href="${HOME}#routines">${esc(t("pdp_rt_all"))}</a></div>
+    <div class="routines">${rts.map(rid => routineHTML(rid, id)).join("")}</div>` : "";
+  if ($("#pdMore")) $("#pdMore").innerHTML = `
+    <div class="sec-head"><h2>${esc(t("pdp_more"))}</h2></div>
+    <div class="grid">${Object.keys(P).filter(x => x !== id).map(cardHTML).join("")}</div>`;
 }
 
 // A routine lists its products in the order they are used. Optional copy per routine (shown when present):
 // rt_x_when (when to use it), rt_x_s1..s3 (how to use each step), rt_x_note (good to know).
 const has = k => Object.prototype.hasOwnProperty.call(T.en, k);
 function renderRoutines(){
-  $("#routinesList").innerHTML = Object.entries(BUNDLES).map(([id, b]) => {
-    const key = id.replace("rt-","rt_"), title = t(key), shade = needsShade(id) ? S.shade : null;
+  if (!$("#routinesList")) return;
+  $("#routinesList").innerHTML = Object.keys(BUNDLES).map(id => routineHTML(id)).join("");
+}
+// here: on a product page, that product's step is marked instead of linked
+function routineHTML(id, here){
+    const b = BUNDLES[id], key = id.replace("rt-","rt_"), title = t(key), shade = needsShade(id) ? S.shade : null;
     const sum = b.items.every(priced) ? Math.round(b.items.reduce((x, i) => x + P[i].price, 0) * 100) / 100 : null;
     const steps = b.items.map((pid, n) => {
-      const p = P[pid], how = `${key}_s${n+1}`;
-      return `<li><span class="st-n num" aria-hidden="true">${n+1}</span><div>
+      const p = P[pid], how = `${key}_s${n+1}`, label = `${p.name}${p.shades ? ` · ${shadeById(S.shade).name}` : ""}`;
+      return `<li${pid === here ? ' class="is-here"' : ""}><span class="st-n num" aria-hidden="true">${n+1}</span><div>
           <span class="st-l">${esc(t("step_" + b.steps[n]))}</span>
-          <b>${p.name}${p.shades ? ` · ${shadeById(S.shade).name}` : ""}</b>
+          ${pid === here ? `<b aria-current="page">${label}</b>` : `<a class="rt-link" href="${pageOf(pid)}"><b>${label}</b></a>`}
           ${has(how) ? `<small>${esc(t(how))}</small>` : ""}</div></li>`;
     }).join("");
     const foot = priced(id)
@@ -609,7 +668,6 @@ function renderRoutines(){
         <div class="routine-foot">${foot}</div>
       </div>
     </article>`;
-  }).join("");
 }
 
 /* ============ SUN INDEX ============ */
@@ -719,6 +777,7 @@ function sunState(){
   return {city, now, data, u, lvl, rise, set, sunUp, setLvl, routine: morning ? UV_LOW_AM : UV_ROUTINE[setLvl]};
 }
 function renderSun(){
+  if (!$("#uvNum")) return;
   const {city, now, data, u, lvl, rise, set, sunUp, setLvl, routine} = sunState();
   $("#cities").innerHTML = CITIES.map(c => `<button class="chip" data-action="city" data-c="${c.id}" aria-pressed="${c.id===S.city}">${esc(t("c_"+c.id))}</button>`).join("");
   $("#uvNum").textContent = u;
@@ -811,7 +870,7 @@ function renderCart(){
   $("#cartTitle").textContent = t("bag_title");
   if (!S.cart.length){
     body.innerHTML = `<div class="empty"><b></b><p>${esc(t("empty"))}</p></div>`;
-    foot.innerHTML = `<a class="btn btn--block" href="#shade" data-action="close-sheet">${esc(t("empty_cta"))}</a>`;
+    foot.innerHTML = `<a class="btn btn--block" href="${HOME}#shade" data-action="close-sheet">${esc(t("empty_cta"))}</a>`;
     return;
   }
   const pct = Math.min(100, sub / FREE_DELIVERY * 100);
@@ -1106,7 +1165,7 @@ function renderQuiz(){
       <button class="btn btn--block btn--ghost" data-action="shade-card" data-shade="${sh.id}">${esc(t("r_card"))}</button>
       <button class="textlink" data-action="quiz-reset" style="justify-self:center">${esc(t("r_again"))}</button>
     </div>`;
-  S.shade = sh.id; store.set("shade", S.shade); renderShade(false); renderShop(); renderRoutines();
+  S.shade = sh.id; store.set("shade", S.shade); shadeChanged(false);
 }
 
 /* ============ SHARE CARDS (canvas, no external images → never tainted) ============ */
@@ -1515,17 +1574,24 @@ function renderStatic(){
   $$("[data-i18n-html]").forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
   $$("[data-i18n-alt]").forEach(e => e.alt = t(e.dataset.i18nAlt));
   $$("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
-  $("#etaList").innerHTML = `<li><span>${esc(t("g_beirut"))}</span><b>${esc(t("eta_next"))}</b></li><li><span>${esc(t("g_mount"))} · ${esc(t("g_keserwan"))}</span><b>${esc(t("eta_12"))}</b></li><li><span>${esc(t("eta_other"))}</span><b>${esc(t("eta_23"))}</b></li><li><span>${esc(t("delivery"))}</span><b class="num">${esc(t("dl_fee", {f: "$" + DELIVERY_FEE, m: "$" + FREE_DELIVERY}))}</b></li>`;
-  $("#faq").innerHTML = [1,2,3,4,5].map(i => `<details><summary>${esc(t("q"+i))}<i aria-hidden="true"></i></summary><p>${esc(t("a"+i))}</p></details>`).join("");
-  $("#waHelp").href = waLink(t("wa_msg_help"));
+  if ($("#etaList")) $("#etaList").innerHTML = `<li><span>${esc(t("g_beirut"))}</span><b>${esc(t("eta_next"))}</b></li><li><span>${esc(t("g_mount"))} · ${esc(t("g_keserwan"))}</span><b>${esc(t("eta_12"))}</b></li><li><span>${esc(t("eta_other"))}</span><b>${esc(t("eta_23"))}</b></li><li><span>${esc(t("delivery"))}</span><b class="num">${esc(t("dl_fee", {f: "$" + DELIVERY_FEE, m: "$" + FREE_DELIVERY}))}</b></li>`;
+  if ($("#faq")) $("#faq").innerHTML = [1,2,3,4,5].map(i => `<details><summary>${esc(t("q"+i))}<i aria-hidden="true"></i></summary><p>${esc(t("a"+i))}</p></details>`).join("");
+  $$("[data-wa-help]").forEach(a => a.href = waLink(t("wa_msg_help")));
   $("#menuList").innerHTML = [
     ["#shade", "nav_shade", "#F4C842"], ["#shop", "nav_shop", "#161714"], ["#line-caf", null, "#EB8E0D", "CAFFEINE SHOT"],
     ["#line-aloe", null, "#9FB5A4", "ALOE PDRN"], ["#routines", "rt_h", "#EB8E0D"],
     ["#sun", "nav_sun", "#E7FCC6"], ["#verify", "nav_verify_long", "#161714"], ["#story", "nav_story", "#161714"]
-  ].map(([h, k, c, raw]) => `<li><a href="${h}" data-action="close-sheet" style="--c:${c}"><i></i>${raw ? raw : esc(t(k))}</a></li>`).join("");
+  ].map(([h, k, c, raw]) => `<li><a href="${HOME}${h}" data-action="close-sheet" style="--c:${c}"><i></i>${raw ? raw : esc(t(k))}</a></li>`).join("");
+}
+// After a shade is chosen anywhere: redraw everything that names the shade on this page.
+function shadeChanged(animate){
+  renderShade(animate); renderShop(); renderRoutines(); renderProductPage();
+  if (PAGE_PRODUCT && P[PAGE_PRODUCT].shades){
+    try { history.replaceState(null, "", "?shade=" + S.shade); } catch (e) {}   // the address names the shade, for sharing
+  }
 }
 function renderAll(){
-  renderStatic(); renderShade(false); renderChapters(); renderShop(); renderRoutines(); renderSun(); renderCart(); paintSun(); updateCount();
+  renderStatic(); renderShade(false); renderChapters(); renderShop(); renderRoutines(); renderProductPage(); renderSun(); renderCart(); paintSun(); updateCount();
   if (openSheet && openSheet.id === "quizSheet") renderQuiz();
   drench(); reveals();
 }
@@ -1544,17 +1610,15 @@ document.addEventListener("click", e => {
     case "open-quiz-from-vto": VTO.close(); S.quiz = {step:0, a:[]}; renderQuiz(); open("quizSheet"); break;
     case "open-cart": if (VTO.isOpen) VTO.close(); S.view = S.view === "done" ? "bag" : S.view; renderCart(); open("cartSheet"); $("#toast").classList.remove("on"); break;
     case "open-menu": open("menuSheet"); break;
-    case "open-product": S.pdPic = 0; if (renderProduct(el.dataset.id)) open("prodSheet"); break;
-    case "pd-pic": S.pdPic = +el.dataset.n || 0; if (S.product) renderProduct(S.product); break;
-    case "product-to-vto": close(true); VTO.open(); break;
+    case "pd-pic": S.pdPic = +el.dataset.n || 0; renderProductPage(); { const b = $(`.pd-thumb[data-n="${S.pdPic}"]`); b && b.focus({preventScroll:true}); } break;
     case "open-quiz": S.quiz = {step:0, a:[]}; renderQuiz(); open("quizSheet"); break;
     case "close-sheet": close(); break;
     case "shade":
       if (!SHADES.some(x => x.id === el.dataset.shade)) break;
       S.shade = el.dataset.shade; store.set("shade", S.shade);
-      renderShade(true); renderShop(); renderRoutines();
+      shadeChanged(true);
       if (VTO.isOpen){ VTO.panel(); VTO.redraw(); const v = $(`#vtoShades [data-shade="${S.shade}"]`); v && v.focus({preventScroll:true}); }
-      if (openSheet && openSheet.id === "prodSheet" && S.product){ renderProduct(S.product); const v = $(`#prodBody [data-shade="${S.shade}"]`); v && v.focus({preventScroll:true}); }
+      if (el.closest("#pdTop")){ const v = $(`#pdTop [data-shade="${S.shade}"]`); v && v.focus({preventScroll:true}); }
       { const b = $(`#swatches [data-shade="${S.shade}"]`); if (el.closest("#swatches") && b) b.focus({preventScroll:true}); }
       break;
     case "add": {
@@ -1610,8 +1674,8 @@ document.addEventListener("click", e => {
     case "demo-code": $("#vcode").value = "LB-7K2Q-0425"; verify("LB-7K2Q-0425"); break;
   }
 });
-$("#vform").addEventListener("submit", e => { e.preventDefault(); verify($("#vcode").value); });
-$("#tform").addEventListener("submit", e => { e.preventDefault(); trackOrder($("#t_ref").value, $("#t_phone").value); });
+$("#vform") && $("#vform").addEventListener("submit", e => { e.preventDefault(); verify($("#vcode").value); });
+$("#tform") && $("#tform").addEventListener("submit", e => { e.preventDefault(); trackOrder($("#t_ref").value, $("#t_phone").value); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){ if (VTO.isOpen) VTO.close(); else close(); }
   // arrow keys inside the shade radiogroup
@@ -1621,7 +1685,7 @@ document.addEventListener("keydown", e => {
     const i = SHADES.findIndex(s => s.id === S.shade), rtl = document.documentElement.dir === "rtl";
     const fwd = e.key === "ArrowDown" || (e.key === "ArrowRight") !== rtl;
     S.shade = SHADES[(i + (fwd ? 1 : -1) + SHADES.length) % SHADES.length].id; store.set("shade", S.shade);
-    renderShade(true); renderShop(); renderRoutines(); $(`#swatches [data-shade="${S.shade}"]`).focus();
+    shadeChanged(true); $(`#swatches [data-shade="${S.shade}"]`).focus();
   }
 });
 // clear field errors as the user types
@@ -1654,8 +1718,8 @@ function start(saved){
   drift(); dragSheets();
   fitBigword(); addEventListener("resize", fitBigword);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBigword);
-  setInterval(() => { paintSun(); renderSun(); refreshUV(); }, 60e3);
-  fetchUV();
+  setInterval(() => { paintSun(); if ($("#uvNum")){ renderSun(); refreshUV(); } }, 60e3);
+  if ($("#uvNum")) fetchUV();     // the Sun Index is on the home page only
   syncCatalog();
   consentBar();
 }

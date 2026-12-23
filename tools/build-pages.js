@@ -12,7 +12,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+let html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const js = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
 
 // The data section of app.js (products, lines, copy) has no browser code, so it can run here as it is.
@@ -33,9 +33,15 @@ function swap(src, re, to, label){
   return src.replace(re, to);
 }
 
+// "More from shaishaishai": the rest of the product's line first, then the other lines (as on the live page)
+function moreFrom(id){
+  const others = Object.keys(P).filter(x => x !== id);
+  return [...others.filter(x => P[x].line === P[id].line), ...others.filter(x => P[x].line !== P[id].line)];
+}
+
 function productMain(id){
   const p = P[id], key = id.replace(/-/g, "_");
-  const lineHref = p.line === "banana" ? "./#shade" : "./#line-" + p.line;
+  const lineHref = "./#line-" + p.line;
   const row = (label, val) => `<div><dt>${esc(EN[label])}</dt><dd>${val}</dd></div>`;
   const rts = Object.keys(BUNDLES).filter(r => BUNDLES[r].items.includes(id));
   return `<main id="main" tabindex="-1">
@@ -65,7 +71,7 @@ ${rts.length ? `<section class="sec pdp-rt" data-tint="surface"><div class="wrap
 </div></section>` : ""}
 <section class="sec pdp-more" data-tint="surface2"><div class="wrap" id="pdMore">
   <h2>${esc(EN.pdp_more)}</h2>
-  <ul>${Object.keys(P).filter(x => x !== id).map(x => `<li><a href="${pageOf(x)}">${BRAND} ${esc(P[x].name)}</a></li>`).join("")}</ul>
+  <ul>${moreFrom(id).map(x => `<li><a href="${pageOf(x)}">${BRAND} ${esc(P[x].name)}</a></li>`).join("")}</ul>
 </div></section>
 </main>`;
 }
@@ -96,6 +102,16 @@ function productLd(id, url){
   // no "offers" until the Lebanese prices are confirmed: search engines then show the price from here
   if (p.size) ld["@graph"][0].size = p.size;
   return `<script type="application/ld+json">\n${JSON.stringify(ld, null, 2)}\n</script>`;
+}
+
+// The home page's shop grid starts as plain links to every product page: what search engines and visitors without
+// JavaScript get (app.js replaces it with the product cards). Written into index.html itself.
+{
+  const gridRe = /<div class="grid" id="grid">[\s\S]*?<\/div>/;
+  if (!gridRe.test(html)) throw new Error('index.html: <div class="grid" id="grid"> not found');
+  const links = Object.keys(P).map(id => `<li><a href="${pageOf(id)}">${BRAND} ${esc(P[id].name)}</a></li>`).join("");
+  const home = html.replace(gridRe, `<div class="grid" id="grid"><!-- product links: written by tools/build-pages.js --><ul class="grid-static">${links}</ul></div>`);
+  if (home !== html){ fs.writeFileSync(path.join(ROOT, "index.html"), home, "utf8"); html = home; }
 }
 
 // Links to sections of the home page, written once for the whole template.
@@ -134,6 +150,16 @@ for (const id of Object.keys(P)){
   fs.writeFileSync(path.join(ROOT, file), out, "utf8");
   made.push({file, title, title_len: title.length, desc_len: desc.length});
 }
+
+// A product that left the shop leaves its old page behind: remove pages this script built that it no longer builds.
+const MARK = "<!-- Built by tools/build-pages.js from index.html and app.js.";
+const removed = [];
+for (const f of fs.readdirSync(ROOT)){
+  if (!f.endsWith(".html") || made.some(m => m.file === f)) continue;
+  const head = fs.readFileSync(path.join(ROOT, f), "utf8").slice(0, 400);
+  if (head.includes(MARK)){ fs.unlinkSync(path.join(ROOT, f)); removed.push(f); }
+}
+if (removed.length) console.log("removed old product pages:", removed.join(", "));
 
 // sitemap.xml (kept out of the public repo until launch): home, every product page, then the legal pages it already lists
 const smPath = path.join(ROOT, "sitemap.xml");

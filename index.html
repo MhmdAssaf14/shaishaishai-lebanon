@@ -11,7 +11,7 @@
 
 <!-- SEO: the brand name comes first (people search "shaishaishai", as on Sephora: "Shaishaishai | Sephora Australia"); the shop that sells it comes second. -->
 <title>shaishaishai Lebanon | Official Store, Visage Cosmetics</title>
-<meta name="description" content="Shop shaishaishai Korean skincare in Lebanon from the official distributor, Visage Cosmetics. BANANA PDRN eye cream in 7 shades, CAFFEINE SHOT, ALOE PDRN.">
+<meta name="description" content="Shop shaishaishai Korean skincare in Lebanon from the official distributor, Visage Cosmetics. CAFFEINE SHOT, BANANA PDRN eye cream and sun primer, ALOE PDRN.">
 <meta name="theme-color" content="#F6F7F1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- SITE URL (DECISION: replace https://mhmdassaf14.github.io/shaishaishai-lebanon with the real domain at launch) -->
@@ -65,7 +65,7 @@
   ]
 }
 </script>
-<script src="config.js?v=2026-12-23a"></script>
+<script src="config.js?v=2026-12-23b"></script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -732,10 +732,11 @@ button, .btn, .pill, .chip, .sw, .textlink, .card-media, .mini-img{-webkit-tap-h
 .ftr ul{gap:0}
 .ftr ul a{display:inline-flex; align-items:center; min-height:44px}
 .toast button{min-height:44px; padding:0 18px}
-/* three routines: one row from tablet width */
-@media (min-width:960px){ .routines{grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px} }
-/* five products: one row on a wide screen */
-@media (min-width:1180px){ .grid{grid-template-columns:repeat(5, minmax(0,1fr)); gap:40px 18px} }
+/* four routines (23 Dec): two per row from tablet width, so each one's four steps stay readable */
+@media (min-width:960px){ .routines{grid-template-columns:repeat(2, minmax(0,1fr)); gap:22px} }
+/* eleven products (23 Dec): four per row on a wide screen (the 4-column rule above) */
+.grid-static{grid-column:1/-1; list-style:none; margin:0; padding:0; display:grid; gap:10px; font-size:15px}
+.ch-all{margin-top:18px}
 
 /* ===== V.02 (23 Dec): the shaishaishai section, product pages, footer ===== */
 /* the shaishaishai section of the shop */
@@ -772,7 +773,7 @@ button, .btn, .pill, .chip, .sw, .textlink, .card-media, .mini-img{-webkit-tap-h
 .bs-bar{display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding-top:24px; border-top:1px solid var(--line); margin-bottom:26px}
 .bs-bar h3{font-size:clamp(1.35rem, 1.1rem + .9vw, 1.9rem); letter-spacing:-.02em; line-height:1.1}
 .bs-bar .shop-count{color:var(--fg-muted); font-size:14px; margin-inline-end:auto}
-.bs-bar .chips{margin:0; padding:0; overflow:visible}
+.bs-bar .chips{margin:0; padding:0; overflow:visible; flex-wrap:wrap}   /* the line chips wrap to a second row on phones instead of running off screen */
 
 /* product cards and minis now link to the product pages */
 a.card-media, a.mini-img{display:block; color:inherit}
@@ -1043,7 +1044,7 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
       <p class="shop-count" id="shopCount" aria-live="polite"></p>
       <div class="chips" role="group" aria-label="Filter products" data-i18n-aria="al_filter" id="chips"></div>
     </div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"><!-- product links: written by tools/build-pages.js --><ul class="grid-static"><li><a href="caffeine-shot-toning-booster.html">shaishaishai CAFFEINE SHOT Toning Booster</a></li><li><a href="caffeine-shot-vita-c-bubble-serum.html">shaishaishai CAFFEINE SHOT Vita C Bubble Serum</a></li><li><a href="caffeine-shot-vita-c-toning-serum.html">shaishaishai CAFFEINE SHOT Vita C Toning Serum</a></li><li><a href="caffeine-shot-vita-c-toning-mask.html">shaishaishai CAFFEINE SHOT Vita C Toning Mask</a></li><li><a href="caffeine-shot-dark-spot-eye-cream.html">shaishaishai CAFFEINE SHOT Dark Spot Eye Cream</a></li><li><a href="banana-pdrn-conceal-eye-cream.html">shaishaishai BANANA PDRN Conceal Eye Cream</a></li><li><a href="banana-pdrn-tone-up-sun-primer.html">shaishaishai BANANA PDRN Tone Up Sun Primer</a></li><li><a href="aloe-pdrn-cooling-sebum-toner.html">shaishaishai ALOE PDRN Cooling Sebum Toner</a></li><li><a href="aloe-pdrn-cooling-repair-ampoule.html">shaishaishai ALOE PDRN Cooling Repair Ampoule</a></li><li><a href="aloe-pdrn-cooling-gel-pad-mask.html">shaishaishai ALOE PDRN Cooling Gel Pad Mask</a></li><li><a href="aloe-pdrn-cooling-repair-cream.html">shaishaishai ALOE PDRN Cooling Repair Cream</a></li></ul></div>
   </div>
 </section>
 
@@ -1218,11 +1219,9 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
           <h3 data-i18n="shop_h">Shop shaishaishai</h3>
           <ul>
             <li><a href="#shop" data-i18n="ft_all">All products</a></li>
-            <li><a href="caffeine-shot-toning-booster.html">CAFFEINE SHOT Toning Booster</a></li>
-            <li><a href="caffeine-shot-vita-c-toning-serum.html">CAFFEINE SHOT Vita C Toning Serum</a></li>
-            <li><a href="banana-pdrn-conceal-eye-cream.html">BANANA PDRN Conceal Eye Cream</a></li>
-            <li><a href="aloe-pdrn-cooling-repair-ampoule.html">ALOE PDRN Cooling Repair Ampoule</a></li>
-            <li><a href="aloe-pdrn-cooling-mud-mask.html">ALOE PDRN Cooling Mud Mask</a></li>
+            <li><a href="#line-caf">CAFFEINE SHOT</a></li>
+            <li><a href="#line-banana">BANANA PDRN</a></li>
+            <li><a href="#line-aloe">ALOE PDRN</a></li>
             <li><a href="#routines" data-i18n="rt_h">Ready-made routines</a></li>
           </ul>
         </div>
@@ -1323,6 +1322,6 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
 
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
 
-<script src="app.js?v=2026-12-23a"></script>
+<script src="app.js?v=2026-12-23b"></script>
 </body>
 </html>

@@ -27,13 +27,12 @@ let DELIVERY_FEE = 4;                 // USD under threshold
 
 /* ============ DATA ============ */
 const LINES = {
-  banana:{tint:"#FBF5D9", dot:"#F4C842"},
-  aloe:{tint:"#E9F0EA", dot:"#9FB5A4"},
-  caf:{tint:"#FCEBD3", dot:"#EB8E0D"}
+  banana:{tint:"#FBF5D9", dot:"#F4C842", tile:"banana-shades.jpg"},
+  aloe:{tint:"#E9F0EA", dot:"#9FB5A4", tile:"aloe-ampoule.jpg"},
+  caf:{tint:"#FCEBD3", dot:"#EB8E0D", tile:"caffeine-booster.jpg"}      // tile: the picture on the line's "Shop by line" tile
 };
 const LINE_NAME = {banana:"BANANA PDRN", aloe:"ALOE PDRN", caf:"CAFFEINE SHOT"};
-const LINE_ORDER = ["caf", "banana", "aloe"];                     // CAFFEINE SHOT first, everywhere
-const LINE_CAT = {caf:"wake", banana:"eye", aloe:"cool"};        // the shop filter that shows one line
+const LINE_ORDER = ["caf", "banana", "aloe"];                     // CAFFEINE SHOT first, everywhere (the shop filters by line)
 const SHADES = [
   {id:"cream",   name:"Cream",   c:"#F2D7BF", ink:"#161714"},
   {id:"vanilla", name:"Vanilla", c:"#E9C49E", ink:"#161714"},
@@ -44,27 +43,42 @@ const SHADES = [
   {id:"toffee",  name:"Toffee",  c:"#7E4F32", ink:"#FFFFFF"}
 ];
 // price: a number once the Lebanese retail price is confirmed; null shows "Price coming soon" and a "Notify me" button.
-// Shop order = the order below: CAFFEINE SHOT first. Not sold here (owner's decision, 22 Dec 2026): REPAIR MILKY,
-// LIPOSOME REPAIR and GREEN PAPAYA.
+// The shop sells these eleven (owner's list, 23 Dec 2026). Shop order = the order below: CAFFEINE SHOT first, each line
+// in the order its products are used. Not sold here (owner's decisions, 22–23 Dec 2026): ALOE PDRN Cooling Mud Mask,
+// REPAIR MILKY, LIPOSOME REPAIR and GREEN PAPAYA.
+// Names and sizes as printed on the packs, except: the Ampoule's 30ml is the owner's list (the brand sells 50ml; it says
+// a 30ml bottle is being prepared), and "Dark Spot Eye Cream" is the brand's new name for the CAFFEINE SHOT Collagen
+// Eye Cream, same formula (the tube in the photos still says Collagen Eye Cream).
 const P = {
-  "caf-booster":    {name:"CAFFEINE SHOT Toning Booster", ing:["Caffeine 1.5%", "Niacinamide 2%", "PHA (gluconolactone)", "Centella asiatica extract"], line:"caf", cat:"wake", size:"200ml", price:null, img:"caffeine-booster.jpg", img2:"caffeine-cups.jpg"},
-  "caf-serum":      {name:"CAFFEINE SHOT Vita C Toning Serum", ing:["Niacinamide", "Vitamin C derivative", "Caffeine"], line:"caf", cat:"wake", size:"30ml", price:null, img:"caffeine-serum.jpg", img2:"caffeine-model.jpg"},
-  "banana-eye":     {name:"BANANA PDRN Conceal Eye Cream", ing:["Banana PDRN", "Banana extract", "Niacinamide", "Panthenol", "Ectoin"], line:"banana", cat:"eye", size:"15g", price:null, img:"banana-shades.jpg", img2:"banana-swatch-model.jpg", shades:true, badge:"viral"},
-  "aloe-ampoule":   {name:"ALOE PDRN Cooling Repair Ampoule", ing:["Aloe leaf water 60%", "Aloe PDRN", "10 types of hyaluronic acid", "Collagen water", "Adenosine"], line:"aloe", cat:"cool", size:"50ml", price:null, img:"aloe-ampoule.jpg", img2:"aloe-ampoule-splash.jpg"},
-  "aloe-mud":       {name:"ALOE PDRN Cooling Mud Mask", ing:["Kaolin and bentonite clay", "Aloe PDRN", "10 types of hyaluronic acid"], line:"aloe", cat:"cool", size:"100ml", price:null, img:"aloe-mudmask-jar.jpg", img2:"aloe-mudmask.jpg"}
+  "caf-booster":    {name:"CAFFEINE SHOT Toning Booster", ing:["Caffeine 1.5%", "Niacinamide 2%", "PHA (gluconolactone)", "Centella asiatica extract"], line:"caf", size:"200ml", price:null, img:"caffeine-booster.jpg", img2:"caffeine-cups.jpg"},
+  "caf-bubble":     {name:"CAFFEINE SHOT Vita C Bubble Serum", ing:["Niacinamide 5%", "Caffeine 1.8%", "Adenosine 0.04%", "Sea buckthorn water 74%"], line:"caf", size:"110ml", price:null, img:"caffeine-bubble-serum.jpg", img2:"caffeine-bubble-serum-foam.jpg"},
+  "caf-serum":      {name:"CAFFEINE SHOT Vita C Toning Serum", ing:["Niacinamide", "Vitamin C derivative", "Caffeine"], line:"caf", size:"30ml", price:null, img:"caffeine-serum.jpg", img2:"caffeine-model.jpg"},
+  "caf-mask":       {name:"CAFFEINE SHOT Vita C Toning Mask", ing:["Niacinamide 2%", "Caffeine 1.8%", "Glutathione", "Vita 10 Complex"], line:"caf", size:"25ml", price:null, img:"caffeine-toning-mask.jpg", img2:"caffeine-toning-mask-face.jpg"},
+  "caf-eye":        {name:"CAFFEINE SHOT Dark Spot Eye Cream", ing:["Caffeine 1.8%", "Niacinamide 2%", "Adenosine 0.04%", "Panthenol 1%"], line:"caf", size:"30g", price:null, img:"caffeine-eye-cream.jpg", img2:"caffeine-eye-cream-model.jpg"},
+  "banana-eye":     {name:"BANANA PDRN Conceal Eye Cream", ing:["Banana PDRN", "Banana extract", "Niacinamide", "Panthenol", "Ectoin"], line:"banana", size:"15g", price:null, img:"banana-shades.jpg", img2:"banana-swatch-model.jpg", shades:true, badge:"viral"},
+  "banana-sun":     {name:"BANANA PDRN Tone Up Sun Primer", ing:["3 UV filters (9%)", "Niacinamide 2%", "Banana PDRN", "Banana extract", "Ectoin", "Panthenol"], line:"banana", size:"35ml", price:null, img:"banana-sun-primer.jpg", img2:"banana-sun-primer-tube.jpg"},
+  "aloe-toner":     {name:"ALOE PDRN Cooling Sebum Toner", ing:["Witch hazel leaf water 3%", "Aloe leaf water 3%", "Green tea water 2%", "Aloe PDRN", "10 types of hyaluronic acid"], line:"aloe", size:"200ml", price:null, img:"aloe-sebum-toner.jpg", img2:"aloe-sebum-toner-water.jpg"},
+  "aloe-ampoule":   {name:"ALOE PDRN Cooling Repair Ampoule", ing:["Aloe leaf water 60%", "Aloe PDRN", "10 types of hyaluronic acid", "Collagen water", "Adenosine"], line:"aloe", size:"30ml", price:null, img:"aloe-ampoule.jpg", img2:"aloe-ampoule-splash.jpg"},
+  "aloe-gelpad":    {name:"ALOE PDRN Cooling Gel Pad Mask", ing:["Aloe leaf water 14.7%", "Niacinamide 2%", "Adenosine 0.04%", "Aloe PDRN", "10 types of hyaluronic acid"], line:"aloe", size:"21ml", price:null, img:"aloe-gelpad-mask.jpg", img2:"aloe-gelpad-mask-sheet.jpg"},
+  "aloe-cream":     {name:"ALOE PDRN Cooling Repair Cream", ing:["Aloe leaf water 66%", "Collagen water 10%", "Aloe PDRN", "10 types of hyaluronic acid", "Adenosine"], line:"aloe", size:"50ml", price:null, img:"aloe-repair-cream.jpg", img2:"aloe-repair-cream-texture.jpg"}
 };
 // Every product has its own page, named after the product (tools/build-pages.js writes them from index.html):
 // "BANANA PDRN Conceal Eye Cream" -> banana-pdrn-conceal-eye-cream.html
 const slugOf = id => P[id].name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const pageOf = id => slugOf(id) + ".html";
+// Routines, products in the order of use. The brand's orders: skincare, then the Sun Primer, then the Conceal Eye Cream
+// ("Banana 2-step base"); ALOE PDRN toner, ampoule, gel pad mask, cream; CAFFEINE SHOT Bubble Serum, Toning Serum, eye cream.
 const BUNDLES = {
-  "rt-sobhiye":{items:["caf-booster","aloe-ampoule","banana-eye"], steps:["tone","hydrate","eyes"], price:null, img:"caffeine-booster.jpg", line:"banana"},
-  "rt-office": {items:["caf-booster","caf-serum","banana-eye"], steps:["tone","serum","eyes"], price:null, img:"caffeine-cups.jpg", line:"caf"},
-  "rt-beach":  {items:["aloe-mud","aloe-ampoule"], steps:["mask","cool"], price:null, img:"aloe-banner.jpg", line:"aloe"}
+  "rt-sobhiye":{items:["caf-booster","aloe-ampoule","banana-sun","banana-eye"], steps:["tone","hydrate","spf","eyes"], price:null, img:"caffeine-booster.jpg", line:"banana"},
+  "rt-office": {items:["caf-booster","caf-serum","banana-sun","banana-eye"], steps:["tone","serum","spf","eyes"], price:null, img:"caffeine-cups.jpg", line:"caf"},
+  "rt-beach":  {items:["aloe-toner","aloe-ampoule","aloe-gelpad","aloe-cream"], steps:["tone","cool","mask","cream"], price:null, img:"aloe-banner.jpg", line:"aloe"},
+  "rt-sahra":  {items:["caf-bubble","caf-serum","caf-eye"], steps:["foam","serum","eyes"], price:null, img:"caffeine-bubble-serum-foam.jpg", line:"caf"}
 };
+// One chapter per line on the home page: two products to start with, then a button that shows the whole line in the shop.
 const CHAPTERS = [
-  {key:"caf",   line:"caf",   img:"caffeine-booster.jpg", items:["caf-booster","caf-serum"]},
-  {key:"aloe",  line:"aloe",  img:"aloe-ampoule-splash.jpg", items:["aloe-ampoule","aloe-mud"], flip:true}
+  {key:"caf",    line:"caf",    img:"caffeine-booster.jpg", items:["caf-booster","caf-serum"]},
+  {key:"banana", line:"banana", img:"banana-sun-primer-duo.jpg", items:["banana-sun","banana-eye"], flip:true},
+  {key:"aloe",   line:"aloe",   img:"aloe-ampoule-splash.jpg", items:["aloe-ampoule","aloe-gelpad"]}
 ];
 const CITIES = [
   {id:"beirut", lat:33.8938, lon:35.5018},
@@ -102,27 +116,26 @@ en:{
   s_honey:"Bright natural beige, for light to medium skin", s_ginger:"Neutral tan beige, for medium to tan skin",
   s_caramel:"Warm sand beige, for tan skin", s_toffee:"Deep tan brown, for medium-deep skin. The deepest shade",
   add_shade:"Add {s} to bag", quiz_cta:"Or answer three quick questions", swap:"Not your shade? We swap it free within 14 days.",
-  ch_aloe_h:"Cool down after a day under the sun.", ch_aloe_p:"Cooling care with 60% aloe leaf water and aloe-derived PDRN, for skin that feels hot after a day outside.",
+  ch_aloe_h:"Cool down after a day under the sun.", ch_aloe_p:"Cooling care with aloe leaf water and aloe-derived PDRN, for skin that feels hot after a day outside.",
   ch_caf_h:"Your morning coffee, for skin.", ch_caf_p:"Caffeine and niacinamide for dull, tired-looking skin. Pairs well with a fenjan.",
   d_banana_eye:"Eye cream and light concealer in one step. Seven shades.", d_aloe_ampoule:"Watery cooling ampoule with 60% aloe leaf water.",
-  d_aloe_mud:"Wash-off cooling clay mask for warm skin.",
   d_caf_booster:"Watery first-step caffeine toner for dull-looking skin.", d_caf_serum:"Serum with caffeine, niacinamide and a vitamin C derivative.",
   b_viral:"900,000+ sold",
-  shop_h:"Shop shaishaishai", f_all:"All products", f_eye:"Eye", f_cool:"Cooling", f_wake:"Wake-up",
+  shop_h:"Shop shaishaishai", f_all:"All products",
   bs_kicker:"Official in Lebanon · Visage Cosmetics",
   bs_intro:"An anti-aging skincare brand from Seoul, made for life under the sun. As UV gets stronger and summers get hotter, shaishaishai makes care for skin aged by sun and heat.",
   bs_f1:"Founded in Seoul, 2020", bs_f2:"Sold at Olive Young in Korea and Sephora in Australia", bs_f3:"In Lebanon only through Visage Cosmetics",
   bs_lines:"Shop by line", bs_lines_al:"Show one line",
-  for_caf:"For dull, tired-looking skin", for_banana:"For the look of dark circles", for_aloe:"For skin that feels hot after a day outside",
+  for_caf:"For dull, tired-looking skin", for_banana:"For the look of dark circles and dull tone", for_aloe:"For skin that feels hot after a day outside",
   crumbs:"Breadcrumb", home:"Home", pdp_rt:"Use it in a routine", pdp_rt_all:"See all routines", pdp_more:"More from shaishaishai",
   pdp_verify:"How to check a product is genuine", shades_n:"{n} shades",
   ft_discover:"Discover", ft_care:"Customer care", ft_contact:"Contact", ft_wa:"WhatsApp us", ft_faq:"Questions & answers",
   ft_tryon:"Try a shade on live", ft_korea:"What Korea already knows",
   ft_dist_short:"Official exclusive distributor of shaishaishai in Lebanon",
-  shop_1:"1 product", shop_n:"{n} products", details:"View details", details_aria:"View details: {n}", k_banana_eye:"Tinted eye cream", k_aloe_ampoule:"Ampoule", k_aloe_mud:"Wash-off mask", k_caf_booster:"Toner", k_caf_serum:"Serum",
+  shop_1:"1 product", shop_n:"{n} products", details:"View details", details_aria:"View details: {n}", k_banana_eye:"Tinted eye cream", k_aloe_ampoule:"Ampoule", k_caf_booster:"Toner", k_caf_serum:"Serum",
   add:"Add", add_to_bag:"Add to bag",
   sun_h:"Sun Index", sun_p:"Live UV across Lebanon, and skin care to go with it.",
-  sun_note:"Skin care, not sun protection: none of these products contains SPF. Wear sunscreen, cover up and seek shade.",
+  sun_note:"Only the BANANA PDRN Tone Up Sun Primer is sun protection (SPF50+ PA++++). The rest is skin care. Cover up and seek shade too.",
   c_beirut:"Beirut", c_tripoli:"Tripoli", c_saida:"Saida", c_zahle:"Zahle", c_faraya:"Faraya",
   uv0:"Low", uv1:"Moderate", uv2:"High", uv3:"Very high", uv4:"Extreme",
   adv0:"Low UV right now. Enjoy being outside.", adv1:"Moderate. SPF 30+ on, hat and sunglasses, shady side at midday.", adv2:"High. Shade from 10:00 to 16:00. SPF 30+, hat, sunglasses.",
@@ -133,18 +146,37 @@ en:{
   sun_routine:"Skin care to pair with today's UV", add_all:"Add all to bag", share_sun:"Download today's card",
   sun_card:"UV {u} in {c} today.", sun_card2:"I'm in the shade.",
   rt_h:"Ready-made routines", rt_p:"Products that work together. Each routine shows what to use, when and how.",
-  rt_sobhiye:"Sobhiye, Every Morning", rt_sobhiye_d:"Tone, hydrate, SPF, conceal. Out the door.", rt_sobhiye_when:"Every morning, all year", rt_sobhiye_s1:"Wipe on with a soaked cotton pad, or pat in with your hands.", rt_sobhiye_s2:"Smooth over the whole face and let it absorb. Then your sunscreen.", rt_sobhiye_s3:"After your sunscreen: dot a tiny amount under each eye and pat to blend.", rt_sobhiye_note:"None of these has SPF. Sunscreen goes after the ampoule and before the tinted eye cream.",
-  rt_office:"Office in August", rt_office_d:"Wake up dull skin, hide the late night.", rt_office_when:"Weekday mornings, before sunscreen and makeup", rt_office_s1:"Wipe on with a soaked cotton pad, or pat in with your hands.", rt_office_s2:"After toner, spread a little along the skin's texture and let it absorb. Keep it away from the eyes.", rt_office_s3:"After your sunscreen: dot a tiny amount under each eye and pat to blend.", rt_office_note:"None of these has SPF. The toner has mild exfoliating acids, so sunscreen is a must: after the serum, before the eye cream.",
-  rt_beach:"After the Beach, Batroun", rt_beach_d:"Cool down and rehydrate after a day in the sun.", rt_beach_when:"Evening, after a day outdoors and after cleansing, on skin that is not sunburnt", rt_beach_s1:"Even layer on clean, patted-dry skin, away from eyes and lips. Rinse after 5 to 10 minutes.", rt_beach_s2:"Smooth over the whole face. Add a second coat where skin feels warm.", rt_beach_note:"Care for after the sun, not protection from it. Use the mask 2 to 3 evenings a week. Red, sore or peeling skin is sunburn: skip this and ask a pharmacist.",
+  rt_sobhiye:"Sobhiye, Every Morning", rt_sobhiye_d:"Tone, hydrate, SPF, conceal. Out the door.", rt_sobhiye_when:"Every morning, all year",
+  rt_sobhiye_s1:"Wipe on with a soaked cotton pad, or pat in with your hands.",
+  rt_sobhiye_s2:"Smooth over the whole face and let it absorb.",
+  rt_sobhiye_s3:"Last step of skincare: an even, generous layer over the face and neck.",
+  rt_sobhiye_s4:"Dot a tiny amount under each eye and pat to blend.",
+  rt_sobhiye_note:"The Sun Primer is the SPF here (SPF50+ PA++++), and it goes on before the tinted eye cream. Not waterproof: reapply after sweating, swimming or towel-drying.",
+  rt_office:"Office in August", rt_office_d:"Wake up dull skin, hide the late night.", rt_office_when:"Weekday mornings, before makeup",
+  rt_office_s1:"Wipe on with a soaked cotton pad, or pat in with your hands.",
+  rt_office_s2:"After toner, spread a little along the skin's texture and let it absorb. Keep it away from the eyes.",
+  rt_office_s3:"Last step of skincare: an even layer over the face and neck. Two thin layers sit better than one thick one.",
+  rt_office_s4:"Dot a tiny amount under each eye and pat to blend.",
+  rt_office_note:"The toner has mild exfoliating acids, so don't skip the Sun Primer. Not waterproof: reapply after sweating or towel-drying.",
+  rt_beach:"After the Beach, Batroun", rt_beach_d:"Four steps to cool down after a day in the sun.", rt_beach_when:"Evening, after a day outdoors and after cleansing, on skin that is not sunburnt",
+  rt_beach_s1:"Pat in with your hands, or wipe gently with a soaked cotton pad.",
+  rt_beach_s2:"Smooth over the whole face. Add a second coat where skin feels warm.",
+  rt_beach_s3:"Smooth on from the forehead down, away from the eyes and mouth. Remove after 10 to 20 minutes and pat in the rest.",
+  rt_beach_s4:"Finish with an even layer over the face, and a second coat where skin still feels warm.",
+  rt_beach_note:"Care for after the sun, not protection from it. Red, sore or peeling skin is sunburn: skip this and ask a pharmacist.",
+  rt_sahra:"After the Sahra, Mar Mikhael", rt_sahra_d:"Three steps before bed, for dull, tired-looking skin.", rt_sahra_when:"Every evening, after cleansing",
+  rt_sahra_s1:"Pump 2 to 3 times into your hand, spread the foam along the skin's texture and pat in.",
+  rt_sahra_s2:"Spread a little along the skin's texture and let it absorb. Keep it away from the eyes.",
+  rt_sahra_s3:"Last step: smooth a little around the eyes, outside the eye-socket bone, and let it absorb.",
+  rt_sahra_note:"2 to 3 evenings a week, add the CAFFEINE SHOT Vita C Toning Mask as extra care. Dry skin: finish with a cream.",
   
   
   
   add_routine:"Add routine", rt_named:"the {n} routine",
   pd_title:"Product details", pd_what:"What it is", pd_ing:"Key ingredients", pd_how:"How to use", pd_gtk:"Good to know",
   pd_pic:"Show picture {n}", notify_long:"Notify me on WhatsApp",
-  pt_banana_eye:"Tinted eye cream for daytime: 95% eye cream, 5% colour pigment.", how_banana_eye:"After skincare and sunscreen, dot a tiny amount under each eye, pat to blend and build in thin layers. Cleanse before bed.", gtk_banana_eye:"No SPF: apply it after your sunscreen. Contains fragrance, so patch test first. Coverage is light and buildable. Colour can transfer to bedding.",
+  pt_banana_eye:"Tinted eye cream for daytime: 95% eye cream, 5% colour pigment.", how_banana_eye:"After skincare and sunscreen, dot a tiny amount under each eye, pat to blend and build in thin layers. Cleanse before bed.", gtk_banana_eye:"No SPF: apply it after your sunscreen, such as the BANANA PDRN Tone Up Sun Primer. Contains fragrance, so patch test first. Coverage is light and buildable. Colour can transfer to bedding.",
   pt_aloe_ampoule:"Lightweight, watery ampoule: the first step after cleansing or toner.", how_aloe_ampoule:"Smooth over the face after cleansing. Add a second coat where skin feels warm. On first use, lift off the aluminium seal carefully and fit the nozzle cap.", gtk_aloe_ampoule:"No SPF. Avoid the eyes. Not for broken skin. Store out of direct sunlight.",
-  pt_aloe_mud:"Wash-off cooling clay mask, used after cleansing and before toner or serum.", how_aloe_mud:"Pat the cleansed face dry, apply an even layer, leave for 5 to 10 minutes, then rinse with lukewarm water.", gtk_aloe_mud:"Use 2 to 3 times a week. Not for sunburnt or broken skin. Avoid the eye and lip area. Use within 12 months of opening.",
   pt_caf_booster:"Watery first-step toner, used right after cleansing, morning or evening.", how_caf_booster:"Soak a cotton pad and wipe along the skin's texture, or pat in with your hands. Follow with serum.", gtk_caf_booster:"Has mild exfoliating acids: wear sunscreen by day. Can be kept in the fridge and used cold; do not freeze. Contains fragrance and caramel colour. Keep out of the eyes.",
   pt_caf_serum:"Serum for morning and evening, after toner.", how_caf_serum:"Take a small amount with the dropper, spread along the skin's texture and let it absorb. Close the cap tightly.", gtk_caf_serum:"Contains fragrance. Avoid the eyes.",
   step_tone:"Tone", step_serum:"Serum", step_eyes:"Eyes", step_mask:"Mask", step_cool:"Cool", step_hydrate:"Hydrate",
@@ -245,11 +277,46 @@ en:{
   pv_note:"Ordering opens soon. Tap Notify me and we'll message you on WhatsApp when it does.",
   as_del:"Delivery across Lebanon: Beirut next day, elsewhere 1–3 days. {f}, free from {m}.",
   as_pay:"Pay cash on delivery or with Whish.", as_ret:"Unopened? Return it within 14 days.",
-  m_help:"Help & delivery", mk_caf:"Toner & serum", mk_banana:"Eye cream · 7 shades", mk_aloe:"Ampoule & mask",
+  m_help:"Help & delivery", mk_caf:"Toner, serums, mask, eye cream", mk_banana:"SPF50+ sun primer, eye cream in 7 shades", mk_aloe:"Toner, ampoule, mask, cream",
   trk_whish:"Waiting for your Whish payment. We sent the request on WhatsApp.",
   vto_save:"Save photo", quiz_back:"Back", prices_wait:"Getting the shop's prices… If this takes long, check your connection and open the bag again.",
   m_shade:"3 questions or live try-on", m_shop:"All {n} products", m_rt:"Products that work together", m_sun:"Today's UV in your city",
-  m_verify:"Check the seal code on a box", m_story:"Why shaishaishai, and why Lebanon", m_help_s:"Delivery, payment and questions"
+  m_verify:"Check the seal code on a box", m_story:"Why shaishaishai, and why Lebanon", m_help_s:"Delivery, payment and questions",
+  // eleven products (23 Dec). Sources: the brand's Korean store (shaishaishai.kr, product pages and their FAQ) and
+  // US store (shaishaishai.shop), read 22–23 Dec 2026, and the names printed on the packs.
+  ch_all:"See all {n} {l} products",
+  ch_banana_h:"The banana two-step base.",
+  ch_banana_p:"Step one, the Tone Up Sun Primer: SPF50+ PA++++, a light banana-yellow tone-up and a soft, dry-touch finish. Step two, the Conceal Eye Cream for the look of dark circles. A no-makeup look, done.",
+  ch_banana_alt:"Tube of BANANA PDRN Tone Up Sun Primer resting on BANANA PDRN Conceal Eye Cream and a banana slice",
+  step_spf:"SPF", step_cream:"Cream", step_foam:"Foam", u_spf:"SPF", sun_routine_hot:"SPF now, and skin care for tonight",
+  d_banana_sun:"SPF50+ PA++++ sunscreen, primer and tone-up in one step.", k_banana_sun:"Sun primer",
+  pt_banana_sun:"Sunscreen, primer and tone-up in one, for the last step of morning skincare. A light banana-yellow cream in one shade that goes on moist and dries to a soft, dry-touch finish.",
+  how_banana_sun:"As the last step of skincare, spread an even, generous layer over the face and neck. Go over areas with visible pores or fine lines once more. Two thin layers sit better than one thick one. Need coverage? Add the Conceal Eye Cream on top.",
+  gtk_banana_sun:"Not waterproof: reapply after sweating, swimming or towel-drying. It evens out the look of skin tone but doesn't cover spots or dark circles. One light-yellow shade, most natural on light to medium skin. Contains fragrance. Use within 12 months of opening.",
+  d_aloe_toner:"Watery first-step toner, light enough for oily skin.", k_aloe_toner:"Toner",
+  pt_aloe_toner:"A clear green, watery toner (pH 5.4) for the first step after cleansing, morning and evening. Light and non-sticky.",
+  how_aloe_toner:"Pour a little into your hands, smooth it on along the skin's texture and pat in. Or soak a cotton pad and wipe gently. Layer it where skin looks shiny or feels warm. Follow with serum or cream.",
+  gtk_aloe_toner:"No added fragrance, no ethanol. Light enough for oily skin, but it hasn't been tested for oil or pore control. Dry skin: follow with a moisturiser. Keep out of the eyes. Use within 12 months of opening.",
+  d_aloe_gelpad:"Cooling sheet mask for skin that feels hot and dry.", k_aloe_gelpad:"Sheet mask",
+  pt_aloe_gelpad:"A thick, gel-like cellulose sheet soaked in a clear green essence: one single-use pouch, 21 ml of essence. In a test of 22 women with dry skin, skin warmed with infrared light was 7.46°C cooler after 10 minutes under the mask; skin without the mask cooled by 1.53°C in the same time.",
+  how_aloe_gelpad:"After cleansing and toner, tap the pouch a few times, unfold the sheet and smooth it on from the forehead down, away from the eyes and mouth. Remove after 10 to 20 minutes and pat in the rest of the essence. At night, finish with cream.",
+  gtk_aloe_gelpad:"Single use: use it as soon as the pouch is open, and don't sleep in it. Not for broken skin. Sunburn with blisters needs a doctor, not a mask. Contains fragrance. Keep at room temperature, away from heat, cold and direct sun.",
+  d_caf_bubble:"Foaming first-step serum with niacinamide 5% and caffeine 1.8%.", k_caf_bubble:"Bubble serum",
+  pt_caf_bubble:"A clear yellow serum that comes out of the pump as fine foam and turns back into liquid as you spread it: the first step after cleansing, morning or evening. Made with sea buckthorn water instead of plain water. In a test of 22 women with dry skin, measured cheek surface hydration was 145.74% higher after one use than before use (no untreated comparison).",
+  how_caf_bubble:"After cleansing, pump 2 to 3 times into your hand, spread the foam along the skin's texture and pat in. Layer it 2 to 3 times where you want more. Follow with serum, then cream.",
+  gtk_caf_bubble:"Not a vitamin C serum: the “Vita” in its name is the sea buckthorn (vitamin tree) water it's made with. No SPF: in the morning, finish with sunscreen. Contains fragrance. You can use it on the body too. Sensitive skin: test it on the inner arm first. Use within 12 months of opening.",
+  d_caf_mask:"Sheet mask with niacinamide 2% and caffeine 1.8%, for dull-looking skin.", k_caf_mask:"Sheet mask",
+  pt_caf_mask:"One soft microfibre sheet soaked in 25 ml of essence, for skin that looks dull and uneven: niacinamide 2% and caffeine 1.8%, with glutathione and the Vita 10 Complex (10 vitamin-related ingredients). The sheet clings closely and stays moist for 20 minutes.",
+  how_caf_mask:"After cleansing and toner, unfold the sheet and smooth it over the face, away from the eyes and mouth. Remove after 15 to 20 minutes and pat in the rest of the essence. Use it 2 to 3 times a week, on top of your routine.",
+  gtk_caf_mask:"One sheet per pouch, for one use. Contains fragrance. Keep it away from the eyes and mouth.",
+  d_caf_eye:"Untinted night eye cream with caffeine 1.8% and niacinamide 2%.", k_caf_eye:"Eye cream",
+  pt_caf_eye:"A thick, untinted eye cream for the last step of evening skincare: caffeine 1.8%, niacinamide 2% and adenosine 0.04% in a moisturising base with panthenol. Same formula as the CAFFEINE SHOT Collagen Eye Cream: the brand is renaming it, so the tube may still say Collagen Eye Cream.",
+  how_caf_eye:"At night, as the last step, smooth a little around the eyes and let it absorb. In the morning, pat in a rice-grain amount, let it sink in, then sunscreen. You can also use it around the mouth, between the brows and on smile lines.",
+  gtk_caf_eye:"No SPF. No tint, so it doesn't cover dark circles: the brand pairs it with the BANANA PDRN Conceal Eye Cream, Banana by day and this one at night. No fragrance or colourants; contains silicones. Sensitive eyes: test it behind the ear first, and keep it outside the eye-socket bone.",
+  d_aloe_cream:"Light cooling gel-cream for skin that feels hot, morning and night.", k_aloe_cream:"Gel-cream",
+  pt_aloe_cream:"A light, white gel-cream made with aloe leaf water (66%) in place of most of the water, plus collagen water and aloe-derived PDRN, for the cream step, morning and evening. In a test of 21 women with dry skin, facial skin warmed with infrared light was 4.00°C cooler right after one application; the untreated side cooled by 0.78°C in the same time.",
+  how_aloe_cream:"After toner, smooth an even layer over the face and let it absorb. Add a second coat where skin feels warm. For extra care at night, apply a thicker layer, like a sleeping mask. Before makeup, give it 1 to 2 minutes to sink in.",
+  gtk_aloe_cream:"No SPF: in the morning, sunscreen goes on top. Contains fragrance (green floral). No ethanol, silicones, mineral oil or parabens. Not for broken skin; sunburn with blisters needs a doctor, not a cream. Sensitive skin: test it behind the ear or on the inner arm first."
 }
 };
 
@@ -542,6 +609,7 @@ function renderChapters(){
           <h2>${esc(t("ch_"+c.key+"_h"))}</h2>
           <p class="lede">${esc(t("ch_"+c.key+"_p"))}</p>
           <div class="minis">${c.items.map(id => mini(id)).join("")}</div>
+          ${lineCount(c.line) > c.items.length ? `<button class="textlink ch-all" data-action="filter" data-f="${c.line}" data-go="shop"><span>${esc(t("ch_all", {n: lineCount(c.line), l: LINE_NAME[c.line]}))}</span><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>` : ""}
           ${has("ch_"+c.key+"_note") ? `<p class="ch-note">${esc(t("ch_"+c.key+"_note"))}</p>` : ""}
         </div>
       </div>
@@ -549,19 +617,21 @@ function renderChapters(){
 }
 // The shaishaishai section of the shop: one tile per line (a tile shows that line only; pressing it again shows all),
 // then the product cards. Each card links to the product's own page.
+const lineCount = line => Object.keys(P).filter(id => P[id].line === line).length;
 function renderShop(){
   if (!$("#grid")) return;
-  const count = cat => Object.keys(P).filter(id => P[id].cat === cat).length;
   $("#lineTiles").innerHTML = LINE_ORDER.map(line => {
-    const cat = LINE_CAT[line], first = Object.keys(P).find(id => P[id].line === line), n = count(cat);
-    return `<button class="bs-line" data-action="filter" data-f="${S.filter === cat ? "all" : cat}" aria-pressed="${S.filter === cat}" style="--tint:${LINES[line].tint}; --dot:${LINES[line].dot}">
-      <span class="bs-line-img"><img src="assets/${P[first].img}" alt="" loading="lazy" width="600" height="600"></span>
+    const n = lineCount(line);
+    return `<button class="bs-line" data-action="filter" data-f="${S.filter === line ? "all" : line}" aria-pressed="${S.filter === line}" style="--tint:${LINES[line].tint}; --dot:${LINES[line].dot}">
+      <span class="bs-line-img"><img src="assets/${LINES[line].tile}" alt="" loading="lazy" width="600" height="600"></span>
       <span class="bs-line-txt"><b>${LINE_NAME[line]}</b><span>${esc(t("for_" + line))}</span><small>${esc(t(n === 1 ? "shop_1" : "shop_n", {n}))}</small></span>
     </button>`;
   }).join("");
-  const ids = Object.keys(P).filter(id => S.filter==="all" || P[id].cat===S.filter);
+  const ids = Object.keys(P).filter(id => S.filter === "all" || P[id].line === S.filter);
   $("#shopCount").textContent = t(ids.length === 1 ? "shop_1" : "shop_n", {n: ids.length});
-  $("#chips").innerHTML = `<button class="chip" data-action="filter" data-f="all" aria-pressed="${S.filter === "all"}">${esc(t("f_all"))}</button>`;
+  // All products, then one chip per line, next to the grid (the line tiles above do the same)
+  $("#chips").innerHTML = [["all", t("f_all")], ...LINE_ORDER.map(l => [l, LINE_NAME[l]])].map(([f, label]) =>
+    `<button class="chip" data-action="filter" data-f="${f}" aria-pressed="${S.filter === f}">${esc(label)}</button>`).join("");
   $("#grid").innerHTML = ids.map(cardHTML).join("");
 }
 function cardHTML(id){
@@ -600,7 +670,7 @@ function renderProductPage(){
   const id = PAGE_PRODUCT; if (!id || !$("#pdTop")) return;
   const p = P[id], key = id.replace(/-/g, "_"), sh = shadeById(S.shade), shade = p.shades ? sh.id : null;
   const row = (label, html) => `<div><dt>${esc(t(label))}</dt><dd>${html}</dd></div>`;
-  const lineHref = HOME + (p.line === "banana" ? "#shade" : "#line-" + p.line);
+  const lineHref = HOME + "#line-" + p.line;
   // pictures: the pack shot first, then the second photo
   const pics = [p.img, p.img2].filter(Boolean);
   const shown = Math.min(S.pdPic || 0, pics.length - 1);
@@ -648,9 +718,11 @@ function renderProductPage(){
   if ($("#pdRt")) $("#pdRt").innerHTML = rts.length ? `
     <div class="sec-head"><h2>${esc(t("pdp_rt"))}</h2><a class="textlink" href="${HOME}#routines">${esc(t("pdp_rt_all"))}</a></div>
     <div class="routines">${rts.map(rid => routineHTML(rid, id)).join("")}</div>` : "";
+  // the rest of the same line first, then the other lines
+  const others = Object.keys(P).filter(x => x !== id);
   if ($("#pdMore")) $("#pdMore").innerHTML = `
     <div class="sec-head"><h2>${esc(t("pdp_more"))}</h2></div>
-    <div class="grid">${Object.keys(P).filter(x => x !== id).map(cardHTML).join("")}</div>`;
+    <div class="grid">${[...others.filter(x => P[x].line === p.line), ...others.filter(x => P[x].line !== p.line)].map(cardHTML).join("")}</div>`;
   // Phones: a slim bar at the bottom keeps the buy button in reach while the page's own button is off screen.
   let bar = $("#pdpBar");
   if (!bar){
@@ -716,16 +788,17 @@ function routineHTML(id, here){
 const uvLevel = u => u < 3 ? 0 : u < 6 ? 1 : u < 8 ? 2 : u < 11 ? 3 : 4;
 const UV_COLORS = [["#E6F2EA","#1F6F43"],["#FBF5D9","#7A5B00"],["#FCEBD3","#8A4B00"],["#FBE3DC","#9B2C12"],["#F3E1F0","#6B1F63"]];
 // Per UV level: the products in order of use, each with a short label. No leave-on exfoliant (the CAFFEINE SHOT
-// toner has PHA) from "high" up; from "very high" the set is for the evening, after cleansing.
-// None of these is sun protection (the page says so next to them).
+// toner has PHA) from "high" up; from "very high" the set is for the evening, after cleansing (the brand's order:
+// ampoule, gel pad mask, cream). While the sun is up at "very high" and above, the Sun Primer comes first (sunState).
+// Only the Sun Primer is sun protection (the note next to the set says so).
 const UV_ROUTINE = [
   [["caf-booster","step_tone"],["caf-serum","step_serum"],["aloe-ampoule","step_hydrate"]],
-  [["aloe-ampoule","u_morning"],["caf-serum","step_serum"],["banana-eye","u_after_spf"]],
-  [["aloe-ampoule","u_morning"],["banana-eye","u_after_spf"],["aloe-mud","u_tonight"]],
-  [["aloe-mud","step_mask"],["aloe-ampoule","step_cool"]],
-  [["aloe-mud","step_mask"],["aloe-ampoule","step_cool"]]
+  [["aloe-ampoule","u_morning"],["banana-sun","u_spf"],["banana-eye","u_after_spf"]],
+  [["banana-sun","u_spf"],["banana-eye","u_after_spf"],["aloe-gelpad","u_tonight"]],
+  [["aloe-ampoule","step_cool"],["aloe-gelpad","step_mask"],["aloe-cream","step_cream"]],
+  [["aloe-ampoule","step_cool"],["aloe-gelpad","step_mask"],["aloe-cream","step_cream"]]
 ];
-const UV_LOW_AM = [["caf-booster","step_tone"],["aloe-ampoule","step_hydrate"],["banana-eye","u_after_spf"]];   // low UV, before noon: the morning order
+const UV_LOW_AM = [["caf-booster","step_tone"],["aloe-ampoule","step_hydrate"],["banana-sun","u_spf"],["banana-eye","u_after_spf"]];   // low UV, before noon: the morning order
 function estUV(city, d=new Date()){
   const a = solar(d, city.lat, city.lon).alt;
   return a <= 0 ? 0 : Math.round(12.5 * Math.pow(Math.sin(a*Math.PI/180), 2.4) * 10) / 10;
@@ -816,11 +889,13 @@ function sunState(){
   // after sunset the products follow the day's peak, so a scorching day does not end on the everyday set
   const peak = data.max != null ? uvLevel(Math.round(data.max)) : 0;
   const setLvl = sunUp ? lvl : (peak >= 3 ? peak : 0), morning = sunUp && lvl === 0 && +fmtTime(now).slice(0, 2) < 12;
-  return {city, now, data, u, lvl, rise, set, sunUp, setLvl, routine: morning ? UV_LOW_AM : UV_ROUTINE[setLvl]};
+  const hot = sunUp && lvl >= 3;    // very high or extreme right now: SPF first, then tonight's care
+  return {city, now, data, u, lvl, rise, set, sunUp, setLvl, hot,
+    routine: morning ? UV_LOW_AM : hot ? [["banana-sun","u_spf"], ...UV_ROUTINE[lvl]] : UV_ROUTINE[setLvl]};
 }
 function renderSun(){
   if (!$("#uvNum")) return;
-  const {city, now, data, u, lvl, rise, set, sunUp, setLvl, routine} = sunState();
+  const {city, now, data, u, lvl, rise, set, sunUp, setLvl, hot, routine} = sunState();
   $("#cities").innerHTML = CITIES.map(c => `<button class="chip" data-action="city" data-c="${c.id}" aria-pressed="${c.id===S.city}">${esc(t("c_"+c.id))}</button>`).join("");
   $("#uvNum").textContent = u;
   const L = $("#uvLvl"); L.style.background = UV_COLORS[lvl][0]; L.style.color = UV_COLORS[lvl][1];
@@ -844,7 +919,7 @@ function renderSun(){
   }
   $("#arcTitle").textContent = t("arc_sr", {c: t("c_"+city.id), r: rise ? fmtTime(rise) : "–", s: set ? fmtTime(set) : "–"});
   $("#uvSr").textContent = t("uv_sr", {u, l: t("uv"+lvl)});
-  $("#sunRoutineLabel").textContent = t(setLvl >= 3 ? "sun_routine_night" : "sun_routine");
+  $("#sunRoutineLabel").textContent = t(hot ? "sun_routine_hot" : setLvl >= 3 ? "sun_routine_night" : "sun_routine");
   $("#sunMinis").innerHTML = routine.map(([id, label]) => mini(id, label)).join("");
   $('[data-action="add-sun-routine"]').hidden = !routine.every(([id]) => buyable(id, P[id].shades ? S.shade : null));
 }
@@ -1716,7 +1791,7 @@ function renderStatic(){
     mk(HOME + "#shade", t("nav_shade"), t("m_shade"), "#F4C842"),
     mk(HOME + "#shop", t("cta_shop"), t("m_shop", {n: Object.keys(P).length}), "#161714"),
     mk(HOME + "#line-caf", "CAFFEINE SHOT", t("mk_caf"), "#EB8E0D"),
-    mk(pageOf("banana-eye"), "BANANA PDRN", t("mk_banana"), "#F4C842"),
+    mk(HOME + "#line-banana", "BANANA PDRN", t("mk_banana"), "#F4C842"),
     mk(HOME + "#line-aloe", "ALOE PDRN", t("mk_aloe"), "#9FB5A4"),
     mk(HOME + "#routines", t("rt_h"), t("m_rt"), "#EB8E0D"),
     mk(HOME + "#sun", t("nav_sun"), t("m_sun"), "#E7FCC6"),
@@ -1802,9 +1877,15 @@ document.addEventListener("click", e => {
       ids.forEach(id => addItem(id, P[id].shades ? S.shade : null));
       fly(el, "#F4C842"); toast(t("routine_added")); break; }
     case "filter": {
-      const fromTile = !!el.closest(".bs-line");
-      S.filter = el.dataset.f; renderShop();
-      if (fromTile){
+      const f = el.dataset.f; if (f !== "all" && !LINE_ORDER.includes(f)) break;
+      const fromTile = !!el.closest(".bs-line"), go = el.dataset.go === "shop";
+      S.filter = f; renderShop();
+      if (go){
+        // "See all" in a line chapter: down to the shop, showing that line
+        const bar = $(".bs-bar"), c = $("#shopCount");
+        bar && bar.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+        if (c){ if (!c.hasAttribute("tabindex")) c.setAttribute("tabindex", "-1"); c.focus({preventScroll:true}); }
+      } else if (fromTile){
         // a line tile in the brand section: show the products it picked, and say how many
         const g = $("#grid"), bar = $(".bs-bar"), c = $("#shopCount");
         if (g && bar && g.getBoundingClientRect().top > innerHeight * 0.55) bar.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});

@@ -19,7 +19,7 @@ const FRAMED = (() => {
 })();
 const SHOP = "Visage Cosmetics";         // the shop's own name; "shaishaishai" is the brand it distributes
 const BRAND = "shaishaishai";            // shown above every product name (search engines and shoppers look for the brand first, as on Sephora)
-const brandTag = () => `<span class="brand-tag">${BRAND}</span>`;
+const brandTag = () => `<span class="brand-tag">${BRAND}</span> `;   // the space keeps "shaishaishai" and the name apart for screen readers
 const LEGAL = CFG.legalPages === true;   // privacy / terms / returns pages are published and can be linked
 // Defaults below are replaced by the live catalog (prices, fees, stock) when the back end is connected.
 let FREE_DELIVERY = 50;               // USD threshold
@@ -109,7 +109,7 @@ en:{
   d_caf_booster:"Watery first-step caffeine toner for dull-looking skin.", d_caf_serum:"Serum with caffeine, niacinamide and a vitamin C derivative.",
   b_viral:"900,000+ sold",
   shop_h:"Shop shaishaishai", f_all:"All products", f_eye:"Eye", f_cool:"Cooling", f_wake:"Wake-up",
-  bs_kicker:"The official store in Lebanon",
+  bs_kicker:"Official in Lebanon · Visage Cosmetics",
   bs_intro:"An anti-aging skincare brand from Seoul, made for life under the sun. As UV gets stronger and summers get hotter, shaishaishai makes care for skin aged by sun and heat.",
   bs_f1:"Founded in Seoul, 2020", bs_f2:"Sold at Olive Young in Korea and Sephora in Australia", bs_f3:"In Lebanon only through Visage Cosmetics",
   bs_lines:"Shop by line", bs_lines_al:"Show one line",
@@ -139,7 +139,7 @@ en:{
   
   
   
-  add_routine:"Add routine", rt_named:"the *{n}* routine",
+  add_routine:"Add routine", rt_named:"the {n} routine",
   pd_title:"Product details", pd_what:"What it is", pd_ing:"Key ingredients", pd_how:"How to use", pd_gtk:"Good to know",
   pd_pic:"Show picture {n}", notify_long:"Notify me on WhatsApp",
   pt_banana_eye:"Tinted eye cream for daytime: 95% eye cream, 5% colour pigment.", how_banana_eye:"After skincare and sunscreen, dot a tiny amount under each eye, pat to blend and build in thin layers. Cleanse before bed.", gtk_banana_eye:"No SPF: apply it after your sunscreen. Contains fragrance, so patch test first. Coverage is light and buildable. Colour can transfer to bedding.",
@@ -151,7 +151,7 @@ en:{
   vf_h:"Is it the real thing?", vf_p:"Every box we import carries a numbered seal. Scan the QR on the box or type the code here.",
   vf_label:"Seal code", vf_btn:"Check", vf_demo:"Try the demo code",
   vf_ok:"Genuine. Imported by Visage Cosmetics, official distributor.", vf_prod:"Product", vf_batch:"Batch", vf_imp:"Imported",
-  vf_bad:"We don't recognise this code.", vf_bad2:"Check for typos. Still failing? Tell us where you bought it.", vf_report:"Report on WhatsApp",
+  vf_bad:"We don't recognise this code.", vf_bad2:"Check for typos: codes start with LB- and have 8 letters and numbers. Still failing? Hold off using it and tell us where you bought it.", vf_report:"Report on WhatsApp",
   vf_empty:"Type the code printed under the QR seal.",
   kr_h:"What Korea already knows.", kr_s1:"banana conceal eye creams sold since 2021", kr_s3:"the year it reached Olive Young stores across Korea",
   kr_love:"What people love", kr_l1:"Hydrating, absorbs fast, fresh finish", kr_l2:"Natural-looking coverage under the eyes", kr_l3:"Comfortable on the skin for most reviewers", kr_l4:"Makeup sits well on top",
@@ -188,12 +188,12 @@ en:{
   pay_cod:"Cash on delivery", pay_cod_d:"Pay the courier in USD cash when it arrives.", pay_whish:"Whish", pay_whish_d:"Pay from your Whish wallet. We'll send the request on WhatsApp.", accepts:"We accept",
   place:"Place order · {t}",
   e_name:"Enter your full name.", e_phone:"Enter a Lebanese number, like 03 123 456.", e_gov:"Choose a governorate.", e_area:"Tell us your area or town.", e_street:"Add the street and building.",
-  done_h:"Order received", done_p:"We'll confirm on WhatsApp before dispatch. Pay the courier in cash on arrival.", done_p_whish:"We'll send your Whish payment request on WhatsApp. Your order ships once it's paid.", done_eta:"Expected delivery: {e}", done_ref:"Order {r}",
-  done_wa:"Confirm on WhatsApp", keep:"Keep browsing",
+  done_h:"Order received", done_p:"We'll message you on WhatsApp to confirm before dispatch (Mon–Sat, 10:00–19:00). Nothing else to do: pay the courier in cash on arrival.", done_p_whish:"We'll send your Whish payment request on WhatsApp (Mon–Sat, 10:00–19:00). Your order ships once it's paid.", done_eta:"Expected delivery: {e}", done_ref:"Order {r}",
+  done_wa:"Questions? WhatsApp us", keep:"Keep browsing",
   added:"Added to bag", view_bag:"View bag", routine_added:"Routine added to bag",
   quiz_title:"Find your shade", q_of:"Question {i} of 3",
   qa1:"Which is closest to the skin around your eyes?", qa2:"How much do you want to cover?", qa3:"What do you mostly see under your eyes?",
-  o_d0:"Fair", o_d1:"Light", o_d2:"Light to medium", o_d3:"Medium", o_d4:"Medium to tan", o_d5:"Tan", o_d6:"Medium-deep or deeper", o_cov0:"A little: I just want to look fresher", o_cov1:"Dark circles", o_cov2:"Deep dark circles", r_cov0:"One thin layer is enough.", r_cov1:"Build two thin layers where it's darkest.", r_cov2:"Two thin layers, then a little concealer on top if you want more.",
+  o_d0:"Fair", o_d1:"Light", o_d2:"Light to medium", o_d3:"Medium", o_d4:"Medium to tan", o_d5:"Tan", o_d6:"Medium-deep or deeper", o_cov0:"A little: I just want to look fresher", o_cov1:"Dark circles", o_cov2:"Deep dark circles", r_cov0:"One thin layer is enough.", r_cov1:"Where it's darkest, add a second thin layer.", r_cov2:"Two thin layers, then a little concealer on top if you want more.",
   
   
   o_blue:"Blue or purple shadows", o_brown:"Brown shadows", o_tired:"Not much, just tired",
@@ -212,7 +212,7 @@ en:{
   vto_canvas:"Preview of the shade under your eyes",
   wa_msg_order:"Hello Visage Cosmetics, I'd like to order:", wa_msg_verify:"Hello Visage Cosmetics, this seal code didn't verify: {c}. I bought it from: ",
   wa_msg_help:"Hello Visage Cosmetics, I have a question: ",
-  wa_msg_confirm_live:"Hello Visage Cosmetics, confirming my order {r} ({t}).",
+  wa_msg_confirm_live:"Hello Visage Cosmetics, about my order {r} ({t}): ",
   wa_msg_notify:"Hello Visage Cosmetics, please let me know when *{n}* is available. Thank you.",
   wa_name:"Name", wa_phone:"Phone", wa_addr:"Address", wa_land:"Landmark",
   wa_deliver:"Deliver to", wa_area:"Area", wa_floor:"Floor", wa_thanks:"Thank you.",
@@ -239,7 +239,17 @@ en:{
   vf_void:"It has been cancelled. Tell us where you bought it and we'll take it from there.",
   vf_void_h:"This code is no longer valid.",
   vf_err:"We couldn't check the code right now. Please try again.",
-  consent_txt:"We use cookies to measure visits and improve our ads.", consent_yes:"Accept", consent_no:"No thanks"
+  consent_txt:"We use cookies to measure visits and improve our ads.", consent_yes:"Accept", consent_no:"No thanks",
+  // after usability testing (23 Dec)
+  skip:"Skip to content", undo:"Undo", removed:"Removed {n}.", last_order:"Your last order: {r}",
+  pv_note:"Ordering opens soon. Tap Notify me and we'll message you on WhatsApp when it does.",
+  as_del:"Delivery across Lebanon: Beirut next day, elsewhere 1–3 days. {f}, free from {m}.",
+  as_pay:"Pay cash on delivery or with Whish.", as_ret:"Unopened? Return it within 14 days.",
+  m_help:"Help & delivery", mk_caf:"Toner & serum", mk_banana:"Eye cream · 7 shades", mk_aloe:"Ampoule & mask",
+  trk_whish:"Waiting for your Whish payment. We sent the request on WhatsApp.",
+  vto_save:"Save photo", quiz_back:"Back", prices_wait:"Getting the shop's prices… If this takes long, check your connection and open the bag again.",
+  m_shade:"3 questions or live try-on", m_shop:"All {n} products", m_rt:"Products that work together", m_sun:"Today's UV in your city",
+  m_verify:"Check the seal code on a box", m_story:"Why shaishaishai, and why Lebanon", m_help_s:"Delivery, payment and questions"
 }
 };
 
@@ -247,7 +257,10 @@ en:{
 const PREVIEW_COPY = {
   vf_p:"Every box we import will carry a numbered seal. You'll scan its QR or type the code here.",
   a1:"Every box will carry our numbered QR seal. From our first shipment, scan it or enter the code under Verify. If a code doesn't check out, tell us where you bought it.",
-  st_p2:"Few places live under the sun like Lebanon does. So we at Visage Cosmetics are bringing the brand here, officially and exclusively, with every box traceable from Seoul to your door."
+  st_p2:"Few places live under the sun like Lebanon does. So we at Visage Cosmetics are bringing the brand here, officially and exclusively, with every box traceable from Seoul to your door.",
+  // prices and delivery fees stay off the site until the official launch
+  a2:"Once ordering opens: cash in USD to the courier when your order arrives, or with Whish from your Whish wallet. We'll confirm every order on WhatsApp before it leaves.",
+  a3:"Once ordering opens: Beirut next day, Mount Lebanon and Keserwan-Jbeil 1–2 days, other governorates 2–3 days."
 };
 
 /* ============ STATE + STORAGE ============ */
@@ -294,6 +307,8 @@ const WHISH_MARK = CFG.whishLogo === true
   ? `<span class="paymark" title="Whish"><img src="assets/payments/whish.svg" alt="Whish"></span>`
   : `<span class="paymark paymark--text" title="Whish"></span>`;
 const ICON_WA = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l1.3-3.9A8 8 0 1112 20a8 8 0 01-4.1-1.1L4 20z"/></svg>';
+// "Notify me" links open WhatsApp: the icon says so before the tap (testers missed it without)
+const waBtn = (cls, href, aria, label) => `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${esc(href)}" aria-label="${esc(aria)}">${ICON_WA}<span>${esc(label)}</span></a>`;
 // A product or routine can be bought once it has a confirmed price (and, with the back end, is in stock).
 const priced = id => { const x = P[id] || BUNDLES[id]; return !!x && typeof x.price === "number" && isFinite(x.price); };
 const priceTag = id => priced(id)
@@ -482,11 +497,13 @@ function reveals(){
 }
 
 /* ============ RENDER: SHADE FINDER ============ */
+// Every shade picker is a radio group: only the chosen shade is a Tab stop, the arrow keys move between shades.
+const swTab = id => id === S.shade ? "0" : "-1";
 function renderShade(animate){
   if (!$("#swatches")) return;
   const sh = shadeById(S.shade);
   $("#swatches").innerHTML = SHADES.map(s =>
-    `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
+    `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" tabindex="${swTab(s.id)}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
   $("#shadeDesc").innerHTML = `<strong>${sh.name}</strong> · ${esc(t("s_"+sh.id))}`;
   $("#shadePrice").innerHTML = priceTag("banana-eye");
   $("#shadeBuy").innerHTML = shadeCta(sh, "btn");
@@ -549,11 +566,11 @@ function renderShop(){
 }
 function cardHTML(id){
     const p = P[id], key = id.replace(/-/g, "_"), shade = p.shades ? S.shade : null;
-    const dots = p.shades ? `<div class="mini-dots" role="radiogroup" aria-label="${esc(t("al_shade_card"))}">${SHADES.map(s=>`<button role="radio" aria-checked="${s.id===S.shade}" aria-label="${s.name}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"></button>`).join("")}</div>
+    const dots = p.shades ? `<div class="mini-dots" role="radiogroup" aria-label="${esc(t("al_shade_card"))}">${SHADES.map(s=>`<button role="radio" aria-checked="${s.id===S.shade}" tabindex="${swTab(s.id)}" aria-label="${s.name}" title="${s.name}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"></button>`).join("")}</div>
       <p class="card-shade">${esc(t("shade_l"))}: <strong>${shadeById(S.shade).name}</strong></p>` : "";
     const ask = p.shades ? `${p.name} (${shadeById(S.shade).name})` : p.name;
     const buy = !priced(id)
-      ? `<a class="btn btn--sm" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(ask))}" aria-label="${esc(t("notify_aria", {n: ask}))}">${esc(t("notify"))}</a>`
+      ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
       : isOut(id, shade)
       ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
       : `<button class="btn btn--sm" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: p.name}))}">${esc(t("add_to_bag"))}</button>`;
@@ -590,10 +607,13 @@ function renderProductPage(){
   // the eye cream's button always names the chosen shade (shadeCta); other products add or notify as usual
   const buy = p.shades ? shadeCta(sh, "btn btn--block")
     : !priced(id)
-    ? `<a class="btn btn--block" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(p.name))}" aria-label="${esc(t("notify_aria", {n: p.name}))}">${esc(t("notify_long"))}</a>`
+    ? waBtn("btn btn--block", notifyLink(p.name), t("notify_aria", {n: p.name}), t("notify_long"))
     : isOut(id, shade)
     ? `<button class="btn btn--block" disabled>${esc(t("sold_out"))}</button>`
     : `<button class="btn btn--block" data-action="add" data-id="${id}">${esc(t("add_to_bag"))} · <span class="num" dir="ltr">${money(p.price)}</span></button>`;
+  // under the button: before launch, how "Notify me" works; at launch, delivery, payment and returns where people decide
+  const assure = !priced(id) ? `<p class="pdp-note">${esc(t("pv_note"))}</p>`
+    : LIVE ? `<ul class="pdp-assure"><li>${esc(t("as_del", {f: money(DELIVERY_FEE).replace(".00", ""), m: money(FREE_DELIVERY).replace(".00", "")}))}</li><li>${esc(t("as_pay"))}</li><li>${esc(t(p.shades ? "swap" : "as_ret"))}</li></ul>` : "";
   $("#pdTop").innerHTML = `
     <nav class="crumbs" aria-label="${esc(t("crumbs"))}"><ol>
       <li><a href="./">${esc(t("home"))}</a></li>
@@ -611,9 +631,9 @@ function renderProductPage(){
         <p class="card-kind" style="--dot:${LINES[p.line].dot}">${esc(t("k_"+key))}${p.size ? ` · <span dir="ltr">${esc(p.size)}</span>` : ""}${p.shades ? ` · <span>${esc(t("shades_n", {n: SHADES.length}))}</span>` : ""}</p>
         <p class="pd-desc">${esc(t("d_"+key))}</p>
         <p class="pd-price">${priceTag(id)}</p>
-        ${p.shades ? `<div class="swatches pd-swatches" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(x => `<button class="sw" role="radio" aria-checked="${x.id===sh.id}" data-action="shade" data-shade="${x.id}" style="--c:${x.c}"><b></b><span>${x.name}</span></button>`).join("")}</div>
+        ${p.shades ? `<div class="swatches pd-swatches" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(x => `<button class="sw" role="radio" aria-checked="${x.id===sh.id}" tabindex="${swTab(x.id)}" data-action="shade" data-shade="${x.id}" style="--c:${x.c}"><b></b><span>${x.name}</span></button>`).join("")}</div>
           <p class="pd-shade"><strong>${sh.name}</strong> · ${esc(t("s_"+sh.id))}</p>` : ""}
-        <div class="pdp-actions">${buy}${p.shades ? `<button class="btn btn--block btn--ghost" data-action="open-vto">${esc(t("vto_live", {s: sh.name}))}</button>
+        <div class="pdp-actions">${buy}${assure}${p.shades ? `<button class="btn btn--block btn--ghost" data-action="open-vto">${esc(t("vto_live", {s: sh.name}))}</button>
           <button class="textlink" data-action="open-quiz">${esc(t("quiz_cta"))}</button>` : ""}</div>
         <dl class="pd-facts">
           ${has("pt_"+key) ? row("pd_what", esc(t("pt_"+key))) : ""}
@@ -631,6 +651,28 @@ function renderProductPage(){
   if ($("#pdMore")) $("#pdMore").innerHTML = `
     <div class="sec-head"><h2>${esc(t("pdp_more"))}</h2></div>
     <div class="grid">${Object.keys(P).filter(x => x !== id).map(cardHTML).join("")}</div>`;
+  // Phones: a slim bar at the bottom keeps the buy button in reach while the page's own button is off screen.
+  let bar = $("#pdpBar");
+  if (!bar){
+    bar = document.createElement("div"); bar.id = "pdpBar"; bar.className = "pdp-bar"; bar.hidden = true;
+    document.body.appendChild(bar);
+    addEventListener("scroll", () => requestAnimationFrame(syncBuyBar), {passive: true});
+    addEventListener("resize", syncBuyBar);
+  }
+  const ask = p.shades ? `${p.name} (${sh.name})` : p.name;
+  const barBtn = !priced(id) ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
+    : isOut(id, shade) ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
+    : `<button class="btn btn--sm" data-action="add" data-id="${id}"${p.shades ? ` data-shade="${sh.id}"` : ""}>${esc(t("add_to_bag"))}</button>`;
+  bar.innerHTML = `<p class="pdp-bar-txt"><b>${esc(p.name)}</b><span>${p.shades ? `${esc(sh.name)} · ` : ""}${priceTag(id)}</span></p>${barBtn}`;
+  syncBuyBar();
+}
+const NARROW = matchMedia("(max-width: 899px)");
+function syncBuyBar(){
+  const bar = $("#pdpBar"), a = $("#pdTop .pdp-actions");
+  if (!bar || !a) return;
+  const r = a.getBoundingClientRect();
+  const show = NARROW.matches && (r.bottom < 72 || r.top > innerHeight - 40);
+  if (bar.hidden === show) bar.hidden = !show;
 }
 
 // A routine lists its products in the order they are used. Optional copy per routine (shown when present):
@@ -652,11 +694,11 @@ function routineHTML(id, here){
           ${has(how) ? `<small>${esc(t(how))}</small>` : ""}</div></li>`;
     }).join("");
     const foot = priced(id)
-      ? `<span>${priceTag(id)}${sum && sum > b.price ? `<span class="was num" dir="ltr">${money(sum)}</span>` : ""}</span>` +
+      ? `<span>${priceTag(id)}${sum && sum - b.price >= 1 ? `<span class="was num" dir="ltr">${money(sum)}</span>` : ""}</span>` +   // no "was" price for a saving under $1
         (isOut(id, shade)
           ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
           : `<button class="btn btn--sm" data-action="add-bundle" data-id="${id}">${esc(t("add_routine"))}</button>`)
-      : `${priceTag(id)}<a class="btn btn--sm btn--ghost" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(t("rt_named", {n: title})))}" aria-label="${esc(t("notify_aria", {n: t("rt_named", {n: title})}))}">${esc(t("notify"))}</a>`;
+      : `${priceTag(id)}${waBtn("btn btn--sm btn--ghost", notifyLink(t("rt_named", {n: title})), t("notify_aria", {n: t("rt_named", {n: title})}), t("notify"))}`;
     return `<article class="routine">
       <div class="routine-media"><img src="assets/${b.img}" alt="" loading="lazy" width="800" height="550"></div>
       <div class="routine-body">
@@ -818,7 +860,7 @@ const notifyLink = name => waLink(t("wa_msg_notify", {n: name}));
 function shadeCta(sh, cls){
   const p = P["banana-eye"], name = `${p.name} (${sh.name})`;
   if (!priced("banana-eye"))
-    return `<a class="${cls}" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(name))}" aria-label="${esc(t("notify_aria", {n: name}))}">${esc(t("notify_shade", {s: sh.name}))}</a>`;
+    return waBtn(cls, notifyLink(name), t("notify_aria", {n: name}), t("notify_shade", {s: sh.name}));
   if (isOut("banana-eye", sh.id)) return `<button class="${cls}" disabled>${esc(t("sold_out"))}</button>`;
   return `<button class="${cls}" data-action="add" data-id="banana-eye" data-shade="${sh.id}">${esc(t("add_shade", {s: sh.name}))} · <span class="num" dir="ltr">${money(p.price)}</span></button>`;
 }
@@ -827,7 +869,10 @@ const anyPriced = () => LIVE || Object.keys(P).some(priced) || Object.keys(BUNDL
 // The bag comes from localStorage, so treat it as untrusted: keep only well-formed lines for things that can be bought now.
 function cleanCart(){
   const raw = Array.isArray(S.cart) ? S.cart : [];
-  const ok = i => i && typeof i === "object" && typeof i.id === "string" && priced(i.id) && Number.isInteger(i.qty) && i.qty > 0
+  // Live mode: prices arrive with the catalogue a moment after the page opens. Until then keep anything the shop sells;
+  // dropping unpriced lines here used to empty the bag on every page load (found in usability testing, 23 Dec).
+  const sellable = LIVE && !S.avail ? (id => Object.prototype.hasOwnProperty.call(P, id) || Object.prototype.hasOwnProperty.call(BUNDLES, id)) : priced;
+  const ok = i => i && typeof i === "object" && typeof i.id === "string" && sellable(i.id) && Number.isInteger(i.qty) && i.qty > 0
     && (i.shade == null || SHADES.some(s => s.id === i.shade)) && (!needsShade(i.id) || !!i.shade);
   const clean = raw.filter(ok).map(i => ({id: i.id, shade: needsShade(i.id) ? i.shade : null, qty: Math.min(i.qty, MAX_QTY)}));
   const changed = JSON.stringify(clean) !== JSON.stringify(S.cart);
@@ -842,6 +887,14 @@ function cartTotals(gov){
   return {sub, del, tot: Math.round((sub + del) * 100) / 100, n: S.cart.reduce((a, i) => a + i.qty, 0)};
 }
 function saveCart(){ store.set("cart", S.cart); updateCount(); }
+// Every tab of the shop shares one bag (localStorage). When another tab changes it, take that version here too,
+// so a tab left open never writes an old bag over a newer one.
+addEventListener("storage", e => {
+  if (e.key !== "sss_lb_cart") return;
+  S.cart = store.get("cart", []); S.removed = null; cleanCart();
+  updateCount();
+  if (openSheet && openSheet.id === "cartSheet" && (S.view === "bag" || S.view === "checkout")) renderCart();
+});
 function updateCount(bump){
   const {n} = cartTotals(), c = $("#bagCount");
   c.textContent = n; c.classList.toggle("on", n > 0);
@@ -850,6 +903,7 @@ function updateCount(bump){
   if (bump){ c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
 }
 function addItem(id, shade, qty=1){
+  S.cart = store.get("cart", S.cart); cleanCart(); S.removed = null;     // start from the newest bag, in case another tab changed it
   const key = cartKey(id, shade), ex = S.cart.find(i => cartKey(i.id, i.shade) === key);
   if (ex) ex.qty = Math.min(MAX_QTY, ex.qty + qty); else S.cart.push({id, shade: shade || null, qty: Math.min(MAX_QTY, qty)});
   if (S.view === "sent") S.view = "bag";      // shopping again after a WhatsApp order: back to the bag
@@ -868,13 +922,25 @@ function renderCart(){
   if (S.view === "checkout" && S.cart.length) return renderCheckout();
   S.view = "bag";
   $("#cartTitle").textContent = t("bag_title");
+  // "Removed X. Undo": nothing is lost to a mis-tap
+  const undo = S.removed ? `<div class="line-removed" role="status"><span>${esc(t("removed", {n: itemName(S.removed.item)}))}</span><button class="textlink" data-action="undo-rm">${esc(t("undo"))}</button></div>` : "";
   if (!S.cart.length){
-    body.innerHTML = `<div class="empty"><b></b><p>${esc(t("empty"))}</p></div>`;
-    foot.innerHTML = `<a class="btn btn--block" href="${HOME}#shade" data-action="close-sheet">${esc(t("empty_cta"))}</a>`;
+    const last = LIVE ? store.get("last_order", null) : null;
+    body.innerHTML = `${undo}<div class="empty"><b></b><p>${esc(t("empty"))}</p></div>` +
+      (last && typeof last.ref === "string" ? `<p class="last-order">${esc(t("last_order", {r: last.ref}))} <button class="textlink" data-action="track-last">${esc(t("done_track"))}</button></p>` : "");
+    foot.innerHTML = `<a class="btn btn--block" href="${HOME}#shade" data-action="close-sheet">${esc(t("empty_cta"))}</a>
+      <a class="btn btn--block btn--ghost" href="${HOME}#shop" data-action="close-sheet">${esc(t("cta_shop"))}</a>`;
+    return;
+  }
+  // live mode, before the shop's prices have arrived (or if they can't be fetched): no made-up $0.00 totals
+  if (LIVE && !S.avail){
+    body.innerHTML = `${undo}${S.cart.map(i => `<div class="line-item"><div class="mini-img" style="background:${LINES[itemLine(i)].tint}"><img src="assets/${itemImg(i)}" alt="" style="mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover"></div>
+      <div><h3>${esc(itemName(i))}</h3>${i.shade ? `<p>${esc(t("shade_l"))}: ${shadeById(i.shade).name}</p>` : ""}<p>${esc(t("qty_now", {n: Number(i.qty) || 0}))}</p></div><span></span></div>`).join("")}`;
+    foot.innerHTML = `<p class="muted" role="status">${esc(t("prices_wait"))}</p><button class="btn btn--block" disabled>${esc(t("checkout"))}</button>`;
     return;
   }
   const pct = Math.min(100, sub / FREE_DELIVERY * 100);
-  body.innerHTML = `
+  body.innerHTML = `${undo}
     <div class="meter"><p>${sub >= FREE_DELIVERY ? esc(t("meter_ok")) : esc(t("meter_left", {n: money(Math.round((FREE_DELIVERY - sub)*100)/100)}))}</p>
       <div class="track" style="--p:${pct}%"><b></b><i></i></div></div>
     ${S.cart.map((i, n) => `<div class="line-item">
@@ -1029,7 +1095,8 @@ async function submitOrder(fd){
     const r = await apiCall("/api/orders", {method: "POST", body, timeout: 25000});
     if (r.ok){
       const o = r.data;
-      S.order = {ref: o.ref, eta: o.eta, tot: o.total_cents / 100, pay: o.pay_method, items: o.items, phone: fd.phone};
+      S.order = {ref: o.ref, eta: o.eta, tot: o.total_cents / 100, del: o.delivery_cents / 100, pay: o.pay_method, items: o.items, phone: fd.phone};
+      store.set("last_order", {ref: o.ref});   // the order number only (never the phone), so it can be tracked later from the bag
       track("purchase", {transaction_id: o.ref, currency: o.currency, value: o.total_cents / 100, shipping: o.delivery_cents / 100});
       S.cart = []; S.idem = null; saveCart(); S.view = "done"; renderCart(); syncCatalog();
       return;
@@ -1070,32 +1137,72 @@ function renderDone(){
       <p>${esc(t(o.pay === "whish" ? "done_p_whish" : "done_p"))}</p>
       <p>${esc(t("done_eta", {e: o.eta}))}</p>
       <ul class="done-items">${o.items.map(i => `<li><span>${Number(i.qty) || 0} × ${esc(i.name)}</span><span class="num" dir="ltr">${money(i.line_cents / 100)}</span></li>`).join("")}
+        ${typeof o.del === "number" && isFinite(o.del) ? `<li><span>${esc(t("delivery"))}</span><span class="num" dir="ltr">${o.del ? money(o.del) : esc(t("free"))}</span></li>` : ""}
         <li class="tot"><span>${esc(t("total"))}</span><span class="num" dir="ltr">${money(o.tot)}</span></li></ul></div>`;
+  $("#cartBody").scrollTop = 0;
   $("#cartFoot").innerHTML = `
     <button class="btn btn--block" data-action="track-order">${esc(t("done_track"))}</button>
-    <a class="btn btn--block btn--ghost" target="_blank" rel="noopener noreferrer" href="${esc(waLink(t("wa_msg_confirm_live", {r: o.ref, t: money(o.tot)})))}">${esc(t("done_wa"))}</a>
-    <button class="btn btn--block btn--ghost" data-action="close-sheet">${esc(t("keep"))}</button>`;
+    <button class="btn btn--block btn--ghost" data-action="close-sheet">${esc(t("keep"))}</button>
+    <a class="textlink" style="justify-self:center" target="_blank" rel="noopener noreferrer" href="${esc(waLink(t("wa_msg_confirm_live", {r: o.ref, t: money(o.tot)})))}">${ICON_WA}<span>${esc(t("done_wa"))}</span></a>`;
   const ring = $("#doneRing");
   if (!reduced) ring.animate([{strokeDashoffset:189},{strokeDashoffset:0}], {duration:700, easing:"cubic-bezier(.23,1,.32,1)", fill:"forwards"});
   else ring.style.strokeDashoffset = 0;
 }
 
 /* ============ SHEETS ============ */
-let openSheet = null, lastFocus = null;
+let openSheet = null, lastFocus = null, lastFocusSel = null;
+const EXPANDS = {cartSheet: "#bagBtn", menuSheet: ".menu-btn"};
+// The button that opened a sheet may be redrawn while the sheet is open (a card after a shade change):
+// remember how to find it again.
+function focusSel(el){
+  if (!el || el === document.body || !el.closest) return null;
+  if (el.id) return "#" + el.id;
+  const box = el.parentElement && el.parentElement.closest("[id]"), d = el.dataset || {};
+  if (!box || !d.action) return null;
+  return `#${box.id} [data-action="${d.action}"]` + (d.id ? `[data-id="${d.id}"]` : "") + (d.shade ? `[data-shade="${d.shade}"]` : "");
+}
+// While a sheet is open, the page behind it is out of reach: Tab stays in the sheet, screen readers read only the sheet.
+function setInert(on){
+  [...document.body.children].forEach(c => {
+    if (c === openSheet || c.id === "scrim" || c.id === "toast" || c.tagName === "SCRIPT") return;
+    c.inert = on;
+  });
+}
+function setExpanded(id, on){ const s = EXPANDS[id]; if (s) $$(s).forEach(b => b.setAttribute("aria-expanded", on ? "true" : "false")); }
 function open(id){
   if (openSheet) close(true);
-  lastFocus = document.activeElement;
+  lastFocus = document.activeElement; lastFocusSel = focusSel(lastFocus);
   openSheet = $("#"+id); openSheet.classList.add("open"); $("#scrim").classList.add("on");
   document.body.style.overflow = "hidden";
+  setInert(true); setExpanded(id, true);
   setTimeout(() => { const f = openSheet && openSheet.querySelector("button, a, input"); f && f.focus({preventScroll:true}); }, 60);
 }
 function close(silent){
   if (!openSheet) return;
+  const id = openSheet.id;
   openSheet.classList.remove("open"); openSheet.style.transform = "";
   $("#scrim").classList.remove("on"); document.body.style.overflow = "";
-  if (openSheet.id === "cartSheet" && S.view === "done"){ S.view = "bag"; }
-  openSheet = null;
-  if (!silent && lastFocus) lastFocus.focus({preventScroll:true});
+  if (id === "cartSheet"){ if (S.view === "done") S.view = "bag"; S.removed = null; }
+  setExpanded(id, false);
+  openSheet = null; setInert(false);
+  if (silent) return;
+  // back to the button that opened the sheet (or its redrawn twin); a hidden toast button is no place for the focus
+  let back = lastFocus && lastFocus.isConnected && !lastFocus.closest(".sheet") ? lastFocus : (lastFocusSel && $(lastFocusSel));
+  if (back && back.closest("#toast") && !$("#toast").classList.contains("on")) back = $("#bagBtn");
+  if (back && !back.hidden) back.focus();
+}
+// "Track this order". The tracking form is on the home page: from another page, the order number goes along in this
+// tab's sessionStorage (never in the address) and is picked up on arrival. Without the phone number, ask for it.
+function goTrack(ref, phone){
+  close(true);
+  if (!$("#track")){
+    try { sessionStorage.setItem("sss_lb_track", JSON.stringify({ref, phone: phone || ""})); } catch (e) {}
+    location.href = HOME + "#track"; return;
+  }
+  $("#t_ref").value = ref || ""; $("#t_phone").value = phone || "";
+  $("#track").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+  if (phone){ trackOrder(ref, phone); $("#t_ref").focus({preventScroll:true}); }
+  else $("#t_phone").focus({preventScroll:true});
 }
 function dragSheets(){
   $$(".sheet .handle").forEach(h => {
@@ -1117,11 +1224,26 @@ function dragSheets(){
 }
 
 /* ============ FEEDBACK: fly + toast ============ */
-let toastTimer;
+// Long enough to read and reach "View bag" (testers missed it at 3 s); it waits while the pointer or the focus is on it.
+let toastTimer, toastHold = false;
+const TOAST_MS = 6500;
+function hideToast(){ $("#toast").classList.remove("on"); $("#toast button").tabIndex = -1; }
+function armToast(){ clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (!toastHold) hideToast(); }, TOAST_MS); }
 function toast(msg, withBag = true){
-  $("#toast button").hidden = !withBag;
+  const b = $("#toast button");
+  b.hidden = !withBag; b.tabIndex = withBag ? 0 : -1;
   $("#toastMsg").textContent = msg; $("#toast").classList.add("on");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("#toast").classList.remove("on"), 3200);
+  armToast();
+}
+{
+  const el = $("#toast");
+  if (el){
+    $("#toast button").tabIndex = -1;           // out of the Tab order while hidden
+    const hold = () => { toastHold = true; clearTimeout(toastTimer); };
+    const go = () => { toastHold = false; if (el.classList.contains("on")) armToast(); };
+    el.addEventListener("mouseenter", hold); el.addEventListener("mouseleave", go);
+    el.addEventListener("focusin", hold); el.addEventListener("focusout", go);
+  }
 }
 function fly(from, color){
   if (reduced || !from) { updateCount(true); return; }
@@ -1145,28 +1267,35 @@ function renderQuiz(){
     [["cov0","#F2E6D8"],["cov1","#C9A98A"],["cov2","#8A6A55"]],
     [["blue","#8C8FBF"],["brown","#8A6A55"],["tired","#E7FCC6"]]
   ];
+  const backBtn = q.step > 0 ? `<button class="textlink q-back" data-action="quiz-back"><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>${esc(t("quiz_back"))}</span></button>` : "";
   if (q.step < 3){
-    b.innerHTML = `${prog}<p class="q-step">${esc(t("q_of", {i: q.step+1}))}</p><h3 class="q-title">${esc(t("qa"+(q.step+1)))}</h3>
-      <div class="q-opts">${opts[q.step].map(([k, c], i) => `<button class="q-opt" data-action="qa" data-v="${i}" style="--c:${c}"><b style="background:${c}"></b>${esc(t("o_"+k))}</button>`).join("")}</div>`;
+    b.innerHTML = `${prog}<p class="q-step">${esc(t("q_of", {i: q.step+1}))}</p><h3 class="q-title" id="qTitle" tabindex="-1">${esc(t("qa"+(q.step+1)))}</h3>
+      <div class="q-opts">${opts[q.step].map(([k, c], i) => `<button class="q-opt" data-action="qa" data-v="${i}" style="--c:${c}"><b style="background:${c}"></b>${esc(t("o_"+k))}</button>`).join("")}</div>${backBtn}`;
     return;
   }
   const [depth, cover, eye] = q.a;
   // Depth alone decides the shade (the brand: "choose the shade closest to the skin around your eyes"); the other
   // two answers only choose the advice on how to apply it.
   const sh = SHADES[depth] || shadeById("latte");
-  const tip = ([t("r_cov0"), t("r_cov1"), t("r_cov2")][cover] || t("r_cov0")) + " " + ([t("r_blue"), t("r_brown"), t("r_tired")][eye] || "");
+  const eyeTip = [t("r_blue"), t("r_brown"), t("r_tired")][eye] || "", covTip = [t("r_cov0"), t("r_cov1"), t("r_cov2")][cover] || t("r_cov0");
   const between = `<p class="result-tip muted">${esc(t("r_between"))}</p>` + (depth === SHADES.length - 1 ? `<p class="result-tip muted">${esc(t("r_deep"))}</p>` : "");
-  b.innerHTML = `${prog}<p class="q-step">${esc(t("r_is"))}</p>
+  // the result first, then what to do with it (buy or try it live), then how to apply it
+  b.innerHTML = `${prog}<p class="q-step" id="qTitle" tabindex="-1">${esc(t("r_is"))} <span class="vh">${sh.name}</span></p>
     <div class="result-card"><div class="big" style="--c:${sh.c}; color:${sh.ink}"><div><strong>${esc(t("im", {s: sh.name}))}</strong><span>shaishaishai BANANA PDRN</span></div></div><div class="wm">${SHOP}</div></div>
-    <p class="result-tip"><strong>${sh.name}.</strong> ${esc(tip)}</p>${between}
-    <div style="display:grid; gap:10px; margin-top:16px">
+    <div class="q-cta">
       ${shadeCta(sh, "btn btn--block")}
       <button class="btn btn--block btn--ghost" data-action="quiz-to-vto">${esc(t("vto_live", {s: sh.name}))}</button>
+    </div>
+    <p class="result-tip"><strong>${sh.name}.</strong> ${esc((eyeTip ? eyeTip + " " : "") + covTip)}</p>${between}
+    <p class="note result-swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 0113.7-5.6L20 9M20 4v5h-5M20 12a8 8 0 01-13.7 5.6L4 15M4 20v-5h5"/></svg><span>${esc(t("swap"))}</span></p>
+    <div class="q-more">
       <button class="btn btn--block btn--ghost" data-action="shade-card" data-shade="${sh.id}">${esc(t("r_card"))}</button>
       <button class="textlink" data-action="quiz-reset" style="justify-self:center">${esc(t("r_again"))}</button>
-    </div>`;
+    </div>${backBtn}`;
   S.shade = sh.id; store.set("shade", S.shade); shadeChanged(false);
 }
+// after each answer the next question (or the result) takes the focus, so it is read out and Tab starts there
+function focusQuiz(){ const h = $("#qTitle"); h && h.focus({preventScroll:true}); $("#quizBody").scrollTop = 0; }
 
 /* ============ SHARE CARDS (canvas, no external images → never tainted) ============ */
 function download(canvas, name){
@@ -1225,7 +1354,9 @@ async function trackOrder(ref, phone){
       <ol class="t-steps">${(closed ? [...steps.filter(s => reached.has(s)), o.status] : steps).map(s =>
         `<li class="${reached.has(s) ? "done" : ""}"><span>${esc(t("st_" + s))}</span>${reached.has(s) ? `<small dir="ltr">${esc(fmtDate(reached.get(s)))}</small>` : ""}</li>`).join("")}</ol>
       <ul class="done-items">${o.items.map(i => `<li><span>${Number(i.qty) || 0} × ${esc(i.name)}</span><span class="num" dir="ltr">${money(i.line_cents / 100)}</span></li>`).join("")}
+        ${Number.isFinite(o.delivery_cents) ? `<li><span>${esc(t("delivery"))}</span><span class="num" dir="ltr">${o.delivery_cents ? money(o.delivery_cents / 100) : esc(t("free"))}</span></li>` : ""}
         <li class="tot"><span>${esc(t("total"))}</span><span class="num" dir="ltr">${money(o.total_cents / 100)}</span></li></ul>
+      ${!closed && o.pay_method === "whish" && o.pay_status === "unpaid" ? `<p class="t-wait">${esc(t("trk_whish"))}</p>` : ""}
       ${closed || o.status === "delivered" ? "" : `<p class="muted">${esc(t("trk_eta", {e: o.eta}))}</p>`}`;
   } catch (e) { out.className = "tresult on bad"; out.textContent = t("trk_err"); }
 }
@@ -1311,7 +1442,7 @@ const VTO = (() => {
 
   function panel(){
     const sh = shadeById(S.shade);
-    $("#vtoShades").innerHTML = SHADES.map(s => `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
+    $("#vtoShades").innerHTML = SHADES.map(s => `<button class="sw" role="radio" aria-checked="${s.id===S.shade}" tabindex="${swTab(s.id)}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"><b></b><span>${s.name}</span></button>`).join("");
     const pill = $("#vtoPill"); pill.style.setProperty("--c", sh.c); pill.querySelector("span").textContent = sh.name;
     $("#vtoBuy").innerHTML = shadeCta(sh, "btn");
     $("#vtoModeBtn").textContent = mode === "camera" ? t("vto_upload") : t("vto_camera");
@@ -1574,14 +1705,26 @@ function renderStatic(){
   $$("[data-i18n-html]").forEach(e => e.innerHTML = t(e.dataset.i18nHtml));
   $$("[data-i18n-alt]").forEach(e => e.alt = t(e.dataset.i18nAlt));
   $$("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", t(e.dataset.i18nAria)));
-  if ($("#etaList")) $("#etaList").innerHTML = `<li><span>${esc(t("g_beirut"))}</span><b>${esc(t("eta_next"))}</b></li><li><span>${esc(t("g_mount"))} · ${esc(t("g_keserwan"))}</span><b>${esc(t("eta_12"))}</b></li><li><span>${esc(t("eta_other"))}</span><b>${esc(t("eta_23"))}</b></li><li><span>${esc(t("delivery"))}</span><b class="num">${esc(t("dl_fee", {f: "$" + DELIVERY_FEE, m: "$" + FREE_DELIVERY}))}</b></li>`;
+  // the delivery fee is a price: it shows from the official launch, like every other price
+  if ($("#etaList")) $("#etaList").innerHTML = `<li><span>${esc(t("g_beirut"))}</span><b>${esc(t("eta_next"))}</b></li><li><span>${esc(t("g_mount"))} · ${esc(t("g_keserwan"))}</span><b>${esc(t("eta_12"))}</b></li><li><span>${esc(t("eta_other"))}</span><b>${esc(t("eta_23"))}</b></li>` +
+    (LIVE ? `<li><span>${esc(t("delivery"))}</span><b class="num">${esc(t("dl_fee", {f: "$" + DELIVERY_FEE, m: "$" + FREE_DELIVERY}))}</b></li>` : "");
   if ($("#faq")) $("#faq").innerHTML = [1,2,3,4,5].map(i => `<details><summary>${esc(t("q"+i))}<i aria-hidden="true"></i></summary><p>${esc(t("a"+i))}</p></details>`).join("");
   $$("[data-wa-help]").forEach(a => a.href = waLink(t("wa_msg_help")));
+  // the menu: each place with a line saying what is there
+  const mk = (href, label, sub, c) => `<li><a href="${href}" data-action="close-sheet" style="--c:${c}"><i></i><span>${esc(label)}${sub ? `<small>${esc(sub)}</small>` : ""}</span></a></li>`;
   $("#menuList").innerHTML = [
-    ["#shade", "nav_shade", "#F4C842"], ["#shop", "nav_shop", "#161714"], ["#line-caf", null, "#EB8E0D", "CAFFEINE SHOT"],
-    ["#line-aloe", null, "#9FB5A4", "ALOE PDRN"], ["#routines", "rt_h", "#EB8E0D"],
-    ["#sun", "nav_sun", "#E7FCC6"], ["#verify", "nav_verify_long", "#161714"], ["#story", "nav_story", "#161714"]
-  ].map(([h, k, c, raw]) => `<li><a href="${HOME}${h}" data-action="close-sheet" style="--c:${c}"><i></i>${raw ? raw : esc(t(k))}</a></li>`).join("");
+    mk(HOME + "#shade", t("nav_shade"), t("m_shade"), "#F4C842"),
+    mk(HOME + "#shop", t("cta_shop"), t("m_shop", {n: Object.keys(P).length}), "#161714"),
+    mk(HOME + "#line-caf", "CAFFEINE SHOT", t("mk_caf"), "#EB8E0D"),
+    mk(pageOf("banana-eye"), "BANANA PDRN", t("mk_banana"), "#F4C842"),
+    mk(HOME + "#line-aloe", "ALOE PDRN", t("mk_aloe"), "#9FB5A4"),
+    mk(HOME + "#routines", t("rt_h"), t("m_rt"), "#EB8E0D"),
+    mk(HOME + "#sun", t("nav_sun"), t("m_sun"), "#E7FCC6"),
+    mk(HOME + "#verify", t("nav_verify_long"), t("m_verify"), "#161714"),
+    mk(HOME + "#story", t("nav_story"), t("m_story"), "#161714"),
+    mk(HOME + "#help", t("m_help"), t("m_help_s"), "#161714"),
+    LIVE ? mk(HOME + "#track", t("trk_h"), "", "#161714") : ""
+  ].join("");
 }
 // After a shade is chosen anywhere: redraw everything that names the shade on this page.
 function shadeChanged(animate){
@@ -1589,6 +1732,15 @@ function shadeChanged(animate){
   if (PAGE_PRODUCT && P[PAGE_PRODUCT].shades){
     try { history.replaceState(null, "", "?shade=" + S.shade); } catch (e) {}   // the address names the shade, for sharing
   }
+}
+// A shade picked on any set of shade buttons (home, product card, product page, try-on). boxId is the id around the
+// button that was used: the redraw replaces the buttons, and the focus stays on the same set.
+function pickShade(id, boxId){
+  S.shade = id; store.set("shade", S.shade);
+  shadeChanged(true);
+  if (VTO.isOpen){ VTO.panel(); VTO.redraw(); }
+  const b = boxId && $(`#${boxId} [data-action="shade"][data-shade="${S.shade}"]`);
+  b && b.focus({preventScroll:true});
 }
 function renderAll(){
   renderStatic(); renderShade(false); renderChapters(); renderShop(); renderRoutines(); renderProductPage(); renderSun(); renderCart(); paintSun(); updateCount();
@@ -1608,19 +1760,25 @@ document.addEventListener("click", e => {
     case "quiz-to-vto": close(true); VTO.open(); break;
     case "vto-save": VTO.save(); break;
     case "open-quiz-from-vto": VTO.close(); S.quiz = {step:0, a:[]}; renderQuiz(); open("quizSheet"); break;
-    case "open-cart": if (VTO.isOpen) VTO.close(); S.view = S.view === "done" ? "bag" : S.view; renderCart(); open("cartSheet"); $("#toast").classList.remove("on"); break;
+    case "open-cart": if (VTO.isOpen) VTO.close(); S.view = S.view === "done" ? "bag" : S.view; renderCart(); open("cartSheet"); hideToast(); break;
     case "open-menu": open("menuSheet"); break;
     case "pd-pic": S.pdPic = +el.dataset.n || 0; renderProductPage(); { const b = $(`.pd-thumb[data-n="${S.pdPic}"]`); b && b.focus({preventScroll:true}); } break;
     case "open-quiz": S.quiz = {step:0, a:[]}; renderQuiz(); open("quizSheet"); break;
-    case "close-sheet": close(); break;
-    case "shade":
+    case "close-sheet": {
+      const href = el.tagName === "A" ? el.getAttribute("href") || "" : "";
+      if (!href){ close(); break; }
+      close(true);
+      // a link to a part of this page: the focus goes there too, so Tab carries on from that section
+      if (href.length > 1 && href[0] === "#"){
+        setTimeout(() => { const tg = document.getElementById(href.slice(1)); if (!tg) return;
+          if (!tg.hasAttribute("tabindex")) tg.setAttribute("tabindex", "-1"); tg.focus({preventScroll:true}); }, 0);
+      }
+      break; }
+    case "shade": {
       if (!SHADES.some(x => x.id === el.dataset.shade)) break;
-      S.shade = el.dataset.shade; store.set("shade", S.shade);
-      shadeChanged(true);
-      if (VTO.isOpen){ VTO.panel(); VTO.redraw(); const v = $(`#vtoShades [data-shade="${S.shade}"]`); v && v.focus({preventScroll:true}); }
-      if (el.closest("#pdTop")){ const v = $(`#pdTop [data-shade="${S.shade}"]`); v && v.focus({preventScroll:true}); }
-      { const b = $(`#swatches [data-shade="${S.shade}"]`); if (el.closest("#swatches") && b) b.focus({preventScroll:true}); }
-      break;
+      const box = el.closest("[id]");          // found before the redraw replaces the button
+      pickShade(el.dataset.shade, box && box.id);
+      break; }
     case "add": {
       const id = el.dataset.id, p = P[id];
       const shade = el.dataset.shade || (p.shades ? S.shade : null);
@@ -1643,32 +1801,55 @@ document.addEventListener("click", e => {
       if (!ids.length) break;
       ids.forEach(id => addItem(id, P[id].shades ? S.shade : null));
       fly(el, "#F4C842"); toast(t("routine_added")); break; }
-    case "filter": S.filter = el.dataset.f; renderShop(); break;
+    case "filter": {
+      const fromTile = !!el.closest(".bs-line");
+      S.filter = el.dataset.f; renderShop();
+      if (fromTile){
+        // a line tile in the brand section: show the products it picked, and say how many
+        const g = $("#grid"), bar = $(".bs-bar"), c = $("#shopCount");
+        if (g && bar && g.getBoundingClientRect().top > innerHeight * 0.55) bar.scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+        if (c){ if (!c.hasAttribute("tabindex")) c.setAttribute("tabindex", "-1"); c.focus({preventScroll:true}); }
+      } else { const b = $(`#chips [data-f="${S.filter}"]`); b && b.focus({preventScroll:true}); }
+      break; }
     case "city": if (CITIES.some(x => x.id === el.dataset.c)){ S.city = el.dataset.c; renderSun(); } break;
     case "qty": {
-      const n = +el.dataset.n, i = S.cart[n]; if (!i) break;
-      const next = i.qty + (+el.dataset.d === 1 ? 1 : -1);
+      const n = +el.dataset.n, d = +el.dataset.d === 1 ? 1 : -1, i = S.cart[n]; if (!i) break;
+      const next = i.qty + d;
       if (next > MAX_QTY){ toast(t("max_qty"), false); break; }
-      if (next < 1) S.cart.splice(n, 1); else i.qty = next;
-      saveCart(); renderCart(); break; }
-    case "rm": { const n = +el.dataset.n; if (S.cart[n]) S.cart.splice(n, 1); saveCart(); renderCart(); break; }
+      S.removed = null;
+      if (next < 1){ S.cart.splice(n, 1); S.removed = {item: i, n}; } else i.qty = next;
+      saveCart(); renderCart();
+      // keep the focus where the customer is tapping (or on "Undo" if that was the last one)
+      { const b = next < 1 ? $('#cartBody [data-action="undo-rm"]') : $(`#cartBody [data-action="qty"][data-n="${n}"][data-d="${d}"]`); b && b.focus({preventScroll:true}); }
+      break; }
+    case "rm": {
+      const n = +el.dataset.n, i = S.cart[n]; if (!i) break;
+      S.cart.splice(n, 1); S.removed = {item: i, n};
+      saveCart(); renderCart();
+      { const b = $('#cartBody [data-action="undo-rm"]'); b && b.focus({preventScroll:true}); }
+      break; }
+    case "undo-rm": {
+      const r = S.removed; if (!r) break;
+      S.cart = store.get("cart", S.cart); cleanCart();
+      const key = cartKey(r.item.id, r.item.shade), ex = S.cart.find(i => cartKey(i.id, i.shade) === key);
+      if (ex) ex.qty = Math.min(MAX_QTY, ex.qty + r.item.qty); else S.cart.splice(Math.min(r.n, S.cart.length), 0, r.item);
+      S.removed = null; saveCart(); renderCart();
+      { const k = S.cart.findIndex(i => cartKey(i.id, i.shade) === key), b = $(`#cartBody [data-action="rm"][data-n="${k}"]`); b && b.focus({preventScroll:true}); }
+      break; }
     case "checkout": {
       if (!S.cart.length) break;
       S.view = "checkout"; renderCart(); setTimeout(() => { const f = $("#f_name"); f && f.focus(); }, 40);
       const {tot} = cartTotals(); track("begin_checkout", {currency: "USD", value: tot}); break; }
-    case "track-order": {
-      const o = S.order; if (!o) break;
-      close();
-      $("#t_ref").value = o.ref; $("#t_phone").value = o.phone || "";
-      $("#track").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "center"});
-      trackOrder(o.ref, o.phone || ""); break; }
-    case "back": S.view = "bag"; renderCart(); break;
+    case "track-order": { const o = S.order; if (o) goTrack(o.ref, o.phone || ""); break; }
+    case "track-last": { const l = store.get("last_order", null); if (l && typeof l.ref === "string") goTrack(l.ref, ""); break; }
+    case "back": S.view = "bag"; renderCart(); { const c = $('#cartFoot [data-action="checkout"]'); c && c.focus({preventScroll:true}); } break;
     case "place": placeOrder(); break;
     case "send-wa": if (!sendOnWhatsApp(el)) e.preventDefault(); break;
     case "sent-done": S.cart = []; S.order = null; S.view = "bag"; saveCart(); close(); toast(t("sent_thanks"), false); break;
     case "sent-edit": S.view = "bag"; renderCart(); break;
-    case "qa": S.quiz.a.push(+el.dataset.v); S.quiz.step++; renderQuiz(); break;
-    case "quiz-reset": S.quiz = {step:0, a:[]}; renderQuiz(); break;
+    case "qa": if (S.quiz.step < 3){ S.quiz.a.push(+el.dataset.v); S.quiz.step++; renderQuiz(); focusQuiz(); } break;
+    case "quiz-back": if (S.quiz.step > 0){ S.quiz.step--; S.quiz.a.pop(); renderQuiz(); focusQuiz(); } break;
+    case "quiz-reset": S.quiz = {step:0, a:[]}; renderQuiz(); focusQuiz(); break;
     case "shade-card": shadeCard(el.dataset.shade); break;
     case "share-sun": sunCard(); break;
     case "demo-code": $("#vcode").value = "LB-7K2Q-0425"; verify("LB-7K2Q-0425"); break;
@@ -1678,14 +1859,17 @@ $("#vform") && $("#vform").addEventListener("submit", e => { e.preventDefault();
 $("#tform") && $("#tform").addEventListener("submit", e => { e.preventDefault(); trackOrder($("#t_ref").value, $("#t_phone").value); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){ if (VTO.isOpen) VTO.close(); else close(); }
-  // arrow keys inside the shade radiogroup
-  const sw = e.target.closest && e.target.closest("#swatches .sw");
-  if (sw && ["ArrowRight","ArrowLeft","ArrowDown","ArrowUp"].includes(e.key)){
+  // arrow keys, Home and End inside every set of shade buttons (one Tab stop per set)
+  const sw = e.target.closest && e.target.closest('[role="radio"][data-action="shade"]');
+  if (sw && ["ArrowRight","ArrowLeft","ArrowDown","ArrowUp","Home","End"].includes(e.key)){
     e.preventDefault();
     const i = SHADES.findIndex(s => s.id === S.shade), rtl = document.documentElement.dir === "rtl";
-    const fwd = e.key === "ArrowDown" || (e.key === "ArrowRight") !== rtl;
-    S.shade = SHADES[(i + (fwd ? 1 : -1) + SHADES.length) % SHADES.length].id; store.set("shade", S.shade);
-    shadeChanged(true); $(`#swatches [data-shade="${S.shade}"]`).focus();
+    let j;
+    if (e.key === "Home") j = 0;
+    else if (e.key === "End") j = SHADES.length - 1;
+    else { const fwd = e.key === "ArrowDown" || (e.key === "ArrowRight") !== rtl; j = (i + (fwd ? 1 : -1) + SHADES.length) % SHADES.length; }
+    const box = sw.closest("[id]");
+    pickShade(SHADES[j].id, box && box.id);
   }
 });
 // clear field errors as the user types
@@ -1722,6 +1906,10 @@ function start(saved){
   if ($("#uvNum")) fetchUV();     // the Sun Index is on the home page only
   syncCatalog();
   consentBar();
+  // arriving from "Track this order" on another page of the shop (see goTrack)
+  let tk = null;
+  try { tk = JSON.parse(sessionStorage.getItem("sss_lb_track") || "null"); sessionStorage.removeItem("sss_lb_track"); } catch (e) {}
+  if (tk && typeof tk.ref === "string" && LIVE && $("#track")) setTimeout(() => goTrack(tk.ref, typeof tk.phone === "string" ? tk.phone : ""), 300);
 }
 // Some preview hosts reload the page when a new version is published and offer window.claude.hot to carry state over.
 // Everywhere else this is simply start({}).

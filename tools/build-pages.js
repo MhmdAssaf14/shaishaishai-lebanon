@@ -38,7 +38,7 @@ function productMain(id){
   const lineHref = p.line === "banana" ? "./#shade" : "./#line-" + p.line;
   const row = (label, val) => `<div><dt>${esc(EN[label])}</dt><dd>${val}</dd></div>`;
   const rts = Object.keys(BUNDLES).filter(r => BUNDLES[r].items.includes(id));
-  return `<main id="pdPage">
+  return `<main id="main" tabindex="-1">
 <section class="pdp-top" data-tint="${p.line}"><div class="wrap" id="pdTop">
   <nav class="crumbs" aria-label="Breadcrumb"><ol>
     <li><a href="./">Home</a></li><li><a href="./#shop">${BRAND}</a></li><li><a href="${lineHref}">${LINE_NAME[p.line]}</a></li><li aria-current="page">${esc(p.name)}</li></ol></nav>
@@ -101,7 +101,8 @@ function productLd(id, url){
 // Links to sections of the home page, written once for the whole template.
 const shared = html
   .replace(/href="#top"/g, 'href="./"')
-  .replace(/href="#(?=[a-z])/g, 'href="./#');
+  .replace(/href="#(?=[a-z])/g, 'href="./#')
+  .replace(/href="\.\/#main"/g, 'href="#main"');     // "Skip to content" stays on its own page
 
 const made = [];
 for (const id of Object.keys(P)){
@@ -129,7 +130,7 @@ for (const id of Object.keys(P)){
   out = swap(out, /<script type="application\/ld\+json">[\s\S]*?<\/script>/, productLd(id, url), "JSON-LD");
   out = swap(out, /<link rel="preload" as="image" href="[^"]*">/, `<link rel="preload" as="image" href="assets/${p.img}">`, "image preload");
   out = swap(out, /<body>/, `<body data-product="${id}">`, "<body>");
-  out = swap(out, /<main>[\s\S]*?<\/main>/, productMain(id), "<main>");
+  out = swap(out, /<main id="main" tabindex="-1">[\s\S]*?<\/main>/, productMain(id), "<main>");
   fs.writeFileSync(path.join(ROOT, file), out, "utf8");
   made.push({file, title, title_len: title.length, desc_len: desc.length});
 }

@@ -65,7 +65,7 @@
   ]
 }
 </script>
-<script src="config.js?v=2026-12-23b"></script>
+<script src="config.js?v=2026-12-23c"></script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -913,6 +913,99 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
   #shade{scroll-margin-top:40px}
   .hero-media{justify-self:stretch; max-height:max(460px, calc(100svh - 170px))}
 }
+
+/* ===== 23 Dec (c): the eye cream on top of the shop, one photo per shade, Sephora-style buying, the bag ===== */
+/* a tube photo in a small square: the whole tube, never cropped */
+img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; padding:7% 0; box-sizing:border-box}
+.feature{margin:0 0 36px}
+.feat{display:grid; background:var(--tint); border-radius:22px; overflow:hidden}
+.feat-media{min-width:0}
+.feat-info{display:grid; align-content:start; gap:12px; padding:20px 18px 24px; min-width:0}
+.feat-info .pdp-brand{justify-self:start}
+.feat-name{font-family:var(--f-latin); font-size:clamp(1.3rem, 1.1rem + .9vw, 1.8rem); line-height:1.2; letter-spacing:-.015em; margin:0}
+.feat-name a{color:inherit; text-decoration:none}
+.feat-name a:hover{text-decoration:underline; text-underline-offset:4px}
+.feat-desc{font-size:15.5px; line-height:1.5; color:var(--fg-muted); margin:0}
+.feat-price{margin:2px 0 0}
+.feat-price .price--soon{font-size:15px; font-weight:600}
+.feat-links{display:flex; flex-wrap:wrap; gap:8px 20px; font-size:15px; margin-top:2px}
+@media (min-width:760px){
+  .feat{grid-template-columns:minmax(0, 1.08fr) minmax(0, 1fr); align-items:center}
+  .feat-info{padding:30px clamp(24px, 3.2vw, 48px)}
+}
+/* the shade photos: one slide per shade (the slide in view is the chosen shade) */
+.sg{position:relative; background:var(--tint, #FBF5D9)}
+.sg-track{display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; overscroll-behavior-x:contain; cursor:grab; touch-action:pan-x pan-y}
+.sg-track::-webkit-scrollbar{display:none}
+.sg-track:focus-visible{outline:3px solid var(--ink); outline-offset:-3px}
+.sg-track.is-drag{scroll-snap-type:none; cursor:grabbing; user-select:none; -webkit-user-select:none}
+.sg-slide{flex:0 0 100%; position:relative; aspect-ratio:1; margin:0; scroll-snap-align:start; scroll-snap-stop:always}
+/* wide screens: the featured card fits on the screen with its button (the photo is less tall than wide) */
+@media (min-width:760px){ .feat .sg-slide{aspect-ratio:auto; height:clamp(440px, 66vh, 600px)} }
+.sg-tube{position:absolute; left:33%; top:8%; height:80%; width:auto; transform:translateX(-50%) rotate(-5deg); transform-origin:50% 90%; filter:drop-shadow(0 22px 22px rgba(122,91,0,.16)); pointer-events:none; user-select:none; -webkit-user-drag:none}
+.sg-card{position:absolute; right:6%; bottom:13%; width:min(44%, 240px); margin:0; padding:10px 12px 13px; background:#fff; border-radius:16px; box-shadow:0 12px 30px rgba(22,23,20,.10); display:grid; gap:3px}
+.sg-card img{width:100%; height:auto; aspect-ratio:192/125; object-fit:contain; pointer-events:none; -webkit-user-drag:none}
+.sg-card b{display:flex; align-items:center; gap:7px; font-size:15.5px; font-weight:700; color:var(--ink)}
+.sg-card b i, .sq-new{font-style:normal; font-size:10.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; line-height:1; background:var(--ink); color:#fff; padding:4px 7px; border-radius:999px}
+.sg-card small{font-size:12.5px; line-height:1.35; color:var(--muted)}
+.sg .badge{z-index:2}
+.sg-hint{position:absolute; top:10px; right:10px; z-index:2; margin:0; background:var(--ink); color:#fff; font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px; pointer-events:none; transition:opacity 280ms var(--ease-out)}
+.sg--seen .sg-hint{opacity:0}
+.sg-bar{position:absolute; left:10px; right:10px; bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; pointer-events:none}
+.sg-count{background:rgba(255,255,255,.9); color:var(--ink); font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px}
+.sg-steps{display:none; gap:6px; pointer-events:auto}
+@media (hover:hover) and (pointer:fine){ .sg-steps{display:flex} }
+.sg-step{min-height:38px; padding:0 15px; border-radius:999px; background:rgba(255,255,255,.94); color:var(--ink); font-size:13.5px; font-weight:600; box-shadow:inset 0 0 0 1px rgba(22,23,20,.14); transition:background-color 160ms}
+.sg-step:hover{background:#fff}
+.sg-step:active{transform:scale(.97)}
+/* "Shade: Latte" over square buttons that show each shade's own cream */
+.sq-label{display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:4px 0 0; font-size:15.5px}
+.sq-label strong{font-weight:700}
+.sq-desc{flex-basis:100%; font-size:14px; color:var(--fg-muted)}
+.sqs{display:grid; grid-template-columns:repeat(7, minmax(0, 50px)); gap:8px}
+.sq{position:relative; aspect-ratio:1; padding:0; border-radius:9px; overflow:hidden; background:#fff; box-shadow:inset 0 0 0 1px rgba(22,23,20,.14); transition:box-shadow 160ms, transform 120ms var(--ease-out)}
+.sq img{display:block; width:100%; height:100%; object-fit:cover}
+.sq[aria-checked="true"]{box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--ink)}
+.sq:active{transform:scale(.95)}
+.sq:focus-visible{outline:2px solid var(--ink); outline-offset:5px}
+.sq[data-out]::after{content:""; position:absolute; inset:0; background:linear-gradient(to top right, transparent calc(50% - 1px), rgba(22,23,20,.65) 50%, transparent calc(50% + 1px))}
+.pdp-info .sqs{margin:4px 0 2px}
+/* quantity next to the big "Add to bag" */
+.buy-row{display:grid; grid-template-columns:auto minmax(0, 1fr); gap:10px}
+.buy-row > :only-child{grid-column:1/-1}
+.qty-pick{display:flex; align-items:center; gap:4px; min-height:52px; padding:0 8px 0 16px; border-radius:999px; background:#fff; box-shadow:inset 0 0 0 1.5px var(--ink); font-size:14px; font-weight:600; color:var(--ink)}
+.qty-pick select{font:inherit; font-weight:600; color:inherit; background:transparent; border:0; min-height:48px; padding:0 4px; cursor:pointer}
+.qty-pick:focus-within{outline:2px solid var(--ink); outline-offset:2px}
+/* product page: the eye cream's other photos, opened large */
+.pd-photos{display:grid; gap:8px; margin-top:14px}
+.pd-photos-h{margin:0; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--fg-muted)}
+.pd-photos-row{display:flex; flex-wrap:wrap; gap:12px}
+.pd-photo{display:grid; gap:6px; width:108px; padding:0; text-align:start; font-size:13px; font-weight:600; color:var(--fg)}
+.pd-photo img{width:108px; height:108px; object-fit:cover; border-radius:12px; box-shadow:inset 0 0 0 1px rgba(22,23,20,.12)}
+.pd-photo:hover img{filter:brightness(.96)}
+.pdp .sg{border-radius:18px; overflow:hidden}
+.pv{border:0; padding:0; background:transparent; max-width:min(94vw, 760px); max-height:94vh; overflow:visible}
+.pv::backdrop{background:rgba(22,23,20,.74)}
+.pv img{display:block; max-width:100%; max-height:calc(94vh - 72px); margin:0 auto; border-radius:14px; background:#fff}
+.pv .btn{display:flex; margin:12px auto 0; background:#fff; color:var(--ink); border-color:#fff}
+/* bag before launch */
+.req-note{margin:0 0 2px; font-size:14.5px; color:var(--fg-muted); text-align:center}
+.line-item .price--soon{font-size:13px; color:var(--fg-muted); white-space:nowrap}
+/* the message after "Add to bag" shows the product */
+.toast img{flex:none; width:40px; height:40px; border-radius:9px; object-fit:cover; background:var(--surface)}
+.toast img.is-tube{padding:3px 0; background:#FBF5D9}
+.toast img[hidden]{display:none}
+/* the bag animation */
+.bagfx{position:fixed; inset:0; z-index:140; pointer-events:none}
+.bagfx-bag{position:absolute; transform-origin:50% 100%; color:var(--ink)}
+.bagfx-handle{position:absolute; left:0; top:-38px; width:100%; height:46px}
+.bagfx-back{position:absolute; inset:0; border-radius:6px 6px 12px 12px; background:#3B3C37}
+.bagfx-item{position:absolute; left:0; top:0; width:64px; height:64px; object-fit:cover; border-radius:12px; background:var(--surface); box-shadow:0 10px 22px rgba(22,23,20,.24); will-change:transform}
+.bagfx-item.is-tube{width:26px; height:116px; padding:0; border-radius:0; background:none; box-shadow:none; filter:drop-shadow(0 8px 10px rgba(22,23,20,.22))}
+.bagfx-front{position:absolute; left:0; right:0; top:12px; bottom:0; display:grid; place-items:center; border-radius:3px 3px 12px 12px; background:var(--ink); box-shadow:0 24px 46px rgba(22,23,20,.32)}
+.bagfx-mark{display:grid; text-align:center; font-family:var(--f-latin); font-size:15px; line-height:1.05; letter-spacing:-.03em; color:#F6F7F1}
+.bagfx-mark b{font-weight:700}
+@media (prefers-reduced-motion: reduce){ .sg-hint{transition:none} }
 </style>
 </head>
 <body>
@@ -1044,6 +1137,7 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
       <p class="shop-count" id="shopCount" aria-live="polite"></p>
       <div class="chips" role="group" aria-label="Filter products" data-i18n-aria="al_filter" id="chips"></div>
     </div>
+    <div class="feature" id="feature" hidden></div>
     <div class="grid" id="grid"><!-- product links: written by tools/build-pages.js --><ul class="grid-static"><li><a href="caffeine-shot-toning-booster.html">shaishaishai CAFFEINE SHOT Toning Booster</a></li><li><a href="caffeine-shot-vita-c-bubble-serum.html">shaishaishai CAFFEINE SHOT Vita C Bubble Serum</a></li><li><a href="caffeine-shot-vita-c-toning-serum.html">shaishaishai CAFFEINE SHOT Vita C Toning Serum</a></li><li><a href="caffeine-shot-vita-c-toning-mask.html">shaishaishai CAFFEINE SHOT Vita C Toning Mask</a></li><li><a href="caffeine-shot-dark-spot-eye-cream.html">shaishaishai CAFFEINE SHOT Dark Spot Eye Cream</a></li><li><a href="banana-pdrn-conceal-eye-cream.html">shaishaishai BANANA PDRN Conceal Eye Cream</a></li><li><a href="banana-pdrn-tone-up-sun-primer.html">shaishaishai BANANA PDRN Tone Up Sun Primer</a></li><li><a href="aloe-pdrn-cooling-sebum-toner.html">shaishaishai ALOE PDRN Cooling Sebum Toner</a></li><li><a href="aloe-pdrn-cooling-repair-ampoule.html">shaishaishai ALOE PDRN Cooling Repair Ampoule</a></li><li><a href="aloe-pdrn-cooling-gel-pad-mask.html">shaishaishai ALOE PDRN Cooling Gel Pad Mask</a></li><li><a href="aloe-pdrn-cooling-repair-cream.html">shaishaishai ALOE PDRN Cooling Repair Cream</a></li></ul></div>
   </div>
 </section>
@@ -1320,8 +1414,8 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><img id="toastImg" alt="" width="40" height="40" hidden><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
 
-<script src="app.js?v=2026-12-23b"></script>
+<script src="app.js?v=2026-12-23c"></script>
 </body>
 </html>

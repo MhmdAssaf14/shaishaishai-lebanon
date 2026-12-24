@@ -27,22 +27,29 @@ let DELIVERY_FEE = 4;                 // USD under threshold
 
 /* ============ DATA ============ */
 const LINES = {
-  banana:{tint:"#FBF5D9", dot:"#F4C842", tile:"banana-shades.jpg"},
+  banana:{tint:"#FBF5D9", dot:"#F4C842", tile:"banana-shades-7.jpg"},
   aloe:{tint:"#E9F0EA", dot:"#9FB5A4", tile:"aloe-ampoule.jpg"},
   caf:{tint:"#FCEBD3", dot:"#EB8E0D", tile:"caffeine-booster.jpg"}      // tile: the picture on the line's "Shop by line" tile
 };
 const LINE_NAME = {banana:"BANANA PDRN", aloe:"ALOE PDRN", caf:"CAFFEINE SHOT"};
 const LINE_ORDER = ["caf", "banana", "aloe"];                     // CAFFEINE SHOT first, everywhere (the shop filters by line)
+// Shade photos (23 Dec 2026), all the brand's own, none recoloured:
+//   assets/banana-cut-<id>.webp     that shade's tube, cut out of the 7-tube photo on shaishaishai.kr (product 303)
+//   assets/banana-smear-<id>.jpg    that shade's cream, from the shade chart on the same page (its labels removed)
+//   assets/banana-sq-<id>.jpg       a square of that cream, for the shade buttons
+//   assets/banana-onskin-<id>.jpg   skin: true only: "5 shades to match your skin" (shaishaishai.shop). Honey and
+//                                   Ginger are newer (isNew: the KR page launches them as new) and have no such photo.
 const SHADES = [
-  {id:"cream",   name:"Cream",   c:"#F2D7BF", ink:"#161714"},
-  {id:"vanilla", name:"Vanilla", c:"#E9C49E", ink:"#161714"},
-  {id:"honey",   name:"Honey",   c:"#DFB48A", ink:"#161714"},
-  {id:"latte",   name:"Latte",   c:"#D4A276", ink:"#161714"},
-  {id:"ginger",  name:"Ginger",  c:"#C38E62", ink:"#161714"},
-  {id:"caramel", name:"Caramel", c:"#B07A4F", ink:"#FFFFFF"},
-  {id:"toffee",  name:"Toffee",  c:"#7E4F32", ink:"#FFFFFF"}
+  {id:"cream",   name:"Cream",   c:"#F2D7BF", ink:"#161714", skin:true},
+  {id:"vanilla", name:"Vanilla", c:"#E9C49E", ink:"#161714", skin:true},
+  {id:"honey",   name:"Honey",   c:"#DFB48A", ink:"#161714", isNew:true},
+  {id:"latte",   name:"Latte",   c:"#D4A276", ink:"#161714", skin:true},
+  {id:"ginger",  name:"Ginger",  c:"#C38E62", ink:"#161714", isNew:true},
+  {id:"caramel", name:"Caramel", c:"#B07A4F", ink:"#FFFFFF", skin:true},
+  {id:"toffee",  name:"Toffee",  c:"#7E4F32", ink:"#FFFFFF", skin:true}
 ];
-// price: a number once the Lebanese retail price is confirmed; null shows "Price coming soon" and a "Notify me" button.
+// price: a number once the Lebanese retail price is confirmed; null shows "Price coming soon". Before launch (no back
+// end) "Add to bag" still works: the bag is then sent to the shop on WhatsApp, which replies with prices (canBag).
 // The shop sells these eleven (owner's list, 23 Dec 2026). Shop order = the order below: CAFFEINE SHOT first, each line
 // in the order its products are used. Not sold here (owner's decisions, 22–23 Dec 2026): ALOE PDRN Cooling Mud Mask,
 // REPAIR MILKY, LIPOSOME REPAIR and GREEN PAPAYA.
@@ -55,7 +62,7 @@ const P = {
   "caf-serum":      {name:"CAFFEINE SHOT Vita C Toning Serum", ing:["Niacinamide", "Vitamin C derivative", "Caffeine"], line:"caf", size:"30ml", price:null, img:"caffeine-serum.jpg", img2:"caffeine-model.jpg"},
   "caf-mask":       {name:"CAFFEINE SHOT Vita C Toning Mask", ing:["Niacinamide 2%", "Caffeine 1.8%", "Glutathione", "Vita 10 Complex"], line:"caf", size:"25ml", price:null, img:"caffeine-toning-mask.jpg", img2:"caffeine-toning-mask-face.jpg"},
   "caf-eye":        {name:"CAFFEINE SHOT Dark Spot Eye Cream", ing:["Caffeine 1.8%", "Niacinamide 2%", "Adenosine 0.04%", "Panthenol 1%"], line:"caf", size:"30g", price:null, img:"caffeine-eye-cream.jpg", img2:"caffeine-eye-cream-model.jpg"},
-  "banana-eye":     {name:"BANANA PDRN Conceal Eye Cream", ing:["Banana PDRN", "Banana extract", "Niacinamide", "Panthenol", "Ectoin"], line:"banana", size:"15g", price:null, img:"banana-shades.jpg", img2:"banana-swatch-model.jpg", shades:true, badge:"viral"},
+  "banana-eye":     {name:"BANANA PDRN Conceal Eye Cream", ing:["Banana PDRN", "Banana extract", "Niacinamide", "Panthenol", "Ectoin"], line:"banana", size:"15g", price:null, img:"banana-shades-7.jpg", img2:"banana-swatch-model.jpg", shades:true, badge:"viral"},
   "banana-sun":     {name:"BANANA PDRN Tone Up Sun Primer", ing:["3 UV filters (9%)", "Niacinamide 2%", "Banana PDRN", "Banana extract", "Ectoin", "Panthenol"], line:"banana", size:"35ml", price:null, img:"banana-sun-primer.jpg", img2:"banana-sun-primer-tube.jpg"},
   "aloe-toner":     {name:"ALOE PDRN Cooling Sebum Toner", ing:["Witch hazel leaf water 3%", "Aloe leaf water 3%", "Green tea water 2%", "Aloe PDRN", "10 types of hyaluronic acid"], line:"aloe", size:"200ml", price:null, img:"aloe-sebum-toner.jpg", img2:"aloe-sebum-toner-water.jpg"},
   "aloe-ampoule":   {name:"ALOE PDRN Cooling Repair Ampoule", ing:["Aloe leaf water 60%", "Aloe PDRN", "10 types of hyaluronic acid", "Collagen water", "Adenosine"], line:"aloe", size:"30ml", price:null, img:"aloe-ampoule.jpg", img2:"aloe-ampoule-splash.jpg"},
@@ -134,6 +141,15 @@ en:{
   ft_dist_short:"Official exclusive distributor of shaishaishai in Lebanon",
   shop_1:"1 product", shop_n:"{n} products", details:"View details", details_aria:"View details: {n}", k_banana_eye:"Tinted eye cream", k_aloe_ampoule:"Ampoule", k_caf_booster:"Toner", k_caf_serum:"Serum",
   add:"Add", add_to_bag:"Add to bag",
+  // shade gallery, featured card, bag before prices (23 Dec)
+  sg_al:"{p}, one photo per shade. Swipe, or use the arrow keys, to change the shade.", sg_of:"{s}, {n} of {t}",
+  sg_prev:"Previous", sg_next:"Next", sg_hint:"Swipe to see every shade", shade_new:"New",
+  qty_l:"Qty", feat_more:"Full details", more_photos:"More photos", on_skin:"{s} on skin", all_shades:"All {n} shades", pd_applied:"Under the eye",
+  photo_open:"Open the photo: {n}", photo_close:"Close photo",
+  req_note:"Prices coming soon. Send us your bag on WhatsApp and we'll reply.",
+  req_send:"Send my bag on WhatsApp", req_end:"Please send me the prices and how to get them. Thank you.",
+  keep_shopping:"Keep shopping", price_soon_short:"Price soon",
+  req_sent_p:"Your bag is written out in WhatsApp. Press send there and we'll reply.",
   sun_h:"Sun Index", sun_p:"Live UV across Lebanon, and skin care to go with it.",
   sun_note:"Only the BANANA PDRN Tone Up Sun Primer is sun protection (SPF50+ PA++++). The rest is skin care. Cover up and seek shade too.",
   c_beirut:"Beirut", c_tripoli:"Tripoli", c_saida:"Saida", c_zahle:"Zahle", c_faraya:"Faraya",
@@ -274,7 +290,8 @@ en:{
   consent_txt:"We use cookies to measure visits and improve our ads.", consent_yes:"Accept", consent_no:"No thanks",
   // after usability testing (23 Dec)
   skip:"Skip to content", undo:"Undo", removed:"Removed {n}.", last_order:"Your last order: {r}",
-  pv_note:"Ordering opens soon. Tap Notify me and we'll message you on WhatsApp when it does.",
+  pv_note:"Prices coming soon. Add it to your bag, then send the bag to us on WhatsApp and we'll reply.",
+  pv_note_live:"Ordering opens soon. Tap Notify me and we'll message you on WhatsApp when it does.",
   as_del:"Delivery across Lebanon: Beirut next day, elsewhere 1–3 days. {f}, free from {m}.",
   as_pay:"Pay cash on delivery or with Whish.", as_ret:"Unopened? Return it within 14 days.",
   m_help:"Help & delivery", mk_caf:"Toner, serums, mask, eye cream", mk_banana:"SPF50+ sun primer, eye cream in 7 shades", mk_aloe:"Toner, ampoule, mask, cream",
@@ -340,6 +357,7 @@ const S = {
   cart: store.get("cart", []),          // cleaned by cleanCart() at boot: storage can hold anything
   shade: (v => SHADES.some(s => s.id === v) ? v : "latte")(store.get("shade", "latte")),
   filter: "all",
+  qty: {},         // the "Qty" chosen next to each "Add to bag" (by the select's id)
   city: "beirut",
   uv: {},          // cityId -> {now, max, live}
   quiz: {step:0, a:[]},
@@ -381,6 +399,13 @@ const priced = id => { const x = P[id] || BUNDLES[id]; return !!x && typeof x.pr
 const priceTag = id => priced(id)
   ? `<span class="price num" dir="ltr">${money((P[id] || BUNDLES[id]).price)}</span>`
   : `<span class="price price--soon">${esc(t("price_soon"))}</span>`;
+// Can it go in the bag? With the back end: once it has a price. Before launch: always. A bag with something that has
+// no price yet is sent to the shop on WhatsApp instead of going to checkout, and the shop replies with prices.
+const hasOwn = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+const canBag = id => LIVE ? priced(id) : hasOwn(P, id) || hasOwn(BUNDLES, id);
+// The eye cream's own tube for the chosen shade (one real photo per shade); other products: their pack shot.
+const tubeOf = sid => `assets/banana-cut-${sid}.webp`;
+const imgOf = (id, shade) => P[id] && P[id].shades && shade ? tubeOf(shade) : `assets/${(P[id] || BUNDLES[id]).img}`;
 
 /* ============ LIVE BACK END ============ */
 async function apiCall(path, opts = {}){
@@ -584,13 +609,13 @@ function renderShade(animate){
 /* ============ RENDER: CHAPTERS / SHOP ============ */
 function mini(id, label){
   const p = P[id], shade = p.shades ? S.shade : null, ask = shade ? `${p.name} (${shadeById(shade).name})` : p.name;
-  const action = !priced(id)
+  const action = !canBag(id)
     ? `<a class="pill" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(ask))}" aria-label="${esc(t("notify_aria", {n: ask}))}">${esc(t("notify"))}</a>`
     : isOut(id, shade)
     ? `<span class="soldout">${esc(t("sold_out"))}</span>`
-    : `<button class="pill pill--solid" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: p.name}))}">${esc(t("add_to_bag"))}</button>`;
+    : `<button class="pill pill--solid" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: ask}))}">${esc(t("add_to_bag"))}</button>`;
   return `<div class="mini" style="--tint:${LINES[p.line].tint}">
-    <a class="mini-img" href="${pageOf(id)}" tabindex="-1" aria-hidden="true"><img src="assets/${p.img}" alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="200" height="200"></a>
+    <a class="mini-img" href="${pageOf(id)}" tabindex="-1" aria-hidden="true"><img src="${imgOf(id, shade)}"${shade ? ' class="is-tube"' : ""} alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="200" height="200"></a>
     <div class="mini-txt">${typeof label === "string" ? `<span class="st-l">${esc(t(label))}</span>` : ""}
       <h3><a class="card-link" href="${pageOf(id)}">${brandTag()}${p.name}</a></h3>
       <p>${esc(t("d_"+id.replace(/-/g,"_")))}</p>
@@ -632,21 +657,155 @@ function renderShop(){
   // All products, then one chip per line, next to the grid (the line tiles above do the same)
   $("#chips").innerHTML = [["all", t("f_all")], ...LINE_ORDER.map(l => [l, LINE_NAME[l]])].map(([f, label]) =>
     `<button class="chip" data-action="filter" data-f="${f}" aria-pressed="${S.filter === f}">${esc(label)}</button>`).join("");
-  $("#grid").innerHTML = ids.map(cardHTML).join("");
+  // the featured product sits on top of the shop, so the grid under it doesn't repeat it
+  const feat = ids.includes(FEATURED);
+  renderFeature(feat);
+  $("#grid").innerHTML = ids.filter(id => !(feat && id === FEATURED)).map(cardHTML).join("");
+}
+
+/* ============ FEATURED PRODUCT + SHADE GALLERY ============ */
+// The owner's pick (23 Dec): the BANANA PDRN Conceal Eye Cream on top of the shop, one swipeable photo per shade.
+const FEATURED = "banana-eye";
+const shadeIdx = () => Math.max(0, SHADES.findIndex(s => s.id === S.shade));
+// One slide per shade: that shade's own tube and its cream. Swiping, dragging or the arrow keys change the shade
+// everywhere on the page (the slide in view IS the chosen shade).
+function sgHTML(gid){
+  const p = P[FEATURED];
+  return `<div class="sg" id="${gid}">
+    <div class="sg-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(t("sg_al", {p: BRAND + " " + p.name}))}">${SHADES.map((s, n) => `
+      <figure class="sg-slide" role="group" aria-roledescription="slide" aria-label="${esc(t("sg_of", {s: s.name, n: n + 1, t: SHADES.length}))}" data-shade="${s.id}">
+        <img class="sg-tube" src="${tubeOf(s.id)}" alt="${esc(BRAND + " " + p.name + ", " + s.name)}" width="90" height="424" draggable="false">
+        <figcaption class="sg-card"><img src="assets/banana-smear-${s.id}.jpg" alt="" width="192" height="125" draggable="false"><b>${s.name}${s.isNew ? ` <i>${esc(t("shade_new"))}</i>` : ""}</b><small>${esc(t("s_" + s.id))}</small></figcaption>
+      </figure>`).join("")}
+    </div>
+    ${p.badge ? `<span class="badge">${esc(t("b_" + p.badge))}</span>` : ""}
+    <p class="sg-hint" aria-hidden="true">${esc(t("sg_hint"))}</p>
+    <div class="sg-bar"><span class="sg-count num" aria-hidden="true"></span>
+      <span class="sg-steps"><button class="sg-step" data-action="sg-step" data-d="-1">${esc(t("sg_prev"))}</button><button class="sg-step" data-action="sg-step" data-d="1">${esc(t("sg_next"))}</button></span></div>
+  </div>`;
+}
+// Bring every shade gallery in root to the chosen shade (smoothly after a tap on a shade, at once otherwise).
+function sgSync(root = document, smooth = false){
+  const i = shadeIdx(), s = SHADES[i];
+  $$(".sg", root).forEach(g => {
+    const tr = $(".sg-track", g), w = tr ? tr.clientWidth : 0;
+    if (w && Math.abs(tr.scrollLeft - i * w) > 1) tr.scrollTo({left: i * w, behavior: smooth && !reduced ? "smooth" : "auto"});
+    const c = $(".sg-count", g); if (c) c.textContent = `${s.name} · ${i + 1}/${SHADES.length}`;
+    $$(".sg-step", g).forEach(b => b.setAttribute("aria-label",
+      `${t(+b.dataset.d < 0 ? "sg_prev" : "sg_next")}: ${SHADES[(i + (+b.dataset.d) + SHADES.length) % SHADES.length].name}`));
+  });
+}
+// Sephora-style shade picker: "Shade: Latte" and what it suits, over square buttons that show each shade's own cream.
+function shadePickHTML(boxId){
+  const sh = shadeById(S.shade);
+  return `<p class="sq-label">${esc(t("shade_l"))}: <strong>${sh.name}</strong>${sh.isNew ? ` <span class="sq-new">${esc(t("shade_new"))}</span>` : ""}<span class="sq-desc">${esc(t("s_" + sh.id))}</span></p>
+    <div class="sqs" id="${boxId}" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(s => `<button class="sq" role="radio" aria-checked="${s.id === sh.id}" tabindex="${swTab(s.id)}" data-action="shade" data-shade="${s.id}"${isOut(FEATURED, s.id) ? " data-out" : ""} aria-label="${esc(s.name + (s.isNew ? ", " + t("shade_new") : "") + (isOut(FEATURED, s.id) ? ", " + t("sold_out") : ""))}" title="${esc(s.name)}"><img src="assets/banana-sq-${s.id}.jpg" alt="" width="96" height="96"></button>`).join("")}</div>`;
+}
+// Quantity and the big "Add to bag" button (the product's own shade, if it has shades).
+function buyRowHTML(id, qtyId){
+  const p = P[id], shade = p.shades ? S.shade : null, sh = shade ? shadeById(shade) : null, ask = sh ? `${p.name} (${sh.name})` : p.name;
+  if (!canBag(id)) return `<div class="buy-row">${waBtn("btn btn--block", notifyLink(ask), t("notify_aria", {n: ask}), t("notify_long"))}</div>`;
+  if (isOut(id, shade)) return `<div class="buy-row"><button class="btn btn--block" disabled>${esc(t("sold_out"))}</button></div>`;
+  const q = Math.min(5, Math.max(1, S.qty[qtyId] || 1));
+  return `<div class="buy-row">
+    <label class="qty-pick" for="${qtyId}"><span>${esc(t("qty_l"))}</span><select id="${qtyId}" data-qty>${[1, 2, 3, 4, 5].map(n => `<option${n === q ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+    <button class="btn btn--block" data-action="add" data-id="${id}"${shade ? ` data-shade="${shade}"` : ""} data-qty-from="${qtyId}">${esc(sh ? t("add_shade", {s: sh.name}) : t("add_to_bag"))}${priced(id) ? ` · <span class="num" dir="ltr">${money(p.price)}</span>` : ""}</button>
+  </div>`;
+}
+// The featured card is built once: a redraw (a new shade, a filter) only refreshes its text and buttons, so the
+// gallery is never rebuilt in the middle of a swipe.
+function renderFeature(show){
+  const box = $("#feature"); if (!box) return;
+  const wasHidden = box.hidden;
+  box.hidden = !show; if (!show) return;
+  const fresh = !$("#sgFeat", box), p = P[FEATURED], key = FEATURED.replace(/-/g, "_"), sh = shadeById(S.shade);
+  if (fresh) box.innerHTML = `<article class="feat" aria-labelledby="featName" style="--tint:${LINES[p.line].tint}">
+      <div class="feat-media">${sgHTML("sgFeat")}</div>
+      <div class="feat-info" id="featInfo"></div>
+    </article>`;
+  $("#featInfo").innerHTML = `
+    <a class="pdp-brand" href="${pageOf(FEATURED)}">${BRAND}</a>
+    <h3 class="feat-name" id="featName"><a href="${pageOf(FEATURED)}?shade=${sh.id}">${p.name}</a></h3>
+    <p class="card-kind" style="--dot:${LINES[p.line].dot}">${esc(t("k_" + key))} · <span dir="ltr">${esc(p.size)}</span> · <span>${esc(t("shades_n", {n: SHADES.length}))}</span></p>
+    <p class="feat-desc">${esc(t("d_" + key))}</p>
+    ${shadePickHTML("sqFeat")}
+    <p class="feat-price">${priceTag(FEATURED)}</p>
+    ${buyRowHTML(FEATURED, "featQty")}
+    <div class="feat-links"><a class="textlink" href="${pageOf(FEATURED)}?shade=${sh.id}">${esc(t("feat_more"))}</a>
+      <button class="textlink" data-action="open-vto">${esc(t("vto_live", {s: sh.name}))}</button>
+      <button class="textlink" data-action="open-quiz">${esc(t("cta_shade"))}</button></div>`;
+  sgSync(box, !fresh && !wasHidden);
+}
+// A swipe (or a drag) settles: the slide in view becomes the chosen shade.
+document.addEventListener("scroll", e => {
+  const tr = e.target;
+  if (!tr || !tr.classList || !tr.classList.contains("sg-track")) return;
+  const w = tr.clientWidth; if (!w) return;
+  const g = tr.closest(".sg"), i = Math.max(0, Math.min(SHADES.length - 1, Math.round(tr.scrollLeft / w)));
+  const c = $(".sg-count", g); if (c) c.textContent = `${SHADES[i].name} · ${i + 1}/${SHADES.length}`;
+  if (i !== shadeIdx()) g.classList.add("sg--seen");          // the "swipe" hint has done its job
+  clearTimeout(tr._settle);
+  tr._settle = setTimeout(() => {
+    if (tr._drag || !tr.isConnected) return;
+    const s = SHADES[Math.round(tr.scrollLeft / tr.clientWidth)];
+    if (s && s.id !== S.shade) pickShade(s.id);
+  }, 120);
+}, {capture: true, passive: true});
+// With a mouse: drag the photos like a finger would (a short flick is enough).
+document.addEventListener("pointerdown", e => {
+  const tr = e.target.closest && e.target.closest(".sg-track");
+  if (!tr || e.pointerType !== "mouse" || e.button !== 0) return;
+  const x0 = e.clientX, s0 = tr.scrollLeft;
+  tr._drag = true; tr.classList.add("is-drag");
+  const move = ev => { tr.scrollLeft = s0 - (ev.clientX - x0); };
+  const up = ev => {
+    removeEventListener("pointermove", move); removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+    tr._drag = false; tr.classList.remove("is-drag");
+    const w = tr.clientWidth, dx = ev.clientX - x0;
+    let i = Math.round(s0 / w); if (Math.abs(dx) > w * 0.1) i += dx < 0 ? 1 : -1;
+    i = Math.max(0, Math.min(SHADES.length - 1, i));
+    tr.scrollTo({left: i * w, behavior: reduced ? "auto" : "smooth"});
+    if (i === shadeIdx()) sgSync(tr.closest(".sg").parentNode);
+  };
+  addEventListener("pointermove", move); addEventListener("pointerup", up); addEventListener("pointercancel", up);
+});
+addEventListener("resize", () => sgSync());
+// More photos of the eye cream, opened large in a viewer: the chosen shade on skin (when the brand has that photo),
+// the model with every shade, and the seven tubes.
+function photosHTML(id){
+  const p = P[id], sh = shadeById(S.shade);
+  const list = [
+    sh.skin && {src: `assets/banana-onskin-${sh.id}.jpg`, label: t("on_skin", {s: sh.name})},
+    p.img2 && {src: `assets/${p.img2}`, label: t("pd_applied")},
+    {src: `assets/${p.img}`, label: t("all_shades", {n: SHADES.length})}
+  ].filter(Boolean);
+  return `<p class="pd-photos-h">${esc(t("more_photos"))}</p>
+    <div class="pd-photos-row">${list.map(x => `<button class="pd-photo" data-action="view-photo" data-src="${esc(x.src)}" data-alt="${esc(x.label)}" aria-label="${esc(t("photo_open", {n: x.label}))}"><img src="${esc(x.src)}" alt="" loading="lazy" width="120" height="120"><span>${esc(x.label)}</span></button>`).join("")}</div>`;
+}
+function viewPhoto(src, alt){
+  let d = $("#photoView");
+  if (!d){
+    d = document.createElement("dialog"); d.id = "photoView"; d.className = "pv";
+    d.innerHTML = `<img alt=""><button class="btn btn--sm" data-action="close-photo">${esc(t("photo_close"))}</button>`;
+    d.addEventListener("click", e => { if (e.target === d) d.close(); });      // a tap beside the photo closes it
+    document.body.appendChild(d);
+  }
+  const im = $("img", d); im.src = src; im.alt = alt;
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
 }
 function cardHTML(id){
     const p = P[id], key = id.replace(/-/g, "_"), shade = p.shades ? S.shade : null;
     const dots = p.shades ? `<div class="mini-dots" role="radiogroup" aria-label="${esc(t("al_shade_card"))}">${SHADES.map(s=>`<button role="radio" aria-checked="${s.id===S.shade}" tabindex="${swTab(s.id)}" aria-label="${s.name}" title="${s.name}" data-action="shade" data-shade="${s.id}" style="--c:${s.c}"></button>`).join("")}</div>
       <p class="card-shade">${esc(t("shade_l"))}: <strong>${shadeById(S.shade).name}</strong></p>` : "";
     const ask = p.shades ? `${p.name} (${shadeById(S.shade).name})` : p.name;
-    const buy = !priced(id)
+    const buy = !canBag(id)
       ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
       : isOut(id, shade)
       ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
-      : `<button class="btn btn--sm" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: p.name}))}">${esc(t("add_to_bag"))}</button>`;
+      : `<button class="btn btn--sm" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: ask}))}">${esc(t("add_to_bag"))}</button>`;
     return `<article class="card">
-      <a class="card-media" href="${pageOf(id)}" tabindex="-1" aria-hidden="true" style="--tint:${LINES[p.line].tint}">
-        <img src="assets/${p.img}" alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="1000" height="1000">
+      <a class="card-media" href="${pageOf(id)}${shade ? "?shade=" + shade : ""}" tabindex="-1" aria-hidden="true" style="--tint:${LINES[p.line].tint}">
+        <img src="${imgOf(id, shade)}"${shade ? ' class="is-tube"' : ""} alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="1000" height="1000">
         ${p.img2?`<img src="assets/${p.img2}" alt="" loading="lazy">`:""}
         ${p.badge?`<span class="badge">${esc(t("b_"+p.badge))}</span>`:""}
       </a>
@@ -671,39 +830,40 @@ function renderProductPage(){
   const p = P[id], key = id.replace(/-/g, "_"), sh = shadeById(S.shade), shade = p.shades ? sh.id : null;
   const row = (label, html) => `<div><dt>${esc(t(label))}</dt><dd>${html}</dd></div>`;
   const lineHref = HOME + "#line-" + p.line;
-  // pictures: the pack shot first, then the second photo
+  // pictures: the pack shot first, then the second photo (the eye cream: one photo per shade, then "More photos")
   const pics = [p.img, p.img2].filter(Boolean);
   const shown = Math.min(S.pdPic || 0, pics.length - 1);
-  // the eye cream's button always names the chosen shade (shadeCta); other products add or notify as usual
-  const buy = p.shades ? shadeCta(sh, "btn btn--block")
-    : !priced(id)
-    ? waBtn("btn btn--block", notifyLink(p.name), t("notify_aria", {n: p.name}), t("notify_long"))
-    : isOut(id, shade)
-    ? `<button class="btn btn--block" disabled>${esc(t("sold_out"))}</button>`
-    : `<button class="btn btn--block" data-action="add" data-id="${id}">${esc(t("add_to_bag"))} · <span class="num" dir="ltr">${money(p.price)}</span></button>`;
-  // under the button: before launch, how "Notify me" works; at launch, delivery, payment and returns where people decide
-  const assure = !priced(id) ? `<p class="pdp-note">${esc(t("pv_note"))}</p>`
+  // under the button: before launch, how the bag works; at launch, delivery, payment and returns where people decide
+  const assure = !priced(id) ? `<p class="pdp-note">${esc(t(LIVE ? "pv_note_live" : "pv_note"))}</p>`
     : LIVE ? `<ul class="pdp-assure"><li>${esc(t("as_del", {f: money(DELIVERY_FEE).replace(".00", ""), m: money(FREE_DELIVERY).replace(".00", "")}))}</li><li>${esc(t("as_pay"))}</li><li>${esc(t(p.shades ? "swap" : "as_ret"))}</li></ul>` : "";
-  $("#pdTop").innerHTML = `
+  // The frame is drawn once per page; a new shade then only redraws the details beside the photos, so a swipe
+  // through the shades is never interrupted by a redraw.
+  const top = $("#pdTop"), fresh = top.dataset.built !== id;
+  if (fresh){
+    top.innerHTML = `
     <nav class="crumbs" aria-label="${esc(t("crumbs"))}"><ol>
       <li><a href="./">${esc(t("home"))}</a></li>
       <li><a href="${HOME}#shop">${BRAND}</a></li>
       <li><a href="${lineHref}">${LINE_NAME[p.line]}</a></li>
       <li aria-current="page">${esc(p.name)}</li></ol></nav>
     <div class="pdp">
-      <div class="pd-gallery">
-        <div class="pd-media${shown ? " pd-media--photo" : ""}${shown && p.shades ? " pd-media--swatch" : ""}" style="--tint:${LINES[p.line].tint}"><img id="pdImg" src="assets/${pics[shown]}" alt="${esc(BRAND + " " + p.name)}" width="1000" height="1000">${p.badge ? `<span class="badge">${esc(t("b_"+p.badge))}</span>` : ""}</div>
-        ${pics.length > 1 ? `<div class="pd-thumbs">${pics.map((src, n) => `<button class="pd-thumb" data-action="pd-pic" data-n="${n}" aria-pressed="${n === shown}" aria-label="${esc(t("pd_pic", {n: n + 1}))}" style="--tint:${LINES[p.line].tint}"><img src="assets/${src}" alt="" width="120" height="120"></button>`).join("")}</div>` : ""}
-      </div>
-      <div class="pdp-info">
+      <div class="pd-gallery" id="pdGal">${p.shades ? `${sgHTML("sgPd")}<div class="pd-photos" id="pdPhotos"></div>` : ""}</div>
+      <div class="pdp-info" id="pdInfo"></div>
+    </div>`;
+    top.dataset.built = id;
+  }
+  if (p.shades) $("#pdPhotos").innerHTML = photosHTML(id);
+  else $("#pdGal").innerHTML = `
+        <div class="pd-media${shown ? " pd-media--photo" : ""}" style="--tint:${LINES[p.line].tint}"><img id="pdImg" src="assets/${pics[shown]}" alt="${esc(BRAND + " " + p.name)}" width="1000" height="1000">${p.badge ? `<span class="badge">${esc(t("b_"+p.badge))}</span>` : ""}</div>
+        ${pics.length > 1 ? `<div class="pd-thumbs">${pics.map((src, n) => `<button class="pd-thumb" data-action="pd-pic" data-n="${n}" aria-pressed="${n === shown}" aria-label="${esc(t("pd_pic", {n: n + 1}))}" style="--tint:${LINES[p.line].tint}"><img src="assets/${src}" alt="" width="120" height="120"></button>`).join("")}</div>` : ""}`;
+  $("#pdInfo").innerHTML = `
         <a class="pdp-brand" href="${HOME}#shop">${BRAND}</a>
         <h1 class="pdp-name">${p.name}</h1>
         <p class="card-kind" style="--dot:${LINES[p.line].dot}">${esc(t("k_"+key))}${p.size ? ` · <span dir="ltr">${esc(p.size)}</span>` : ""}${p.shades ? ` · <span>${esc(t("shades_n", {n: SHADES.length}))}</span>` : ""}</p>
         <p class="pd-desc">${esc(t("d_"+key))}</p>
         <p class="pd-price">${priceTag(id)}</p>
-        ${p.shades ? `<div class="swatches pd-swatches" role="radiogroup" aria-label="${esc(t("shade_l"))}">${SHADES.map(x => `<button class="sw" role="radio" aria-checked="${x.id===sh.id}" tabindex="${swTab(x.id)}" data-action="shade" data-shade="${x.id}" style="--c:${x.c}"><b></b><span>${x.name}</span></button>`).join("")}</div>
-          <p class="pd-shade"><strong>${sh.name}</strong> · ${esc(t("s_"+sh.id))}</p>` : ""}
-        <div class="pdp-actions">${buy}${assure}${p.shades ? `<button class="btn btn--block btn--ghost" data-action="open-vto">${esc(t("vto_live", {s: sh.name}))}</button>
+        ${p.shades ? shadePickHTML("pdSw") : ""}
+        <div class="pdp-actions">${buyRowHTML(id, "pdQty")}${assure}${p.shades ? `<button class="btn btn--block btn--ghost" data-action="open-vto">${esc(t("vto_live", {s: sh.name}))}</button>
           <button class="textlink" data-action="open-quiz">${esc(t("quiz_cta"))}</button>` : ""}</div>
         <dl class="pd-facts">
           ${has("pt_"+key) ? row("pd_what", esc(t("pt_"+key))) : ""}
@@ -711,9 +871,8 @@ function renderProductPage(){
           ${has("how_"+key) ? row("pd_how", esc(t("how_"+key))) : ""}
           ${has("gtk_"+key) ? row("pd_gtk", esc(t("gtk_"+key))) : ""}
         </dl>
-        <p class="pdp-verify"><a href="${HOME}#verify">${esc(t("pdp_verify"))}</a></p>
-      </div>
-    </div>`;
+        <p class="pdp-verify"><a href="${HOME}#verify">${esc(t("pdp_verify"))}</a></p>`;
+  if (p.shades) sgSync(top, !fresh);
   const rts = Object.keys(BUNDLES).filter(rid => BUNDLES[rid].items.includes(id));
   if ($("#pdRt")) $("#pdRt").innerHTML = rts.length ? `
     <div class="sec-head"><h2>${esc(t("pdp_rt"))}</h2><a class="textlink" href="${HOME}#routines">${esc(t("pdp_rt_all"))}</a></div>
@@ -732,9 +891,9 @@ function renderProductPage(){
     addEventListener("resize", syncBuyBar);
   }
   const ask = p.shades ? `${p.name} (${sh.name})` : p.name;
-  const barBtn = !priced(id) ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
+  const barBtn = !canBag(id) ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
     : isOut(id, shade) ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
-    : `<button class="btn btn--sm" data-action="add" data-id="${id}"${p.shades ? ` data-shade="${sh.id}"` : ""}>${esc(t("add_to_bag"))}</button>`;
+    : `<button class="btn btn--sm" data-action="add" data-id="${id}"${p.shades ? ` data-shade="${sh.id}"` : ""} data-qty-from="pdQty">${esc(t("add_to_bag"))}</button>`;
   bar.innerHTML = `<p class="pdp-bar-txt"><b>${esc(p.name)}</b><span>${p.shades ? `${esc(sh.name)} · ` : ""}${priceTag(id)}</span></p>${barBtn}`;
   syncBuyBar();
 }
@@ -765,8 +924,8 @@ function routineHTML(id, here){
           ${pid === here ? `<b aria-current="page">${label}</b>` : `<a class="rt-link" href="${pageOf(pid)}"><b>${label}</b></a>`}
           ${has(how) ? `<small>${esc(t(how))}</small>` : ""}</div></li>`;
     }).join("");
-    const foot = priced(id)
-      ? `<span>${priceTag(id)}${sum && sum - b.price >= 1 ? `<span class="was num" dir="ltr">${money(sum)}</span>` : ""}</span>` +   // no "was" price for a saving under $1
+    const foot = canBag(id)
+      ? `<span>${priceTag(id)}${sum && priced(id) && sum - b.price >= 1 ? `<span class="was num" dir="ltr">${money(sum)}</span>` : ""}</span>` +   // no "was" price for a saving under $1
         (isOut(id, shade)
           ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
           : `<button class="btn btn--sm" data-action="add-bundle" data-id="${id}">${esc(t("add_routine"))}</button>`)
@@ -928,25 +1087,24 @@ function renderSun(){
 const MAX_QTY = 20;                    // per line; the shop server enforces the same limit
 const cartKey = (id, shade) => id + (shade ? ":" + shade : "");
 const needsShade = id => P[id] ? !!P[id].shades : !!BUNDLES[id] && BUNDLES[id].items.some(x => P[x].shades);
-const buyable = (id, shade) => priced(id) && !isOut(id, shade);
+const buyable = (id, shade) => canBag(id) && !isOut(id, shade);
 const notifyLink = name => waLink(t("wa_msg_notify", {n: name}));
 // The eye cream's main button for one shade: add it to the bag with its price, or, before there is a price,
 // a WhatsApp "notify me" for that shade.
 function shadeCta(sh, cls){
   const p = P["banana-eye"], name = `${p.name} (${sh.name})`;
-  if (!priced("banana-eye"))
+  if (!canBag("banana-eye"))
     return waBtn(cls, notifyLink(name), t("notify_aria", {n: name}), t("notify_shade", {s: sh.name}));
   if (isOut("banana-eye", sh.id)) return `<button class="${cls}" disabled>${esc(t("sold_out"))}</button>`;
-  return `<button class="${cls}" data-action="add" data-id="banana-eye" data-shade="${sh.id}">${esc(t("add_shade", {s: sh.name}))} · <span class="num" dir="ltr">${money(p.price)}</span></button>`;
+  return `<button class="${cls}" data-action="add" data-id="banana-eye" data-shade="${sh.id}">${esc(t("add_shade", {s: sh.name}))}${priced("banana-eye") ? ` · <span class="num" dir="ltr">${money(p.price)}</span>` : ""}</button>`;
 }
-// Nothing has a price yet (preview): the bag can't be filled, so its button is hidden until a price is set.
-const anyPriced = () => LIVE || Object.keys(P).some(priced) || Object.keys(BUNDLES).some(priced);
 // The bag comes from localStorage, so treat it as untrusted: keep only well-formed lines for things that can be bought now.
 function cleanCart(){
   const raw = Array.isArray(S.cart) ? S.cart : [];
   // Live mode: prices arrive with the catalogue a moment after the page opens. Until then keep anything the shop sells;
   // dropping unpriced lines here used to empty the bag on every page load (found in usability testing, 23 Dec).
-  const sellable = LIVE && !S.avail ? (id => Object.prototype.hasOwnProperty.call(P, id) || Object.prototype.hasOwnProperty.call(BUNDLES, id)) : priced;
+  // Before launch anything the shop sells can be in the bag (canBag).
+  const sellable = LIVE && !S.avail ? (id => hasOwn(P, id) || hasOwn(BUNDLES, id)) : canBag;
   const ok = i => i && typeof i === "object" && typeof i.id === "string" && sellable(i.id) && Number.isInteger(i.qty) && i.qty > 0
     && (i.shade == null || SHADES.some(s => s.id === i.shade)) && (!needsShade(i.id) || !!i.shade);
   const clean = raw.filter(ok).map(i => ({id: i.id, shade: needsShade(i.id) ? i.shade : null, qty: Math.min(i.qty, MAX_QTY)}));
@@ -957,11 +1115,14 @@ function cleanCart(){
 }
 function priceOf(item){ return (P[item.id] || BUNDLES[item.id]).price; }
 function cartTotals(gov){
+  // something without a price yet: no totals (the bag goes to the shop on WhatsApp, which replies with prices)
+  if (S.cart.some(i => !priced(i.id))) return {sub: 0, del: 0, tot: 0, n: S.cart.reduce((a, i) => a + i.qty, 0), unpriced: true};
   const sub = Math.round(S.cart.reduce((a, i) => a + priceOf(i) * i.qty, 0) * 100) / 100;
   const del = sub === 0 || sub >= FREE_DELIVERY ? 0 : deliveryFee(gov);
   return {sub, del, tot: Math.round((sub + del) * 100) / 100, n: S.cart.reduce((a, i) => a + i.qty, 0)};
 }
-function saveCart(){ store.set("cart", S.cart); updateCount(); }
+// quiet: the count changes when the bag animation lands, not before
+function saveCart(quiet){ store.set("cart", S.cart); if (!quiet) updateCount(); }
 // Every tab of the shop shares one bag (localStorage). When another tab changes it, take that version here too,
 // so a tab left open never writes an old bag over a newer one.
 addEventListener("storage", e => {
@@ -973,25 +1134,33 @@ addEventListener("storage", e => {
 function updateCount(bump){
   const {n} = cartTotals(), c = $("#bagCount");
   c.textContent = n; c.classList.toggle("on", n > 0);
-  $("#bagBtn").hidden = n === 0 && !anyPriced();
+  $("#bagBtn").hidden = false;          // always there, as in any shop (before launch too: the bag goes to WhatsApp)
   $("#bagBtn").setAttribute("aria-label", n === 0 ? t("bag_0") : n === 1 ? t("bag_1") : t("bag_n", {n}));
   if (bump){ c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump"); }
 }
-function addItem(id, shade, qty=1){
+function addItem(id, shade, qty=1, quiet=false){
   S.cart = store.get("cart", S.cart); cleanCart(); S.removed = null;     // start from the newest bag, in case another tab changed it
   const key = cartKey(id, shade), ex = S.cart.find(i => cartKey(i.id, i.shade) === key);
   if (ex) ex.qty = Math.min(MAX_QTY, ex.qty + qty); else S.cart.push({id, shade: shade || null, qty: Math.min(MAX_QTY, qty)});
   if (S.view === "sent") S.view = "bag";      // shopping again after a WhatsApp order: back to the bag
-  saveCart();
+  saveCart(quiet);
 }
 function itemName(i){
   if (BUNDLES[i.id]) return t(i.id.replace("rt-","rt_"));
   return P[i.id].name;
 }
-function itemImg(i){ return BUNDLES[i.id] ? BUNDLES[i.id].img : P[i.id].img; }
 function itemLine(i){ return BUNDLES[i.id] ? BUNDLES[i.id].line : P[i.id].line; }
+// a line's picture: the eye cream shows the tube of its own shade
+const itemPic = i => `<div class="mini-img" style="--tint:${LINES[itemLine(i)].tint}; background:var(--tint)"><img src="${imgOf(i.id, BUNDLES[i.id] ? null : i.shade)}" alt=""${P[i.id] && P[i.id].shades ? ' class="is-tube"' : ""} style="mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover"></div>`;
+const qtyHTML = (i, n) => `<div class="qty"><button data-action="qty" data-n="${n}" data-d="-1" aria-label="${esc(t("qty_less", {n: itemName(i)}))}">−</button><span class="num" aria-label="${esc(t("qty_now", {n: Number(i.qty) || 0}))}" role="img">${Number(i.qty) || 0}</span><button data-action="qty" data-n="${n}" data-d="1" aria-label="${esc(t("qty_more", {n: itemName(i)}))}">+</button></div>
+        <div><button class="rm" data-action="rm" data-n="${n}" aria-label="${esc(t("rm_named", {n: itemName(i)}))}">${esc(t("remove"))}</button></div>`;
+// Before launch, with something that has no price yet: the bag is written out for WhatsApp, and the shop replies.
+function reqMessage(){
+  const lines = S.cart.map(i => `• ${i.qty} × ${itemName(i)}${i.shade ? ` (${t("shade_l").toLowerCase()}: ${shadeById(i.shade).name})` : ""}`);
+  return [t("wa_msg_order"), "", ...lines, "", t("req_end")].join("\n");
+}
 function renderCart(){
-  const body = $("#cartBody"), foot = $("#cartFoot"), {sub, del, tot} = cartTotals();
+  const body = $("#cartBody"), foot = $("#cartFoot"), {sub, del, tot, unpriced} = cartTotals();
   if (S.view === "done" && S.order) return renderDone();
   if (S.view === "sent" && S.order && S.cart.length) return renderSent();
   if (S.view === "checkout" && S.cart.length) return renderCheckout();
@@ -1009,9 +1178,21 @@ function renderCart(){
   }
   // live mode, before the shop's prices have arrived (or if they can't be fetched): no made-up $0.00 totals
   if (LIVE && !S.avail){
-    body.innerHTML = `${undo}${S.cart.map(i => `<div class="line-item"><div class="mini-img" style="background:${LINES[itemLine(i)].tint}"><img src="assets/${itemImg(i)}" alt="" style="mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover"></div>
+    body.innerHTML = `${undo}${S.cart.map(i => `<div class="line-item">${itemPic(i)}
       <div><h3>${esc(itemName(i))}</h3>${i.shade ? `<p>${esc(t("shade_l"))}: ${shadeById(i.shade).name}</p>` : ""}<p>${esc(t("qty_now", {n: Number(i.qty) || 0}))}</p></div><span></span></div>`).join("")}`;
     foot.innerHTML = `<p class="muted" role="status">${esc(t("prices_wait"))}</p><button class="btn btn--block" disabled>${esc(t("checkout"))}</button>`;
+    return;
+  }
+  // before launch, with something not priced yet: change the bag freely, then send it to the shop on WhatsApp
+  if (!LIVE && unpriced){
+    body.innerHTML = `${undo}${S.cart.map((i, n) => `<div class="line-item">${itemPic(i)}
+      <div><h3>${esc(itemName(i))}</h3>${i.shade ? `<p>${esc(t("shade_l"))}: ${shadeById(i.shade).name}</p>` : ""}
+        ${qtyHTML(i, n)}</div>
+      <span class="price price--soon">${esc(priced(i.id) ? money(priceOf(i) * i.qty) : t("price_soon_short"))}</span>
+    </div>`).join("")}`;
+    foot.innerHTML = `<p class="req-note">${esc(t("req_note"))}</p>
+      <a class="btn btn--block" data-action="send-req" target="_blank" rel="noopener noreferrer" href="${esc(waLink(reqMessage()))}">${ICON_WA}<span>${esc(t("req_send"))}</span></a>
+      <a class="btn btn--block btn--ghost" href="${HOME}#shop" data-action="close-sheet">${esc(t("keep_shopping"))}</a>`;
     return;
   }
   const pct = Math.min(100, sub / FREE_DELIVERY * 100);
@@ -1019,10 +1200,9 @@ function renderCart(){
     <div class="meter"><p>${sub >= FREE_DELIVERY ? esc(t("meter_ok")) : esc(t("meter_left", {n: money(Math.round((FREE_DELIVERY - sub)*100)/100)}))}</p>
       <div class="track" style="--p:${pct}%"><b></b><i></i></div></div>
     ${S.cart.map((i, n) => `<div class="line-item">
-      <div class="mini-img" style="--tint:${LINES[itemLine(i)].tint}; background:var(--tint)"><img src="assets/${itemImg(i)}" alt="" style="mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover"></div>
+      ${itemPic(i)}
       <div><h3>${esc(itemName(i))}</h3>${i.shade?`<p>${esc(t("shade_l"))}: ${shadeById(i.shade).name}</p>`:""}
-        <div class="qty"><button data-action="qty" data-n="${n}" data-d="-1" aria-label="${esc(t("qty_less", {n: itemName(i)}))}">−</button><span class="num" aria-label="${esc(t("qty_now", {n: Number(i.qty) || 0}))}" role="img">${Number(i.qty) || 0}</span><button data-action="qty" data-n="${n}" data-d="1" aria-label="${esc(t("qty_more", {n: itemName(i)}))}">+</button></div>
-        <div><button class="rm" data-action="rm" data-n="${n}" aria-label="${esc(t("rm_named", {n: itemName(i)}))}">${esc(t("remove"))}</button></div></div>
+        ${qtyHTML(i, n)}</div>
       <span class="price num" dir="ltr" style="font-weight:600">${money(priceOf(i) * i.qty)}</span>
     </div>`).join("")}`;
   foot.innerHTML = `
@@ -1139,9 +1319,9 @@ function renderSent(){
   $("#cartBody").innerHTML = `<div class="done">
       <div class="sent-mark" aria-hidden="true">${ICON_WA}</div>
       <h3>${esc(t("sent_h"))}</h3>
-      <p>${esc(t(o.pay === "whish" ? "sent_p_whish" : "sent_p"))}</p>
-      <ul class="done-items">${o.items.map(i => `<li><span>${Number(i.qty) || 0} × ${esc(i.name)}</span><span class="num" dir="ltr">${money(i.line)}</span></li>`).join("")}
-        <li class="tot"><span>${esc(t("total"))}</span><span class="num" dir="ltr">${money(o.tot)}</span></li></ul></div>`;
+      <p>${esc(t(o.req ? "req_sent_p" : o.pay === "whish" ? "sent_p_whish" : "sent_p"))}</p>
+      <ul class="done-items">${o.items.map(i => `<li><span>${Number(i.qty) || 0} × ${esc(i.name)}</span>${o.req ? "" : `<span class="num" dir="ltr">${money(i.line)}</span>`}</li>`).join("")}
+        ${o.req ? "" : `<li class="tot"><span>${esc(t("total"))}</span><span class="num" dir="ltr">${money(o.tot)}</span></li>`}</ul></div>`;
   $("#cartFoot").innerHTML = `
     <a class="btn btn--block" target="_blank" rel="noopener noreferrer" href="${esc(o.wa)}">${ICON_WA}<span>${esc(t("sent_again"))}</span></a>
     <button class="btn btn--block btn--ghost" data-action="sent-done">${esc(t("sent_done"))}</button>
@@ -1304,9 +1484,10 @@ let toastTimer, toastHold = false;
 const TOAST_MS = 6500;
 function hideToast(){ $("#toast").classList.remove("on"); $("#toast button").tabIndex = -1; }
 function armToast(){ clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (!toastHold) hideToast(); }, TOAST_MS); }
-function toast(msg, withBag = true){
-  const b = $("#toast button");
+function toast(msg, withBag = true, img = ""){
+  const b = $("#toast button"), im = $("#toastImg");
   b.hidden = !withBag; b.tabIndex = withBag ? 0 : -1;
+  if (im){ im.hidden = !img; if (img) im.src = img; im.classList.toggle("is-tube", img.includes("banana-cut-")); }
   $("#toastMsg").textContent = msg; $("#toast").classList.add("on");
   armToast();
 }
@@ -1320,17 +1501,50 @@ function toast(msg, withBag = true){
     el.addEventListener("focusin", hold); el.addEventListener("focusout", go);
   }
 }
-function fly(from, color){
-  if (reduced || !from) { updateCount(true); return; }
-  const a = from.getBoundingClientRect(), b = $("#bagBtn").getBoundingClientRect();
-  const dot = document.createElement("div"); dot.className = "fly"; dot.style.background = color;
-  const x0 = a.left + a.width/2 - 9, y0 = a.top + a.height/2 - 9, dx = b.left + b.width/2 - 9 - x0, dy = b.top + b.height/2 - 9 - y0;
-  dot.style.left = x0 + "px"; dot.style.top = y0 + "px"; document.body.appendChild(dot);
-  dot.animate([
-    {transform:"translate(0,0) scale(1)"},
-    {transform:`translate(${dx*0.55}px, ${Math.min(dy*0.55, 0) - 110}px) scale(1.15)`, offset:.5},
-    {transform:`translate(${dx}px, ${dy}px) scale(.45)`}
-  ], {duration:560, easing:"cubic-bezier(.32,.72,0,1)"}).onfinish = () => { dot.remove(); updateCount(true); };
+// Add to bag: a Visage Cosmetics shopping bag pops up over the button, the product (the eye cream: the tube of its
+// own shade) arcs out of the button and drops in, the bag gulps, then flies to the Bag button, whose count goes up.
+// Reduced motion: no animation, only the count and the message. done() runs when it has landed.
+function bagFx(from, src, done){
+  const btn = $("#bagBtn");
+  const end = () => { updateCount(true); done && done(); };
+  if (reduced || !from || !btn || !from.isConnected || typeof from.animate !== "function"){ end(); return; }
+  const a = from.getBoundingClientRect(), b = btn.getBoundingClientRect();
+  const W = 112, H = 124, tube = src.includes("banana-cut-"), ih = tube ? 116 : 64, iw = tube ? 26 : 64;
+  const left = Math.round(Math.max(12, Math.min(innerWidth - W - 12, a.left + a.width / 2 - W / 2)));
+  const top = Math.round(Math.max(96, Math.min(innerHeight - H - 28, a.top - H - 36)));
+  const fx = document.createElement("div");
+  fx.className = "bagfx"; fx.setAttribute("aria-hidden", "true");
+  fx.innerHTML = `<div class="bagfx-bag" style="left:${left}px; top:${top}px; width:${W}px; height:${H}px">
+      <svg class="bagfx-handle" viewBox="0 0 112 46" focusable="false"><path d="M36 46V26a20 20 0 0140 0v20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="bagfx-back"></div>
+      <img class="bagfx-item${tube ? " is-tube" : ""}" src="${esc(src)}" alt="">
+      <div class="bagfx-front"><span class="bagfx-mark"><b>Visage</b>Cosmetics</span></div>
+    </div>`;
+  document.body.appendChild(fx);
+  const bag = $(".bagfx-bag", fx), item = $(".bagfx-item", fx);
+  // where the item starts (the button), where it peaks (over the bag's mouth) and where it ends (inside the bag)
+  const sx = a.left + a.width / 2 - iw / 2 - left, sy = a.top + a.height / 2 - ih / 2 - top;
+  const mx = W / 2 - iw / 2, my = -ih - 26, ex = mx, ey = H * 0.42;
+  const pop = bag.animate([
+    {transform: "translateY(26px) scale(.4)", opacity: 0},
+    {transform: "translateY(-4px) scale(1.06)", opacity: 1, offset: .7},
+    {transform: "none", opacity: 1}
+  ], {duration: 340, easing: "cubic-bezier(.34,1.4,.64,1)", fill: "both"});
+  const drop = item.animate([
+    {transform: `translate(${sx}px, ${sy}px) scale(.55) rotate(0deg)`, opacity: 0},
+    {transform: `translate(${sx + (mx - sx) * .35}px, ${Math.min(sy, my) - 40}px) scale(1) rotate(-14deg)`, opacity: 1, offset: .45},
+    {transform: `translate(${mx}px, ${my}px) scale(1) rotate(-4deg)`, opacity: 1, offset: .78},
+    {transform: `translate(${ex}px, ${ey}px) scale(.94) rotate(0deg)`, opacity: 1}
+  ], {duration: 700, delay: 120, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both"});
+  drop.finished.then(() => bag.animate([
+    {transform: "scale(1, 1)"}, {transform: "scale(1.08, .9)", offset: .35}, {transform: "scale(.97, 1.05)", offset: .7}, {transform: "scale(1, 1)"}
+  ], {duration: 280, easing: "ease-out"}).finished).then(() => {
+    const dx = b.left + b.width / 2 - (left + W / 2), dy = b.top + b.height / 2 - (top + H / 2);
+    return bag.animate([
+      {transform: "translate(0, 0) scale(1)", opacity: 1},
+      {transform: `translate(${dx}px, ${dy}px) scale(.18)`, opacity: .35}
+    ], {duration: 440, easing: "cubic-bezier(.55,0,.7,.25)", fill: "forwards"}).finished;
+  }).catch(() => {}).then(() => { pop.cancel(); fx.remove(); end(); });
 }
 
 /* ============ QUIZ ============ */
@@ -1856,26 +2070,45 @@ document.addEventListener("click", e => {
       break; }
     case "add": {
       const id = el.dataset.id, p = P[id];
-      const shade = el.dataset.shade || (p.shades ? S.shade : null);
-      if (!priced(id)) break;
+      if (!p || !canBag(id)) break;
+      const shade = p.shades ? (SHADES.some(s => s.id === el.dataset.shade) ? el.dataset.shade : S.shade) : null;
       if (isOut(id, shade)){ toast(t("sold_out_msg", {n: p.name + (shade ? " · " + shadeById(shade).name : "")}), false); break; }
-      addItem(id, shade); fly(el, p.shades ? shadeById(shade).c : LINES[p.line].dot);
-      toast(`${t("added")} · ${p.name}${shade ? " · " + shadeById(shade).name : ""}`);
-      track("add_to_cart", {currency: "USD", value: p.price, items: [{item_id: id, item_name: p.name, item_variant: shade || undefined, price: p.price, quantity: 1}]});
+      const qf = el.dataset.qtyFrom ? $("#" + el.dataset.qtyFrom) : null;
+      const q = qf ? Math.max(1, Math.min(MAX_QTY, parseInt(qf.value, 10) || 1)) : 1;
+      addItem(id, shade, q, true);
+      const pic = imgOf(id, shade), msg = `${t("added")} · ${q > 1 ? q + " × " : ""}${p.name}${shade ? " · " + shadeById(shade).name : ""}`;
+      bagFx(el, pic, () => toast(msg, true, pic));
+      track("add_to_cart", {currency: "USD", value: priced(id) ? p.price * q : undefined, items: [{item_id: id, item_name: p.name, item_variant: shade || undefined, price: priced(id) ? p.price : undefined, quantity: q}]});
       if (openSheet && openSheet.id === "quizSheet") close(true);
       break; }
     case "add-bundle": {
-      const id = el.dataset.id, shade = BUNDLES[id].items.includes("banana-eye") ? S.shade : null;
-      if (!priced(id)) break;
+      const id = el.dataset.id; if (!BUNDLES[id] || !canBag(id)) break;
+      const shade = BUNDLES[id].items.includes("banana-eye") ? S.shade : null;
       if (isOut(id, shade)){ toast(t("sold_out_msg", {n: t(id.replace("rt-", "rt_"))}), false); break; }
-      addItem(id, shade);
-      track("add_to_cart", {currency: "USD", value: BUNDLES[id].price, items: [{item_id: id, item_name: t(id.replace("rt-", "rt_")), price: BUNDLES[id].price, quantity: 1}]});
-      fly(el, LINES[BUNDLES[id].line].dot); toast(t("routine_added")); break; }
+      addItem(id, shade, 1, true);
+      track("add_to_cart", {currency: "USD", value: priced(id) ? BUNDLES[id].price : undefined, items: [{item_id: id, item_name: t(id.replace("rt-", "rt_")), price: priced(id) ? BUNDLES[id].price : undefined, quantity: 1}]});
+      { const pic = imgOf(id); bagFx(el, pic, () => toast(t("routine_added"), true, pic)); }
+      break; }
     case "add-sun-routine": {
       const ids = sunState().routine.map(x => x[0]).filter(id => buyable(id, P[id].shades ? S.shade : null));
       if (!ids.length) break;
-      ids.forEach(id => addItem(id, P[id].shades ? S.shade : null));
-      fly(el, "#F4C842"); toast(t("routine_added")); break; }
+      ids.forEach(id => addItem(id, P[id].shades ? S.shade : null, 1, true));
+      { const pic = imgOf(ids[0], P[ids[0]].shades ? S.shade : null); bagFx(el, pic, () => toast(t("routine_added"), true, pic)); }
+      break; }
+    case "sg-step": {
+      const i = shadeIdx(), d = +el.dataset.d === -1 ? -1 : 1;
+      pickShade(SHADES[(i + d + SHADES.length) % SHADES.length].id);
+      break; }
+    case "view-photo": viewPhoto(el.dataset.src || "", el.dataset.alt || ""); break;
+    case "close-photo": { const d = $("#photoView"); d && d.close && d.close(); break; }
+    case "send-req": {
+      // the link opens WhatsApp with the bag written out; then the sheet says what's left to do
+      if (!S.cart.length){ e.preventDefault(); break; }
+      el.href = waLink(reqMessage());
+      S.order = {wa: el.href, req: true, items: S.cart.map(i => ({qty: i.qty, name: itemName(i) + (i.shade ? ` · ${shadeById(i.shade).name}` : "")}))};
+      track("generate_lead", {});
+      setTimeout(() => { S.view = "sent"; renderCart(); }, 350);
+      break; }
     case "filter": {
       const f = el.dataset.f; if (f !== "all" && !LINE_ORDER.includes(f)) break;
       const fromTile = !!el.closest(".bs-line"), go = el.dataset.go === "shop";
@@ -1940,6 +2173,14 @@ $("#vform") && $("#vform").addEventListener("submit", e => { e.preventDefault();
 $("#tform") && $("#tform").addEventListener("submit", e => { e.preventDefault(); trackOrder($("#t_ref").value, $("#t_phone").value); });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape"){ if (VTO.isOpen) VTO.close(); else close(); }
+  // the shade photos: the left and right arrows (Home, End) go through the shades
+  const tr = e.target.closest && e.target.closest(".sg-track");
+  if (tr && e.target === tr && ["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){
+    e.preventDefault();
+    const i = shadeIdx(), j = e.key === "Home" ? 0 : e.key === "End" ? SHADES.length - 1 : Math.max(0, Math.min(SHADES.length - 1, i + (e.key === "ArrowRight" ? 1 : -1)));
+    if (j !== i) pickShade(SHADES[j].id);
+    return;
+  }
   // arrow keys, Home and End inside every set of shade buttons (one Tab stop per set)
   const sw = e.target.closest && e.target.closest('[role="radio"][data-action="shade"]');
   if (sw && ["ArrowRight","ArrowLeft","ArrowDown","ArrowUp","Home","End"].includes(e.key)){
@@ -1952,6 +2193,11 @@ document.addEventListener("keydown", e => {
     const box = sw.closest("[id]");
     pickShade(SHADES[j].id, box && box.id);
   }
+});
+// the "Qty" next to "Add to bag": kept while the page redraws
+document.addEventListener("change", e => {
+  const q = e.target.closest && e.target.closest("select[data-qty]");
+  if (q) S.qty[q.id] = Math.max(1, Math.min(5, parseInt(q.value, 10) || 1));
 });
 // clear field errors as the user types
 document.addEventListener("input", e => {

@@ -10,9 +10,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow"><!-- preview build: remove at official launch -->
 
-<!-- SEO: the brand name comes first (people search "shaishaishai", as on Sephora: "Shaishaishai | Sephora Australia"); the shop that sells it comes second. -->
-<title>shaishaishai BANANA PDRN Tone Up Sun Primer | Lebanon</title>
-<meta name="description" content="SPF50+ PA++++ sunscreen, primer and tone-up in one step. Official shaishaishai in Lebanon, from Visage Cosmetics.">
+<!-- SEO: the brand name comes first (as on Sephora: "Shaishaishai | Sephora Australia"), then what people in Lebanon search
+     for ("korean skincare lebanon": 320 a month, DataForSEO, Dec 2026), then the shop that sells it.
+     Product pages get theirs from tools/seo.js. -->
+<title>shaishaishai BANANA PDRN Tone Up Sun Primer | SPF50+ Sunscreen, Lebanon</title>
+<meta name="description" content="Korean SPF50+ PA++++ sunscreen, primer and tone-up in one step: a light banana-yellow cream with a soft, dry-touch finish. Official shaishaishai in Lebanon.">
 <meta name="theme-color" content="#F6F7F1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- SITE URL (DECISION: replace https://mhmdassaf14.github.io/shaishaishai-lebanon with the real domain at launch) -->
@@ -20,7 +22,7 @@
 <meta property="og:type" content="product">
 <meta property="og:site_name" content="shaishaishai Lebanon · Visage Cosmetics">
 <meta property="og:title" content="shaishaishai BANANA PDRN Tone Up Sun Primer">
-<meta property="og:description" content="SPF50+ PA++++ sunscreen, primer and tone-up in one step. Official shaishaishai in Lebanon, from Visage Cosmetics.">
+<meta property="og:description" content="Korean SPF50+ PA++++ sunscreen, primer and tone-up in one step: a light banana-yellow cream with a soft, dry-touch finish. Official shaishaishai in Lebanon.">
 <meta property="og:url" content="https://mhmdassaf14.github.io/shaishaishai-lebanon/banana-pdrn-tone-up-sun-primer.html">
 <meta property="og:image" content="https://mhmdassaf14.github.io/shaishaishai-lebanon/assets/banana-sun-primer.jpg">
 <meta property="og:image:alt" content="shaishaishai BANANA PDRN Tone Up Sun Primer">
@@ -29,7 +31,7 @@
 <meta property="og:image:height" content="1000">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="shaishaishai BANANA PDRN Tone Up Sun Primer">
-<meta name="twitter:description" content="SPF50+ PA++++ sunscreen, primer and tone-up in one step. Official shaishaishai in Lebanon, from Visage Cosmetics.">
+<meta name="twitter:description" content="Korean SPF50+ PA++++ sunscreen, primer and tone-up in one step: a light banana-yellow cream with a soft, dry-touch finish. Official shaishaishai in Lebanon.">
 <meta name="twitter:image" content="https://mhmdassaf14.github.io/shaishaishai-lebanon/assets/banana-sun-primer.jpg">
 <script type="application/ld+json">
 {
@@ -72,7 +74,7 @@
   ]
 }
 </script>
-<script src="config.js?v=2026-12-23c"></script>
+<script src="config.js?v=2026-12-24a"></script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -998,19 +1000,17 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
 /* bag before launch */
 .req-note{margin:0 0 2px; font-size:14.5px; color:var(--fg-muted); text-align:center}
 .line-item .price--soon{font-size:13px; color:var(--fg-muted); white-space:nowrap}
-/* the message after "Add to bag" shows the product */
-.toast img{flex:none; width:40px; height:40px; border-radius:9px; object-fit:cover; background:var(--surface)}
-.toast img.is-tube{padding:3px 0; background:#FBF5D9}
-.toast img[hidden]{display:none}
-/* the bag animation */
+/* the message after "Add to bag" shows the product: the same chip as in the bag (.mini-img) */
+.toast .toast-thumb{flex:none; width:40px; height:40px}
+.toast .toast-thumb[hidden]{display:none}
+/* the bag animation: always the same bag, in the same place (under the Bag button), with the same chip */
 .bagfx{position:fixed; inset:0; z-index:140; pointer-events:none}
 .bagfx-bag{position:absolute; transform-origin:50% 100%; color:var(--ink)}
 .bagfx-handle{position:absolute; left:0; top:-38px; width:100%; height:46px}
 .bagfx-back{position:absolute; inset:0; border-radius:6px 6px 12px 12px; background:#3B3C37}
-.bagfx-item{position:absolute; left:0; top:0; width:64px; height:64px; object-fit:cover; border-radius:12px; background:var(--surface); box-shadow:0 10px 22px rgba(22,23,20,.24); will-change:transform}
-.bagfx-item.is-tube{width:26px; height:116px; padding:0; border-radius:0; background:none; box-shadow:none; filter:drop-shadow(0 8px 10px rgba(22,23,20,.22))}
+.bagfx-chip{position:absolute; left:0; top:0; width:54px; height:54px; box-shadow:0 10px 22px rgba(22,23,20,.24); will-change:transform}
 .bagfx-front{position:absolute; left:0; right:0; top:12px; bottom:0; display:grid; place-items:center; border-radius:3px 3px 12px 12px; background:var(--ink); box-shadow:0 24px 46px rgba(22,23,20,.32)}
-.bagfx-mark{display:grid; text-align:center; font-family:var(--f-latin); font-size:15px; line-height:1.05; letter-spacing:-.03em; color:#F6F7F1}
+.bagfx-mark{display:grid; text-align:center; font-family:var(--f-latin); font-size:14px; line-height:1.05; letter-spacing:-.03em; color:#F6F7F1}
 .bagfx-mark b{font-weight:700}
 @media (prefers-reduced-motion: reduce){ .sg-hint{transition:none} }
 </style>
@@ -1203,8 +1203,8 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"><img id="toastImg" alt="" width="40" height="40" hidden><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="mini-img toast-thumb" id="toastThumb" hidden><img alt="" width="40" height="40"></div><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
 
-<script src="app.js?v=2026-12-23c"></script>
+<script src="app.js?v=2026-12-24a"></script>
 </body>
 </html>

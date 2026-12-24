@@ -21,6 +21,8 @@ if (a < 0 || b < 0) throw new Error("app.js: DATA / STATE markers not found");
 const D = new Function(js.slice(a, b) + "\nreturn {LINES, LINE_NAME, SHADES, P, BUNDLES, T, slugOf, pageOf};")();
 const {LINES, LINE_NAME, SHADES, P, BUNDLES, slugOf, pageOf} = D, EN = D.T.en;
 const BRAND = "shaishaishai";
+const SEO = require("./seo.js");          // search title tail + description per product
+for (const id of Object.keys(P)) if (!SEO[id]) throw new Error("tools/seo.js: no entry for " + id);
 
 // The site address comes from the home page's canonical link (change it there at launch, then run this again).
 const SITE = (html.match(/<link rel="canonical" href="([^"]+)">/) || [])[1];
@@ -123,9 +125,11 @@ const shared = html
 const made = [];
 for (const id of Object.keys(P)){
   const p = P[id], key = id.replace(/-/g, "_"), file = pageOf(id), url = SITE + file;
-  // brand first, then the product, then the country (under ~60 characters, so search results show it whole)
-  const title = `${BRAND} ${p.name} | Lebanon`;
-  const desc = `${EN["d_" + key]} Official ${BRAND} in Lebanon, from Visage Cosmetics.`;
+  // brand first, then the product, then what people search for (tools/seo.js)
+  const title = `${BRAND} ${p.name} | ${SEO[id].tail}`;
+  const desc = SEO[id].desc;
+  if (title.length > 78) throw new Error(`${id}: title is ${title.length} characters; keep it under 78`);
+  if (desc.length > 160) throw new Error(`${id}: description is ${desc.length} characters; keep it under 160`);
   const img = SITE + "assets/" + p.img;
   let out = shared;
   out = out.replace("<!doctype html>", `<!doctype html>\n<!-- Built by tools/build-pages.js from index.html and app.js. Don't edit this file: edit those, then run: node tools/build-pages.js -->`);

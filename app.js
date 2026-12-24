@@ -122,7 +122,7 @@ en:{
   s_cream:"Pink ivory, for fair skin", s_vanilla:"Neutral ivory, for light skin. The original shade", s_latte:"Soft medium beige, for medium skin",
   s_honey:"Bright natural beige, for light to medium skin", s_ginger:"Neutral tan beige, for medium to tan skin",
   s_caramel:"Warm sand beige, for tan skin", s_toffee:"Deep tan brown, for medium-deep skin. The deepest shade",
-  add_shade:"Add {s} to bag", quiz_cta:"Or answer three quick questions", swap:"Not your shade? We swap it free within 14 days.",
+  quiz_cta:"Or answer three quick questions", swap:"Not your shade? We swap it free within 14 days.",
   ch_aloe_h:"Cool down after a day under the sun.", ch_aloe_p:"Cooling care with aloe leaf water and aloe-derived PDRN, for skin that feels hot after a day outside.",
   ch_caf_h:"Your morning coffee, for skin.", ch_caf_p:"Caffeine and niacinamide for dull, tired-looking skin. Pairs well with a fenjan.",
   d_banana_eye:"Eye cream and light concealer in one step. Seven shades.", d_aloe_ampoule:"Watery cooling ampoule with 60% aloe leaf water.",
@@ -188,7 +188,7 @@ en:{
   
   
   
-  add_routine:"Add routine", rt_named:"the {n} routine",
+  rt_named:"the {n} routine",
   pd_title:"Product details", pd_what:"What it is", pd_ing:"Key ingredients", pd_how:"How to use", pd_gtk:"Good to know",
   pd_pic:"Show picture {n}", notify_long:"Notify me on WhatsApp",
   pt_banana_eye:"Tinted eye cream for daytime: 95% eye cream, 5% colour pigment.", how_banana_eye:"After skincare and sunscreen, dot a tiny amount under each eye, pat to blend and build in thin layers. Cleanse before bed.", gtk_banana_eye:"No SPF: apply it after your sunscreen, such as the BANANA PDRN Tone Up Sun Primer. Contains fragrance, so patch test first. Coverage is light and buildable. Colour can transfer to bedding.",
@@ -238,7 +238,7 @@ en:{
   e_name:"Enter your full name.", e_phone:"Enter a Lebanese number, like 03 123 456.", e_gov:"Choose a governorate.", e_area:"Tell us your area or town.", e_street:"Add the street and building.",
   done_h:"Order received", done_p:"We'll message you on WhatsApp to confirm before dispatch (Mon–Sat, 10:00–19:00). Nothing else to do: pay the courier in cash on arrival.", done_p_whish:"We'll send your Whish payment request on WhatsApp (Mon–Sat, 10:00–19:00). Your order ships once it's paid.", done_eta:"Expected delivery: {e}", done_ref:"Order {r}",
   done_wa:"Questions? WhatsApp us", keep:"Keep browsing",
-  added:"Added to bag", view_bag:"View bag", routine_added:"Routine added to bag",
+  added:"Added to bag", view_bag:"View bag", n_products:"{n} products",
   quiz_title:"Find your shade", q_of:"Question {i} of 3",
   qa1:"Which is closest to the skin around your eyes?", qa2:"How much do you want to cover?", qa3:"What do you mostly see under your eyes?",
   o_d0:"Fair", o_d1:"Light", o_d2:"Light to medium", o_d3:"Medium", o_d4:"Medium to tan", o_d5:"Tan", o_d6:"Medium-deep or deeper", o_cov0:"A little: I just want to look fresher", o_cov1:"Dark circles", o_cov2:"Deep dark circles", r_cov0:"One thin layer is enough.", r_cov1:"Where it's darkest, add a second thin layer.", r_cov2:"Two thin layers, then a little concealer on top if you want more.",
@@ -406,6 +406,13 @@ const canBag = id => LIVE ? priced(id) : hasOwn(P, id) || hasOwn(BUNDLES, id);
 // The eye cream's own tube for the chosen shade (one real photo per shade); other products: their pack shot.
 const tubeOf = sid => `assets/banana-cut-${sid}.webp`;
 const imgOf = (id, shade) => P[id] && P[id].shades && shade ? tubeOf(shade) : `assets/${(P[id] || BUNDLES[id]).img}`;
+// How an item looks wherever it is small: in the bag, in the "Added to bag" message and in the bag animation.
+// One look everywhere: its photo on its line's colour (the eye cream: the tube of its shade).
+const chipOf = (id, shade) => {
+  const p = P[id], b = BUNDLES[id];
+  return {src: imgOf(id, b ? null : shade), tint: LINES[b ? b.line : p.line].tint, tube: !!(p && p.shades && shade)};
+};
+const chipHTML = (c, cls = "") => `<div class="mini-img${cls ? " " + cls : ""}" style="--tint:${c.tint}"><img src="${esc(c.src)}" alt=""${c.tube ? ' class="is-tube"' : ""}></div>`;
 
 /* ============ LIVE BACK END ============ */
 async function apiCall(path, opts = {}){
@@ -609,11 +616,12 @@ function renderShade(animate){
 /* ============ RENDER: CHAPTERS / SHOP ============ */
 function mini(id, label){
   const p = P[id], shade = p.shades ? S.shade : null, ask = shade ? `${p.name} (${shadeById(shade).name})` : p.name;
+  // the same buttons as the product cards
   const action = !canBag(id)
-    ? `<a class="pill" target="_blank" rel="noopener noreferrer" href="${esc(notifyLink(ask))}" aria-label="${esc(t("notify_aria", {n: ask}))}">${esc(t("notify"))}</a>`
+    ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
     : isOut(id, shade)
     ? `<span class="soldout">${esc(t("sold_out"))}</span>`
-    : `<button class="pill pill--solid" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: ask}))}">${esc(t("add_to_bag"))}</button>`;
+    : `<button class="btn btn--sm" data-action="add" data-id="${id}" ${p.shades?'data-from-shade="1"':''} aria-label="${esc(t("add_named", {n: ask}))}">${esc(t("add_to_bag"))}</button>`;
   return `<div class="mini" style="--tint:${LINES[p.line].tint}">
     <a class="mini-img" href="${pageOf(id)}" tabindex="-1" aria-hidden="true"><img src="${imgOf(id, shade)}"${shade ? ' class="is-tube"' : ""} alt="${esc(BRAND + " " + p.name)}" loading="lazy" width="200" height="200"></a>
     <div class="mini-txt">${typeof label === "string" ? `<span class="st-l">${esc(t(label))}</span>` : ""}
@@ -709,8 +717,14 @@ function buyRowHTML(id, qtyId){
   const q = Math.min(5, Math.max(1, S.qty[qtyId] || 1));
   return `<div class="buy-row">
     <label class="qty-pick" for="${qtyId}"><span>${esc(t("qty_l"))}</span><select id="${qtyId}" data-qty>${[1, 2, 3, 4, 5].map(n => `<option${n === q ? " selected" : ""}>${n}</option>`).join("")}</select></label>
-    <button class="btn btn--block" data-action="add" data-id="${id}"${shade ? ` data-shade="${shade}"` : ""} data-qty-from="${qtyId}">${esc(sh ? t("add_shade", {s: sh.name}) : t("add_to_bag"))}${priced(id) ? ` · <span class="num" dir="ltr">${money(p.price)}</span>` : ""}</button>
+    ${addBtn("btn btn--block", id, shade, qtyId)}
   </div>`;
+}
+// Every "Add to bag" button in the shop: the same words (the shade and the price are shown next to it), and the
+// product and shade spelled out for screen readers.
+function addBtn(cls, id, shade, qtyId){
+  const p = P[id], ask = shade ? `${p.name} (${shadeById(shade).name})` : p.name;
+  return `<button class="${cls}" data-action="add" data-id="${id}"${shade ? ` data-shade="${shade}"` : ""}${qtyId ? ` data-qty-from="${qtyId}"` : ""} aria-label="${esc(t("add_named", {n: ask}))}">${esc(t("add_to_bag"))}</button>`;
 }
 // The featured card is built once: a redraw (a new shade, a filter) only refreshes its text and buttons, so the
 // gallery is never rebuilt in the middle of a swipe.
@@ -893,7 +907,7 @@ function renderProductPage(){
   const ask = p.shades ? `${p.name} (${sh.name})` : p.name;
   const barBtn = !canBag(id) ? waBtn("btn btn--sm", notifyLink(ask), t("notify_aria", {n: ask}), t("notify"))
     : isOut(id, shade) ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
-    : `<button class="btn btn--sm" data-action="add" data-id="${id}"${p.shades ? ` data-shade="${sh.id}"` : ""} data-qty-from="pdQty">${esc(t("add_to_bag"))}</button>`;
+    : addBtn("btn btn--sm", id, p.shades ? sh.id : null, "pdQty");
   bar.innerHTML = `<p class="pdp-bar-txt"><b>${esc(p.name)}</b><span>${p.shades ? `${esc(sh.name)} · ` : ""}${priceTag(id)}</span></p>${barBtn}`;
   syncBuyBar();
 }
@@ -928,8 +942,8 @@ function routineHTML(id, here){
       ? `<span>${priceTag(id)}${sum && priced(id) && sum - b.price >= 1 ? `<span class="was num" dir="ltr">${money(sum)}</span>` : ""}</span>` +   // no "was" price for a saving under $1
         (isOut(id, shade)
           ? `<button class="btn btn--sm" disabled>${esc(t("sold_out"))}</button>`
-          : `<button class="btn btn--sm" data-action="add-bundle" data-id="${id}">${esc(t("add_routine"))}</button>`)
-      : `${priceTag(id)}${waBtn("btn btn--sm btn--ghost", notifyLink(t("rt_named", {n: title})), t("notify_aria", {n: t("rt_named", {n: title})}), t("notify"))}`;
+          : `<button class="btn btn--sm" data-action="add-bundle" data-id="${id}" aria-label="${esc(t("add_named", {n: t("rt_named", {n: title})}))}">${esc(t("add_to_bag"))}</button>`)
+      : `${priceTag(id)}${waBtn("btn btn--sm", notifyLink(t("rt_named", {n: title})), t("notify_aria", {n: t("rt_named", {n: title})}), t("notify"))}`;
     return `<article class="routine">
       <div class="routine-media"><img src="assets/${b.img}" alt="" loading="lazy" width="800" height="550"></div>
       <div class="routine-body">
@@ -1096,7 +1110,7 @@ function shadeCta(sh, cls){
   if (!canBag("banana-eye"))
     return waBtn(cls, notifyLink(name), t("notify_aria", {n: name}), t("notify_shade", {s: sh.name}));
   if (isOut("banana-eye", sh.id)) return `<button class="${cls}" disabled>${esc(t("sold_out"))}</button>`;
-  return `<button class="${cls}" data-action="add" data-id="banana-eye" data-shade="${sh.id}">${esc(t("add_shade", {s: sh.name}))}${priced("banana-eye") ? ` · <span class="num" dir="ltr">${money(p.price)}</span>` : ""}</button>`;
+  return addBtn(cls, "banana-eye", sh.id);
 }
 // The bag comes from localStorage, so treat it as untrusted: keep only well-formed lines for things that can be bought now.
 function cleanCart(){
@@ -1150,8 +1164,8 @@ function itemName(i){
   return P[i.id].name;
 }
 function itemLine(i){ return BUNDLES[i.id] ? BUNDLES[i.id].line : P[i.id].line; }
-// a line's picture: the eye cream shows the tube of its own shade
-const itemPic = i => `<div class="mini-img" style="--tint:${LINES[itemLine(i)].tint}; background:var(--tint)"><img src="${imgOf(i.id, BUNDLES[i.id] ? null : i.shade)}" alt=""${P[i.id] && P[i.id].shades ? ' class="is-tube"' : ""} style="mix-blend-mode:multiply; width:100%; height:100%; object-fit:cover"></div>`;
+// a line's picture: the same chip that dropped into the bag (the eye cream: the tube of its own shade)
+const itemPic = i => chipHTML(chipOf(i.id, i.shade));
 const qtyHTML = (i, n) => `<div class="qty"><button data-action="qty" data-n="${n}" data-d="-1" aria-label="${esc(t("qty_less", {n: itemName(i)}))}">−</button><span class="num" aria-label="${esc(t("qty_now", {n: Number(i.qty) || 0}))}" role="img">${Number(i.qty) || 0}</span><button data-action="qty" data-n="${n}" data-d="1" aria-label="${esc(t("qty_more", {n: itemName(i)}))}">+</button></div>
         <div><button class="rm" data-action="rm" data-n="${n}" aria-label="${esc(t("rm_named", {n: itemName(i)}))}">${esc(t("remove"))}</button></div>`;
 // Before launch, with something that has no price yet: the bag is written out for WhatsApp, and the shop replies.
@@ -1484,10 +1498,14 @@ let toastTimer, toastHold = false;
 const TOAST_MS = 6500;
 function hideToast(){ $("#toast").classList.remove("on"); $("#toast button").tabIndex = -1; }
 function armToast(){ clearTimeout(toastTimer); toastTimer = setTimeout(() => { if (!toastHold) hideToast(); }, TOAST_MS); }
-function toast(msg, withBag = true, img = ""){
-  const b = $("#toast button"), im = $("#toastImg");
+// chip: the item's picture, the same one the bag shows (chipOf)
+function toast(msg, withBag = true, chip = null){
+  const b = $("#toast button"), th = $("#toastThumb");
   b.hidden = !withBag; b.tabIndex = withBag ? 0 : -1;
-  if (im){ im.hidden = !img; if (img) im.src = img; im.classList.toggle("is-tube", img.includes("banana-cut-")); }
+  if (th){
+    th.hidden = !chip;
+    if (chip){ const im = $("img", th); th.style.setProperty("--tint", chip.tint); im.src = chip.src; im.classList.toggle("is-tube", chip.tube); }
+  }
   $("#toastMsg").textContent = msg; $("#toast").classList.add("on");
   armToast();
 }
@@ -1501,50 +1519,93 @@ function toast(msg, withBag = true, img = ""){
     el.addEventListener("focusin", hold); el.addEventListener("focusout", go);
   }
 }
-// Add to bag: a Visage Cosmetics shopping bag pops up over the button, the product (the eye cream: the tube of its
-// own shade) arcs out of the button and drops in, the bag gulps, then flies to the Bag button, whose count goes up.
-// Reduced motion: no animation, only the count and the message. done() runs when it has landed.
-function bagFx(from, src, done){
-  const btn = $("#bagBtn");
-  const end = () => { updateCount(true); done && done(); };
-  if (reduced || !from || !btn || !from.isConnected || typeof from.animate !== "function"){ end(); return; }
-  const a = from.getBoundingClientRect(), b = btn.getBoundingClientRect();
-  const W = 112, H = 124, tube = src.includes("banana-cut-"), ih = tube ? 116 : 64, iw = tube ? 26 : 64;
-  const left = Math.round(Math.max(12, Math.min(innerWidth - W - 12, a.left + a.width / 2 - W / 2)));
-  const top = Math.round(Math.max(96, Math.min(innerHeight - H - 28, a.top - H - 36)));
-  const fx = document.createElement("div");
-  fx.className = "bagfx"; fx.setAttribute("aria-hidden", "true");
-  fx.innerHTML = `<div class="bagfx-bag" style="left:${left}px; top:${top}px; width:${W}px; height:${H}px">
+// Add to bag, the same everywhere (product cards, the featured card, product pages, the phone buy bar, the shade
+// finder, routines): a Visage Cosmetics bag pops up in one place, right under the Bag button; what was added (its
+// chip, as the bag will show it) leaves the button that was tapped and drops in; the bag gulps and goes into the Bag
+// button, whose count goes up; then the "Added to bag" message. Quick taps share one open bag. Same sizes and timing
+// every time. Reduced motion: no animation, only the count and the message. done() runs when it has landed.
+const FX = {W: 100, H: 110, CHIP: 54, POP: 260, FLY: 620, STAGGER: 110, HOLD: 220, CLOSE: 340};
+let fxBag = null;                     // the bag that is open now, if any
+function fxAnchor(){
+  const btn = $("#bagBtn"), r = btn && !btn.hidden ? btn.getBoundingClientRect() : null;
+  return r && r.width && r.bottom > 0 && r.top < innerHeight ? r
+    : {left: innerWidth - 76, top: 12, width: 64, height: 40, bottom: 52};      // no Bag button in view: the top corner
+}
+// The bag is two layers in the same place, its back (with the handle) and its front; the chips fly between them, in
+// screen coordinates, so the bag's own bounce never pushes them off their path, and they vanish into it.
+function openBag(){
+  const {W, H} = FX, r = fxAnchor();
+  const left = Math.round(Math.max(12, Math.min(innerWidth - W - 12, r.left + r.width / 2 - W / 2)));
+  const top = Math.round(r.bottom + 46);                // the handle clears the Bag button
+  const at = `left:${left}px; top:${top}px; width:${W}px; height:${H}px`;
+  const root = document.createElement("div");
+  root.className = "bagfx"; root.setAttribute("aria-hidden", "true");
+  root.innerHTML = `<div class="bagfx-bag" style="${at}">
       <svg class="bagfx-handle" viewBox="0 0 112 46" focusable="false"><path d="M36 46V26a20 20 0 0140 0v20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-      <div class="bagfx-back"></div>
-      <img class="bagfx-item${tube ? " is-tube" : ""}" src="${esc(src)}" alt="">
-      <div class="bagfx-front"><span class="bagfx-mark"><b>Visage</b>Cosmetics</span></div>
-    </div>`;
-  document.body.appendChild(fx);
-  const bag = $(".bagfx-bag", fx), item = $(".bagfx-item", fx);
-  // where the item starts (the button), where it peaks (over the bag's mouth) and where it ends (inside the bag)
-  const sx = a.left + a.width / 2 - iw / 2 - left, sy = a.top + a.height / 2 - ih / 2 - top;
-  const mx = W / 2 - iw / 2, my = -ih - 26, ex = mx, ey = H * 0.42;
-  const pop = bag.animate([
-    {transform: "translateY(26px) scale(.4)", opacity: 0},
-    {transform: "translateY(-4px) scale(1.06)", opacity: 1, offset: .7},
+      <div class="bagfx-back"></div></div>
+    <div class="bagfx-bag" style="${at}"><div class="bagfx-front"><span class="bagfx-mark"><b>Visage</b>Cosmetics</span></div></div>`;
+  document.body.appendChild(root);
+  const layers = [...root.querySelectorAll(".bagfx-bag")];
+  const s = {root, layers, front: layers[1], left, top, flying: 0, timer: 0, closing: false, done: []};
+  bagAnim(s, [
+    {transform: "translateY(22px) scale(.4)", opacity: 0},
+    {transform: "translateY(-3px) scale(1.05)", opacity: 1, offset: .7},
     {transform: "none", opacity: 1}
-  ], {duration: 340, easing: "cubic-bezier(.34,1.4,.64,1)", fill: "both"});
-  const drop = item.animate([
-    {transform: `translate(${sx}px, ${sy}px) scale(.55) rotate(0deg)`, opacity: 0},
-    {transform: `translate(${sx + (mx - sx) * .35}px, ${Math.min(sy, my) - 40}px) scale(1) rotate(-14deg)`, opacity: 1, offset: .45},
-    {transform: `translate(${mx}px, ${my}px) scale(1) rotate(-4deg)`, opacity: 1, offset: .78},
-    {transform: `translate(${ex}px, ${ey}px) scale(.94) rotate(0deg)`, opacity: 1}
-  ], {duration: 700, delay: 120, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both"});
-  drop.finished.then(() => bag.animate([
-    {transform: "scale(1, 1)"}, {transform: "scale(1.08, .9)", offset: .35}, {transform: "scale(.97, 1.05)", offset: .7}, {transform: "scale(1, 1)"}
-  ], {duration: 280, easing: "ease-out"}).finished).then(() => {
-    const dx = b.left + b.width / 2 - (left + W / 2), dy = b.top + b.height / 2 - (top + H / 2);
-    return bag.animate([
-      {transform: "translate(0, 0) scale(1)", opacity: 1},
-      {transform: `translate(${dx}px, ${dy}px) scale(.18)`, opacity: .35}
-    ], {duration: 440, easing: "cubic-bezier(.55,0,.7,.25)", fill: "forwards"}).finished;
-  }).catch(() => {}).then(() => { pop.cancel(); fx.remove(); end(); });
+  ], {duration: FX.POP, easing: "cubic-bezier(.34,1.4,.64,1)", fill: "both"});
+  s.safety = setTimeout(() => closeBag(s, true), 4000);      // whatever happens, the count and the message arrive
+  return s;
+}
+const bagAnim = (s, frames, opts) => s.layers.map(l => l.animate(frames, opts));
+function dropChip(s, from, c, delay){
+  const {W, H, CHIP} = FX;
+  const el = document.createElement("div");
+  el.className = "mini-img bagfx-chip"; el.style.setProperty("--tint", c.tint);
+  el.innerHTML = `<img src="${esc(c.src)}" alt=""${c.tube ? ' class="is-tube"' : ""}>`;
+  s.root.insertBefore(el, s.front);                    // under the bag's front: it disappears into the bag
+  // from the middle of the tapped button (or from just above the bag, if the button is gone), over the bag's mouth,
+  // then in. The arc never leaves the screen: its top stays 6px below the top edge.
+  const mx = s.left + W / 2 - CHIP / 2, my = Math.max(18, s.top - CHIP - 20), ey = s.top + H * .36;
+  const sx = from ? from.left + from.width / 2 - CHIP / 2 : mx, sy = from ? from.top + from.height / 2 - CHIP / 2 : my;
+  const peak = Math.max(6, Math.min(sy, my) - 36);
+  s.flying++;
+  el.animate([
+    {transform: `translate(${sx}px, ${sy}px) scale(.6)`, opacity: 0},
+    {transform: `translate(${sx}px, ${sy}px) scale(.85)`, opacity: 1, offset: .08},
+    {transform: `translate(${(sx + mx) / 2}px, ${peak}px) scale(1) rotate(-8deg)`, opacity: 1, offset: .52},
+    {transform: `translate(${mx}px, ${my}px) scale(1) rotate(-3deg)`, opacity: 1, offset: .8},
+    {transform: `translate(${mx}px, ${ey}px) scale(.9) rotate(0deg)`, opacity: 1}
+  ], {duration: FX.FLY, delay: 60 + delay, easing: "cubic-bezier(.45,.05,.4,1)", fill: "both"})
+    .finished.catch(() => {}).then(() => {
+      el.remove();                                     // it's inside now, out of sight behind the front
+      s.flying--;
+      if (s.closing) return;
+      bagAnim(s, [
+        {transform: "scale(1, 1)"}, {transform: "scale(1.08, .9)", offset: .35}, {transform: "scale(.97, 1.05)", offset: .7}, {transform: "scale(1, 1)"}
+      ], {duration: FX.HOLD, easing: "ease-out"});
+      if (!s.flying){ clearTimeout(s.timer); s.timer = setTimeout(() => closeBag(s), FX.HOLD); }
+    });
+}
+function closeBag(s, now){
+  if (s.closing) return;
+  s.closing = true; clearTimeout(s.timer); clearTimeout(s.safety);
+  if (fxBag === s) fxBag = null;
+  const land = () => { s.root.remove(); updateCount(true); s.done.forEach(f => f && f()); };
+  if (now){ land(); return; }
+  const {W, H} = FX, r = fxAnchor();
+  const dx = r.left + r.width / 2 - (s.left + W / 2), dy = r.top + r.height / 2 - (s.top + H / 2);
+  Promise.all(bagAnim(s, [
+    {transform: "translate(0, 0) scale(1)", opacity: 1},
+    {transform: `translate(${dx}px, ${dy}px) scale(.16)`, opacity: .3}
+  ], {duration: FX.CLOSE, easing: "cubic-bezier(.55,0,.7,.25)", fill: "forwards"}).map(a => a.finished)).catch(() => {}).then(land);
+}
+// from: the button that was tapped; chips: what goes in (one per bag line it adds); done: shows the message
+function bagFx(from, chips, done){
+  if (reduced || typeof document.body.animate !== "function"){ updateCount(true); done && done(); return; }
+  const s = fxBag || (fxBag = openBag());
+  clearTimeout(s.timer);
+  s.done.push(done);
+  const r = from && from.isConnected ? from.getBoundingClientRect() : null;
+  chips.forEach((c, k) => dropChip(s, r && r.width ? r : null, c, k * FX.STAGGER));
 }
 
 /* ============ QUIZ ============ */
@@ -2076,8 +2137,8 @@ document.addEventListener("click", e => {
       const qf = el.dataset.qtyFrom ? $("#" + el.dataset.qtyFrom) : null;
       const q = qf ? Math.max(1, Math.min(MAX_QTY, parseInt(qf.value, 10) || 1)) : 1;
       addItem(id, shade, q, true);
-      const pic = imgOf(id, shade), msg = `${t("added")} · ${q > 1 ? q + " × " : ""}${p.name}${shade ? " · " + shadeById(shade).name : ""}`;
-      bagFx(el, pic, () => toast(msg, true, pic));
+      const chip = chipOf(id, shade), msg = `${t("added")} · ${q > 1 ? q + " × " : ""}${p.name}${shade ? " · " + shadeById(shade).name : ""}`;
+      bagFx(el, [chip], () => toast(msg, true, chip));
       track("add_to_cart", {currency: "USD", value: priced(id) ? p.price * q : undefined, items: [{item_id: id, item_name: p.name, item_variant: shade || undefined, price: priced(id) ? p.price : undefined, quantity: q}]});
       if (openSheet && openSheet.id === "quizSheet") close(true);
       break; }
@@ -2087,13 +2148,16 @@ document.addEventListener("click", e => {
       if (isOut(id, shade)){ toast(t("sold_out_msg", {n: t(id.replace("rt-", "rt_"))}), false); break; }
       addItem(id, shade, 1, true);
       track("add_to_cart", {currency: "USD", value: priced(id) ? BUNDLES[id].price : undefined, items: [{item_id: id, item_name: t(id.replace("rt-", "rt_")), price: priced(id) ? BUNDLES[id].price : undefined, quantity: 1}]});
-      { const pic = imgOf(id); bagFx(el, pic, () => toast(t("routine_added"), true, pic)); }
+      { const chip = chipOf(id), msg = `${t("added")} · ${t(id.replace("rt-", "rt_"))}`; bagFx(el, [chip], () => toast(msg, true, chip)); }
       break; }
     case "add-sun-routine": {
       const ids = sunState().routine.map(x => x[0]).filter(id => buyable(id, P[id].shades ? S.shade : null));
       if (!ids.length) break;
       ids.forEach(id => addItem(id, P[id].shades ? S.shade : null, 1, true));
-      { const pic = imgOf(ids[0], P[ids[0]].shades ? S.shade : null); bagFx(el, pic, () => toast(t("routine_added"), true, pic)); }
+      { // one chip per product, as the bag will list them
+        const chips = ids.map(id => chipOf(id, P[id].shades ? S.shade : null));
+        const msg = `${t("added")} · ${ids.length === 1 ? P[ids[0]].name : t("n_products", {n: ids.length})}`;
+        bagFx(el, chips, () => toast(msg, true, chips[0])); }
       break; }
     case "sg-step": {
       const i = shadeIdx(), d = +el.dataset.d === -1 ? -1 : 1;

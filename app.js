@@ -18,7 +18,7 @@ const FRAMED = (() => {
   try { return window.top.location.origin !== location.origin; } catch (e) { return true; }
 })();
 const SHOP = "Visage Cosmetics";         // the shop's own name; "shaishaishai" is the brand it distributes
-const BRAND = "shaishaishai";            // shown above every product name (search engines and shoppers look for the brand first, as on Sephora)
+const BRAND = "shaishaishai";            // shown above every product name (search engines and shoppers look for the brand first)
 const brandTag = () => `<span class="brand-tag">${BRAND}</span> `;   // the space keeps "shaishaishai" and the name apart for screen readers
 const LEGAL = CFG.legalPages === true;   // privacy / terms / returns pages are published and can be linked
 // Defaults below are replaced by the live catalog (prices, fees, stock) when the back end is connected.
@@ -115,7 +115,7 @@ en:{
   hero_alt:"Model holding a tube of BANANA PDRN Conceal Eye Cream, with five shades dotted under her eye",
   cta_shade:"Find my shade", cta_shop:"Shop all products",
   clock_day:"Beirut · {t} · sun {a}° high", clock_night:"Beirut · {t} · the sun is down",
-  t1:"Exclusive shaishaishai distributor", t2:"Sold at Olive Young in Korea and Sephora in Australia", t3:"900,000+ banana eye creams sold since 2021", t4:"Cash on delivery or Whish",
+  t1:"Exclusive shaishaishai distributor", t3:"900,000+ banana eye creams sold since 2021", t4:"Cash on delivery or Whish",
   sh_h2:"Seven shades. One is yours.",
   sh_p:"Mostly eye cream, with a touch of tint. A moisturising base with Banana PDRN, and a tint that covers the look of dark circles.",
   shade_alt:"BANANA PDRN Conceal Eye Cream swatched under the eye",
@@ -131,7 +131,7 @@ en:{
   shop_h:"Shop shaishaishai", f_all:"All products",
   bs_kicker:"Official in Lebanon · Visage Cosmetics",
   bs_intro:"An anti-aging skincare brand from Seoul, made for life under the sun. As UV gets stronger and summers get hotter, shaishaishai makes care for skin aged by sun and heat.",
-  bs_f1:"Founded in Seoul, 2020", bs_f2:"Sold at Olive Young in Korea and Sephora in Australia", bs_f3:"In Lebanon only through Visage Cosmetics",
+  bs_f1:"Founded in Seoul, 2020", bs_f3:"In Lebanon only through Visage Cosmetics",
   bs_lines:"Shop by line", bs_lines_al:"Show one line",
   for_caf:"For dull, tired-looking skin", for_banana:"For the look of dark circles and dull tone", for_aloe:"For skin that feels hot after a day outside",
   crumbs:"Breadcrumb", home:"Home", pdp_rt:"Use it in a routine", pdp_rt_all:"See all routines", pdp_more:"More from shaishaishai",
@@ -201,7 +201,7 @@ en:{
   vf_ok:"Genuine. Imported by Visage Cosmetics, official distributor.", vf_prod:"Product", vf_batch:"Batch", vf_imp:"Imported",
   vf_bad:"We don't recognise this code.", vf_bad2:"Check for typos: codes start with LB- and have 8 letters and numbers. Still failing? Hold off using it and tell us where you bought it.", vf_report:"Report on WhatsApp",
   vf_empty:"Type the code printed under the QR seal.",
-  kr_h:"What Korea already knows.", kr_s1:"banana conceal eye creams sold since 2021", kr_s3:"the year it reached Olive Young stores across Korea",
+  kr_h:"What Korea already knows.", kr_s1:"banana conceal eye creams sold since 2021",
   kr_love:"What people love", kr_l1:"Hydrating, absorbs fast, fresh finish", kr_l2:"Natural-looking coverage under the eyes", kr_l3:"Comfortable on the skin for most reviewers", kr_l4:"Makeup sits well on top",
   kr_know:"Good to know, honestly", kr_k1:"BANANA PDRN gives light, buildable coverage. It cares first, conceals second.", kr_k2:"It has no SPF, so it goes on after your sunscreen.", kr_k3:"The tint can transfer to pillows, so cleanse before bed.",
   kr_src:"Sales figures: shaishaishai's own shipment data, to October 2026. Review themes: Hwahae and the brand's Korean store.",
@@ -209,7 +209,7 @@ en:{
   st_h:"Born in Korea. At home in the Lebanese sun.",
   st_p1:"shaishaishai was founded in Seoul in 2020 on one idea: love summer without paying for it with your skin. Its formulas target ageing from light and heat, and every product is made in Korea.",
   st_p2:"Few places live under the sun like Lebanon does. So Visage Cosmetics brought the brand here, officially and exclusively, with every box traceable from Seoul to your door.",
-  f1:"Founded in Seoul", f2:"Sold across Korea", f3:"Every product",
+  f1:"Founded in Seoul", f3:"Every product",
   dl_h:"Delivered across Lebanon.", eta_next:"Next day", eta_12:"1–2 days", eta_23:"2–3 days",
   g_beirut:"Beirut", g_mount:"Mount Lebanon", g_north:"North", g_akkar:"Akkar", g_beqaa:"Beqaa", g_baalbek:"Baalbek-Hermel", g_south:"South", g_nabatieh:"Nabatieh",
   g_keserwan:"Keserwan-Jbeil",
@@ -703,7 +703,7 @@ function sgSync(root = document, smooth = false){
       `${t(+b.dataset.d < 0 ? "sg_prev" : "sg_next")}: ${SHADES[(i + (+b.dataset.d) + SHADES.length) % SHADES.length].name}`));
   });
 }
-// Sephora-style shade picker: "Shade: Latte" and what it suits, over square buttons that show each shade's own cream.
+// Shade picker, "Shade: Latte" and what it suits, over square buttons that show each shade's own cream.
 function shadePickHTML(boxId){
   const sh = shadeById(S.shade);
   return `<p class="sq-label">${esc(t("shade_l"))}: <strong>${sh.name}</strong>${sh.isNew ? ` <span class="sq-new">${esc(t("shade_new"))}</span>` : ""}<span class="sq-desc">${esc(t("s_" + sh.id))}</span></p>

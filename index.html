@@ -9,7 +9,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/ https://storage.googleapis.com/mediapipe-models/; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow"><!-- preview build: remove at official launch -->
 
-<!-- SEO: the brand name comes first (as on Sephora: "Shaishaishai | Sephora Australia"), then what people in Lebanon search
+<!-- SEO: the brand name comes first (the brand's partners asked for this), then what people in Lebanon search
      for ("korean skincare lebanon": 320 a month, DataForSEO, Dec 2026), then the shop that sells it.
      Product pages get theirs from tools/seo.js. -->
 <title>shaishaishai Lebanon | Official Korean Skincare Store, Visage Cosmetics</title>
@@ -67,7 +67,7 @@
   ]
 }
 </script>
-<script src="config.js?v=2026-12-24a"></script>
+<script src="config.js?v=2026-12-24b"></script>
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -209,7 +209,7 @@ main,header,footer,.util{position:relative; z-index:1}
 .clock i{width:10px; height:10px; border-radius:50%; background:var(--sun-dot); box-shadow:0 0 0 4px rgba(244,200,66,.22)}
 .clock.night i{background:#9AA3B5; box-shadow:0 0 0 4px rgba(154,163,181,.2)}
 .hero h1{margin-bottom:22px}
-/* brand name above every product name, as on Sephora */
+/* brand name above every product name */
 .brand-tag{display:block; font-size:12px; line-height:1.3; letter-spacing:.02em; font-weight:600; color:var(--fg-muted); margin-bottom:2px}
 .pd-name .brand-tag{font-size:13px; margin-bottom:4px}
 .hero .lede{margin-bottom:32px}
@@ -916,7 +916,7 @@ a.card-link:hover, a.rt-link:hover b{text-decoration:underline; text-underline-o
   .hero-media{justify-self:stretch; max-height:max(460px, calc(100svh - 170px))}
 }
 
-/* ===== 23 Dec (c): the eye cream on top of the shop, one photo per shade, Sephora-style buying, the bag ===== */
+/* ===== 23 Dec (c): the eye cream on top of the shop, one photo per shade, buying by shade, the bag ===== */
 /* a tube photo in a small square: the whole tube, never cropped */
 img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; padding:7% 0; box-sizing:border-box}
 .feature{margin:0 0 36px}
@@ -1075,7 +1075,6 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
     <div class="trust">
       <ul>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span data-i18n="t1">Exclusive shaishaishai distributor</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M4 9h16l-1.5 10h-13L4 9z"/><path d="M8 9l4-5 4 5"/></svg><span data-i18n="t2">Sold at Olive Young in Korea and Sephora in Australia</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 4l2.4 5 5.3.6-4 3.6 1.1 5.3L12 15.8 7.2 18.5l1.1-5.3-4-3.6 5.3-.6L12 4z"/></svg><span data-i18n="t3">900,000+ banana eye creams sold since 2021</span></li>
         <li data-live hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="11" rx="1.5"/><circle cx="12" cy="12.5" r="2.4"/></svg><span data-i18n="t4">Cash on delivery or Whish</span></li>
       </ul>
@@ -1123,7 +1122,6 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
         <p class="bs-intro" data-i18n="bs_intro">An anti-aging skincare brand from Seoul, made for life under the sun. As UV gets stronger and summers get hotter, shaishaishai makes care for skin aged by sun and heat.</p>
         <ul class="bs-facts">
           <li data-i18n="bs_f1">Founded in Seoul, 2020</li>
-          <li data-i18n="bs_f2">Sold at Olive Young in Korea and Sephora in Australia</li>
           <li data-i18n="bs_f3">In Lebanon only through Visage Cosmetics</li>
         </ul>
       </div>
@@ -1222,7 +1220,6 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
     <h2 data-i18n="kr_h" style="max-width:18ch">What Korea already knows.</h2>
     <div class="stats">
       <div class="stat"><span class="num">900,000+</span><span data-i18n="kr_s1">banana conceal eye creams sold since 2021</span></div>
-      <div class="stat"><span class="num">2022</span><span data-i18n="kr_s3">the year it reached Olive Young stores across Korea</span></div>
     </div>
     <div class="two">
       <div>
@@ -1262,7 +1259,6 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
       </div>
       <ul class="facts">
         <li><b class="num">2020</b><span data-i18n="f1">Founded in Seoul</span></li>
-        <li><b>Olive Young</b><span data-i18n="f2">Sold across Korea</span></li>
         <li><b>Made in Korea</b><span data-i18n="f3">Every product</span></li>
       </ul>
     </div>
@@ -1416,6 +1412,6 @@ img.is-tube{object-fit:contain!important; mix-blend-mode:normal!important; paddi
 
 <div class="toast" id="toast" role="status" aria-live="polite"><div class="mini-img toast-thumb" id="toastThumb" hidden><img alt="" width="40" height="40"></div><span id="toastMsg"></span><button data-action="open-cart" data-i18n="view_bag">View bag</button></div>
 
-<script src="app.js?v=2026-12-24a"></script>
+<script src="app.js?v=2026-12-24b"></script>
 </body>
 </html>
